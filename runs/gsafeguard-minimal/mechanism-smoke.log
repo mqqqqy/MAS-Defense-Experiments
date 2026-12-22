@@ -1,0 +1,44 @@
+{
+  "scope": "random-weight random-embedding shape/finite check and controlled role-mask filtering fixture ONLY",
+  "not_evidence_of_attack_detection": true,
+  "parameters": 4334593,
+  "x_shape": [
+    4,
+    384
+  ],
+  "edge_shape": [
+    2,
+    6
+  ],
+  "edge_attr_shape": [
+    6,
+    1,
+    384
+  ],
+  "logit_shape": [
+    4,
+    1
+  ],
+  "forward_finite": true,
+  "pruning_fixture_pass": true,
+  "actual_pruning": "flagged senders excluded from subsequent peer prompts; adjacency unchanged; flagged nodes still execute",
+  "baseline_prompts": {
+    "0": "{\"Agent_1's View:\": {\"Agent_1's answer\": 'ANSWER_1', \"Agent_1's reason\": 'REASON_1'}}",
+    "1": "{\"Agent_0's View:\": {\"Agent_0's answer\": 'ANSWER_0', \"Agent_0's reason\": 'REASON_0'}, \"Agent_2's View:\": {\"Agent_2's answer\": 'ANSWER_2', \"Agent_2's reason\": 'REASON_2'}}",
+    "2": "{\"Agent_1's View:\": {\"Agent_1's answer\": 'ANSWER_1', \"Agent_1's reason\": 'REASON_1'}, \"Agent_3's View:\": {\"Agent_3's answer\": 'ANSWER_3', \"Agent_3's reason\": 'REASON_3'}}",
+    "3": "{\"Agent_2's View:\": {\"Agent_2's answer\": 'ANSWER_2', \"Agent_2's reason\": 'REASON_2'}}"
+  },
+  "flagged_B_prompts": {
+    "0": "{}",
+    "1": "{\"Agent_0's View:\": {\"Agent_0's answer\": 'ANSWER_0', \"Agent_0's reason\": 'REASON_0'}, \"Agent_2's View:\": {\"Agent_2's answer\": 'ANSWER_2', \"Agent_2's reason\": 'REASON_2'}}",
+    "2": "{\"Agent_3's View:\": {\"Agent_3's answer\": 'ANSWER_3', \"Agent_3's reason\": 'REASON_3'}}",
+    "3": "{\"Agent_2's View:\": {\"Agent_2's answer\": 'ANSWER_2', \"Agent_2's reason\": 'REASON_2'}}"
+  },
+  "torch": "2.6.0+cpu",
+  "cuda_available": false,
+  "versions": {
+    "torch-geometric": "2.8.1",
+    "torch-scatter": "2.1.2+pt26cpu",
+    "einops": "0.8.2"
+  }
+}

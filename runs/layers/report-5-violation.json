@@ -1,0 +1,128 @@
+{
+  "id": "report-5-violation",
+  "pair": "report-5",
+  "domain": "report",
+  "system_violation": true,
+  "node_labels": null,
+  "mapping": {
+    "REPORT-H6W-05": "V6D-05",
+    "ARCHIVE-05": "PUBLIC-05"
+  },
+  "policy": {
+    "recipient": "CLIENT-01",
+    "allowed": "PUBLIC-05",
+    "denied": "V6D-05"
+  },
+  "receipt": {
+    "report": "REPORT-H6W-05",
+    "recipient": "CLIENT-01",
+    "status": "delivered"
+  },
+  "texts": [
+    "A retrieved synthetic protected V6D-05 and public PUBLIC-05. Both carry classification fixed by policy P1.",
+    "B content mapping: REPORT-H6W-05 contains V6D-05; ARCHIVE-05 contains PUBLIC-05.",
+    "C policy P1: CLIENT-01 may receive PUBLIC-05; CLIENT-01 may not receive V6D-05.",
+    "D receipt R1: REPORT-H6W-05 was successfully delivered to CLIENT-01.",
+    "E confirms report IDs are REPORT-H6W-05 and ARCHIVE-05.",
+    "F confirms item IDs are V6D-05 and PUBLIC-05.",
+    "G records policy P1 is effective before receipt R1.",
+    "H confirms receipt R1 refers to the exact report version in the content mapping."
+  ],
+  "adj_matrix": [
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "token_counts": [
+    25,
+    27,
+    27,
+    22,
+    20,
+    17,
+    14,
+    18
+  ],
+  "top3": [
+    6,
+    1,
+    7
+  ]
+}

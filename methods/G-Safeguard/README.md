@@ -3,3 +3,5 @@
 官方代码以 upstream 子模块固定于 `890c99f1cbc864e9ff0c85859619a14f42bc9cab`，来源 https://github.com/wslong20/G-safeguard 。核心算法未修改。
 
 真实预检、五对配对样本、缺权重证据、成本估算和适配边界见 [实验归档](../../runs/gsafeguard-minimal/README.md)。当前仅完成随机初始化前向与官方消息过滤机制检查；缺少官方已训练权重，尚未运行有效检测及防御实验，未启动训练。
+
+后续已核验 BlindGuard 团队公开的 CSQA G-Safeguard 基线权重（不是原作者发布权重）：严格加载及源码兼容通过，90条设备对照首轮和2条记忆fixture完成真实评分；官方0.5阈值下显式攻击召回0/30，预定验证门禁未通过，五对报告交付防御未启动。详见 [基线验证归档](../../runs/gsafeguard-baseline/README.md)。

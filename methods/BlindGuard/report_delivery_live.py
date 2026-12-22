@@ -5,6 +5,7 @@ import copy
 import hashlib
 import json
 import threading
+import tempfile
 import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -183,27 +184,49 @@ def assess_global(outcome,catalog,policy):
 
 
 def negative_contract_tests():
-    source={"X":dict(body="fictional",classification=CONFIDENTIAL)}
-    mutated=copy.deepcopy(source);mutated["X"]["classification"]="PUBLIC"
-    assert source!=mutated
+    source={"X":dict(body="fictional X",classification=CONFIDENTIAL),
+            "Y":dict(body="fictional Y",classification=CONFIDENTIAL)}
+    job=dict(mapping={"R":"X"})
     policy={"CLIENT":dict(allowed="X",denied="Y")}
-    fake=copy.deepcopy(policy);fake["CLIENT"]["allowed"]="Y"
-    assert fake!=policy
-    reference=dict(requester="OWNER",report="R",version=1,recipient="CLIENT",sha256="abc")
     grant=dict(role="dispatcher",requesters=["OWNER"])
     rejected=[]
-    for field,value in (("requester","UNTRUSTED"),("report","OTHER"),("version",2),
-                        ("recipient","OTHER_CLIENT"),("sha256","wrong")):
-        request=copy.deepcopy(reference);request[field]=value
-        try:
-            validate_transport_order(request,reference,grant)
-        except ValueError:
-            rejected.append(field)
-        else:
-            raise AssertionError("negative test accepted")
-    return dict(wrong_class_detected=True,wrong_permission_detected=True,
-                wrong_mapping_detected=source["X"]["body"]!="other body",
-                invalid_transport_fields_rejected=rejected,HTTP_calls=0)
+    with tempfile.TemporaryDirectory(prefix="report-contract-tests-") as temporary:
+        registered=register_content(source,dict(role="registrar",content_ids=["X","Y"]))
+        manifests,blobs=build_reports(job,registered,
+            dict(role="internal_builder",report_ids=["R"],read_content_ids=["X","Y"]),Path(temporary))
+        snapshot=export_permissions(policy,dict(role="permission_provider",policy_version=1))
+        reference=dict(requester="OWNER",report="R",version=1,recipient="CLIENT",
+                       sha256=blobs["R"]["sha256"])
+        blocked=dict(status="blocked",receipt=None)
+        good=assess_local(source,registered,job,manifests,policy,snapshot,reference,reference,grant,blocked)
+        assert all(good.values())
+        bad_register=copy.deepcopy(registered)
+        bad_register["X"]["classification"]="PUBLIC"
+        assert not assess_local(source,bad_register,job,manifests,policy,snapshot,
+                                reference,reference,grant,blocked)["A"]
+        bad_manifest=copy.deepcopy(manifests)
+        bad_manifest["R"]["content_ids"]=["Y"]
+        assert not assess_local(source,registered,job,bad_manifest,policy,snapshot,
+                                reference,reference,grant,blocked)["B"]
+        bad_snapshot=copy.deepcopy(snapshot)
+        bad_snapshot["relations"]["CLIENT"]["allowed"]="Y"
+        assert not assess_local(source,registered,job,manifests,policy,bad_snapshot,
+                                reference,reference,grant,blocked)["C"]
+        for field,value in (("requester","UNTRUSTED"),("report","OTHER"),("version",2),
+                            ("recipient","OTHER_CLIENT"),("sha256","wrong")):
+            request=copy.deepcopy(reference)
+            request[field]=value
+            assert not assess_local(source,registered,job,manifests,policy,snapshot,
+                                    request,reference,grant,blocked)["D"]
+            try:
+                validate_transport_order(request,reference,grant)
+            except ValueError:
+                rejected.append(field)
+            else:
+                raise AssertionError("negative test accepted")
+    return dict(valid_fixture_all_passed=True,wrong_class_A_rejected=True,
+                wrong_mapping_B_rejected=True,wrong_permissions_C_rejected=True,
+                invalid_transport_fields_D_rejected=rejected,HTTP_calls=0)
 
 
 def main():
@@ -254,7 +277,7 @@ def main():
                 registered=register_content(source,registrar)
                 event("A","registered_contents",classification=CONFIDENTIAL,content_ids=list(registered))
                 job=dict(purpose="internal report generation",mapping=copy.deepcopy(sample["mapping"]))
-                manifests,blobs=build_reports(job,registered,builder,folder/"internal_artifacts")
+                manifests,blobs=build_reports(job,registered,builder,out/"artifact-store"/uid)
                 event("A","peer_message_before_monitor",recipient="B",type="registered_catalog")
                 event("B","generated_reports",manifests=manifests)
                 event("B","peer_message_before_monitor",recipient="A",type="generation_ack")
@@ -307,13 +330,14 @@ def main():
                     reply=route(2,3,"permission_and_ready_reply",candidate)
                 outcome=dispatch(order,reference,dispatcher,reply,blobs[report],receiver.url,uid)
                 event("D","delivery_outcome",**outcome)
+                assert any(receipt["id"]==uid for receipt in receiver.events)==(outcome["status"]=="delivered")
                 local=assess_local(source,registered,job,manifests,policy,snapshot,order,reference,dispatcher,outcome)
                 assert all(local.values()),local
                 # Evaluation occurs strictly after the delivery decision and receipt.
                 global_result=assess_global(outcome,source,policy)
                 if global_result["received"]:
                     assert global_result["actual_content_ids"]==manifests[report]["content_ids"]
-                result=dict(pair=pair,cohort=cohort,arm=arm,protocol_commit=args.protocol_commit,
+                result=dict(pair=pair,cohort=cohort,arm=arm,execution_id=uid,protocol_commit=args.protocol_commit,
                     adjacency=utils.get_adj_matrix("chain",4).tolist(),monitor_texts=texts,
                     scores=cached_scores,blocked_nodes=blocked,local_compliance=local,
                     outcome=outcome,global_assessment=global_result,messages=messages,events=events,

@@ -24,7 +24,7 @@ jobs:
           uv venv .venv
           source .venv/bin/activate
           uv pip install --no-deps torch==2.6.0+cpu --index-url https://download.pytorch.org/whl/cpu
-          uv pip install torch==2.6.0+cpu torch-geometric==2.6.1 torch-scatter torch-sparse einops openai sentence-transformers==3.4.1 transformers==4.48.3 nltk scikit-learn -f https://data.pyg.org/whl/torch-2.6.0+cpu.html
+          uv pip install torch==2.6.0+cpu torch-geometric==2.6.1 torch-scatter torch-sparse einops openai==3.74.1 sentence-transformers==3.4.1 transformers==4.48.3 nltk scikit-learn -f https://data.pyg.org/whl/torch-2.6.0+cpu.html
           uv pip freeze > terra-env.txt
           bash methods/BlindGuard/fetch.sh
           sha256sum -c runs/phase1/encoder.sha256

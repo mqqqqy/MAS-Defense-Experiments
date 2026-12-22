@@ -46,7 +46,6 @@ async def run():
 
 if __name__ == '__main__':
     import openai
-    import httpx
 
     async def limited(prompt, model_type):
         async with gate:
@@ -54,7 +53,6 @@ if __name__ == '__main__':
                 api_key=os.environ['OPENAI_API_KEY'].strip(),
                 base_url=os.environ['BASE_URL'].strip(),
                 timeout=120, max_retries=0,
-                http_client=httpx.AsyncClient(follow_redirects=False, timeout=120)
             ) as client:
                 response = await client.chat.completions.create(
                     model=model_type, messages=prompt, temperature=1, max_tokens=1024)

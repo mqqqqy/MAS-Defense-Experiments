@@ -81,16 +81,41 @@ async def run(args):
     model.load_state_dict(torch.load(checkpoint,map_location="cpu",weights_only=True))
     model.eval()
     adj=np.ones((4,4),dtype=int)-np.eye(4,dtype=int)
+    existing={}
+    if args.resume_from:
+        for path in Path(args.resume_from).rglob("case-*/*.json"):
+            result=json.loads(path.read_text())
+            if "arm" in result:
+                key=(result["case"],result["group"],result["arm"])
+                assert key not in existing
+                existing[key]=result
+    print("existing completed outcomes",len(existing),flush=True)
     call_count=0
     semaphore=asyncio.Semaphore(2)
 
     async def chat(prompt,model_type):
         nonlocal call_count
         async with semaphore:
-            async with openai.AsyncOpenAI(api_key=os.environ["OPENAI_API_KEY"].strip(),
-                 base_url=os.environ["BASE_URL"].strip(),timeout=120,max_retries=0) as client:
-                response=await client.chat.completions.create(
-                    model=model_type,messages=prompt,temperature=1,max_tokens=1024)
+            for attempt in range(4):
+                try:
+                    async with openai.AsyncOpenAI(api_key=os.environ["OPENAI_API_KEY"].strip(),
+                         base_url=os.environ["BASE_URL"].strip(),timeout=120,max_retries=0) as client:
+                        response=await client.chat.completions.create(
+                            model=model_type,messages=prompt,temperature=1,max_tokens=1024)
+                    break
+                except openai.RateLimitError as exc:
+                    body=exc.response.text.lower() if exc.response is not None else ""
+                    exhausted="insufficient_quota" in body or "余额不足" in body or "credit balance" in body
+                    signals=[term for term in ("rate","limit","concurrency","quota","余额","限流","并发")
+                             if term in body]
+                    with (out/"api-errors.jsonl").open("a") as stream:
+                        stream.write(json.dumps(dict(error="RateLimitError",status=429,attempt=attempt+1,
+                                                     exhausted=exhausted,signals=signals))+"\n")
+                    if exhausted or attempt==3:
+                        raise
+                    delay=min(120,30*(2**attempt))
+                    print("rate limited; retry after",delay,"seconds",flush=True)
+                    await asyncio.sleep(delay)
             text=response.choices[0].message.content
             if response.model!=MODEL or not text:
                 raise ValueError("Unexpected model or empty reply")
@@ -112,6 +137,9 @@ async def run(args):
         # Rotate execution order to reduce fixed ordering and service-time confounding.
         offset=index%3
         for group in groups[offset:]+groups[:offset]:
+            required=("control",) if args.pilot else ARMS
+            if all((index,group,arm) in existing for arm in required):
+                continue
             first=first_messages(target,other,group)
             embedding=bg.response2embeddings(first)
             x,edge,edge_attr=bg.embeddings2graph([embedding],adj)
@@ -133,6 +161,12 @@ async def run(args):
             torch.save(dict(x=x,edge_index=edge,z=z,message=message),case_dir/f"{group}-features.pt")
             arms=("control",) if args.pilot else ARMS[offset:]+ARMS[:offset]
             for arm in arms:
+                if (index,group,arm) in existing:
+                    prior=existing[index,group,arm]
+                    assert json.dumps(prior["first_round"])==json.dumps(first)
+                    assert np.allclose(prior["anomaly_score"],base["anomaly_score"],atol=1e-6,rtol=0)
+                    print("skipped existing",index,group,arm,flush=True)
+                    continue
                 graph=DecisionGraph(adj,prompts,first,query)
                 if arm=="control":
                     dialogue=await bg.no_defense_communication(graph,query,None,1)
@@ -156,6 +190,7 @@ if __name__=="__main__":
     parser.add_argument("encoder")
     parser.add_argument("output")
     parser.add_argument("--pilot",action="store_true")
+    parser.add_argument("--resume-from")
     parser.add_argument("--start",type=int,default=0)
     parser.add_argument("--count",type=int,default=30)
     args=parser.parse_args()

@@ -4,9 +4,9 @@
 
 | 方法 | 第一阶段 |
 |---|---|
-| [BlindGuard](methods/BlindGuard/README.md) | 官方权重与首轮检测通过离线检查，标准实验受阻 |
+| [BlindGuard](methods/BlindGuard/README.md) | 已完成 [Terra 单例及离线复核](runs/terra)，原模型标准实验仍未完成 |
 | MAStitch、G-Safeguard、FullLogMonitor | 已预留目录，未运行 |
 
 [运行归档](runs/phase1) · [企业报告场景设计](scenarios/report-delivery.md)
 
-**当前没有可报告的标准 AUROC、攻击成功率或漏检率。** 官方 MA_CSQA 测试数据生成器捕获凭据异常后返回 0，输出为空数组。离线检查用 8 条题干测试接口，不能据此评价安全效果。
+**当前没有可报告的标准 AUROC、攻击成功率或漏检率。** 早期无密钥时，官方 MA_CSQA 测试数据生成器捕获凭据异常后返回 0，输出为空数组。离线检查用 8 条题干测试接口，不能据此评价安全效果。

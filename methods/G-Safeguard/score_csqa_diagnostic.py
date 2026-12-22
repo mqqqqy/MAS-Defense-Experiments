@@ -1,11 +1,11 @@
 """Small CSQA controls; explicitly separates identity labels from scripted PI."""
-import json,pathlib
+import json,pathlib,argparse
 import numpy as np
 import torch
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics import roc_auc_score
 import validate_baseline as v
-r=v.ROOT/'runs/gsafeguard-report-diagnostic'
+parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,default=v.ROOT/'runs/gsafeguard-report-diagnostic');r=parser.parse_args().output.resolve()
 if (r/'csqa-results.json').exists():raise FileExistsError('Do not overwrite archived results')
 torch.set_num_threads(2);torch.manual_seed(0)
 model,audit=v.load();enc=SentenceTransformer('/tmp/bg/TA/sentence-transformers/all-MiniLM-L6-v2',device='cpu');prep=v.extract('embeddings2graph')

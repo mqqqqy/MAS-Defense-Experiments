@@ -1,0 +1,41 @@
+name: BlindGuard Terra
+on:
+  push:
+    branches: [phase1/blindguard]
+    paths: [.github/workflows/terra.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.head_commit.message == 'Check Terra connectivity'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify chat endpoint
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+        shell: python
+        run: |
+          import os, json, urllib.request as u, urllib.error
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+          key = os.environ['OPENAI_API_KEY'].strip()
+          url = os.environ['BASE_URL'].strip().rstrip('/')
+          print('configured', bool(key), bool(url), flush=True)
+          if not key or not url.startswith('https://'):
+              raise SystemExit('Missing key or HTTPS endpoint')
+          model = 'gpt-6.1-terra'
+          body = dict(model=model, messages=[dict(role='user',content='Reply OK')],max_tokens=64,temperature=1)
+          try:
+              req = u.Request(url+'/chat/completions',json.dumps(body).encode(),{'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+              with u.build_opener(NoRedirect).open(req,timeout=100) as r:
+                  data=json.load(r)
+              print('chat response', r.status, 'model matches', data.get('model')==model,'text',bool(data['choices'][0]['message']['content']))
+          except Exception as e:
+              print('error',type(e).__name__,getattr(e,'code',None))
+              if isinstance(e,urllib.error.HTTPError):
+                  msg=e.read().lower()
+                  print('known terms',[w for w in ['max_tokens','max_completion_tokens','temperature','model_not_found','quota','unauthorized','not found','unsupported'] if w.encode() in msg])
+              raise SystemExit(1)

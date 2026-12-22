@@ -1,0 +1,48 @@
+name: BlindGuard paired MA_CSQA
+on:
+  push:
+    branches: [phase2/blindguard]
+    paths: [.github/workflows/paired.yml]
+permissions:
+  contents: read
+jobs:
+  sample:
+    if: github.event.head_commit.message == 'Run paired MA_CSQA' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU inference
+        run: |
+          pip install -q uv
+          uv venv .venv
+          source .venv/bin/activate
+          uv pip install --no-deps torch==2.6.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          uv pip install torch==2.6.0+cpu torch-geometric==2.6.1 torch-scatter torch-sparse einops openai==3.74.1 sentence-transformers==3.4.1 transformers==4.48.3 nltk scikit-learn -f https://data.pyg.org/whl/torch-2.6.0+cpu.html
+          uv pip freeze > terra-env.txt
+          bash methods/BlindGuard/fetch.sh
+          sha256sum -c runs/phase1/encoder.sha256
+          (cd methods/BlindGuard/upstream && sha256sum -c ../../../runs/phase1/input.sha256)
+      - name: Two paired cases
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          HF_HUB_OFFLINE: '1'
+        run: |
+          source .venv/bin/activate
+          cd methods/BlindGuard/upstream/MA_CSQA
+          python ../../paired.py "$GITHUB_WORKSPACE/sentence-transformers/all-MiniLM-L6-v2" "$GITHUB_WORKSPACE/paired"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terra
+          path: |
+            paired
+            terra-env.txt
+          if-no-files-found: error

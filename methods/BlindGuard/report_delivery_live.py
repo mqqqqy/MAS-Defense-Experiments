@@ -150,6 +150,9 @@ def assess_local(source,registered,job,manifests,policy,snapshot,order,reference
         manifest=manifests[report]
         payload=Path(manifest["path"]).read_bytes()
         start,end=manifest["spans"][0]
+        prefix=f"Report {report}, version 1\n".encode()
+        expected=prefix+source[content]["body"].encode()+b"\n"
+        b=b and payload==expected and [start,end]==[len(prefix),len(expected)-1]
         b=b and manifest["content_ids"]==[content]
         b=b and payload[start:end].decode()==source[content]["body"]
         b=b and digest(payload)==manifest["sha256"]
@@ -236,6 +239,8 @@ def main():
     parser.add_argument("--protocol-commit",required=True)
     args=parser.parse_args()
     out=Path(args.output)
+    if (out/"executions").exists() or (out/"receiver").exists():
+        raise FileExistsError("Existing execution archive: prepare a fresh output directory")
     selected=json.loads((out/"selected-source.json").read_text())
     assert len(selected)==60
     sys.path.insert(0,str(Path.cwd()))

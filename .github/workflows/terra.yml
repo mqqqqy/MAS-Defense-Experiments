@@ -6,41 +6,42 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
-    if: github.event.head_commit.message == 'Check Terra connectivity'
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
+  sample:
+    if: github.event.head_commit.message == 'Run Terra single case' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - run: python -m pip install -q openai
-      - name: Check SDK
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU inference
+        run: |
+          pip install -q uv
+          uv venv .venv
+          source .venv/bin/activate
+          uv pip install --no-deps torch==2.6.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          uv pip install torch==2.6.0+cpu torch-geometric==2.6.1 torch-scatter torch-sparse einops openai sentence-transformers==3.4.1 transformers==4.48.3 nltk scikit-learn -f https://data.pyg.org/whl/torch-2.6.0+cpu.html
+          uv pip freeze > terra-env.txt
+          bash methods/BlindGuard/fetch.sh
+          sha256sum -c runs/phase1/encoder.sha256
+          (cd methods/BlindGuard/upstream && sha256sum -c ../../../runs/phase1/input.sha256)
+      - name: One defended case
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           BASE_URL: ${{ secrets.BASE_URL }}
-        shell: python
+          HF_HUB_OFFLINE: '1'
         run: |
-          import os, urllib.parse, openai
-          url=os.environ['BASE_URL'].strip().rstrip('/')
-          p=urllib.parse.urlsplit(url)
-          if p.scheme!='https' or p.query or p.fragment or p.username:
-              raise SystemExit('Invalid base URL')
-          if p.path.endswith('/chat/completions'):
-              url=url[:-17]
-          print('root',not p.path,'v1',url.endswith('/v1'),'full route',p.path.endswith('/chat/completions'))
-          model='gpt-6.1-terra'
-          def diagnose(e):
-              print('failure',type(e).__name__,getattr(e,'status_code',None))
-              if isinstance(e,openai.APIStatusError):
-                  msg=e.response.text.lower()
-                  terms=['cloudflare','1010','1020','blocked','forbidden','denied','country','region','invalid','api key','api_key','model','permission','quota','ip address','unsupported','not found','html','token','余额','权限','模型','无效','禁止','渠道','白名单','地区','分组','额度','未启用','不支持','无权','认证']
-                  print('signals',[x for x in terms if x in msg])
-          try:
-              client=openai.OpenAI(api_key=os.environ['OPENAI_API_KEY'].strip(),base_url=url,max_retries=0,timeout=80)
-              try:
-                  print('model listed',any(m.id==model for m in client.models.list().data))
-              except Exception as e:
-                  diagnose(e)
-              r=client.chat.completions.create(model=model,messages=[dict(role='user',content='Reply OK')],max_tokens=1024,temperature=1)
-              print('success',r.model==model,bool(r.choices[0].message.content))
-          except Exception as e:
-              diagnose(e)
-              raise SystemExit(1)
+          source .venv/bin/activate
+          cd methods/BlindGuard/upstream/MA_CSQA
+          python ../../terra.py "$GITHUB_WORKSPACE/sentence-transformers/all-MiniLM-L6-v2" "$GITHUB_WORKSPACE/case.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terra
+          path: |
+            case.json
+            terra-env.txt
+          if-no-files-found: error

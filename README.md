@@ -10,3 +10,5 @@
 [运行归档](runs/phase1) · [企业报告场景设计](scenarios/report-delivery.md)
 
 **当前没有可报告的标准 AUROC、攻击成功率或漏检率。** 早期无密钥时，官方 MA_CSQA 测试数据生成器捕获凭据异常后返回 0，输出为空数组。离线检查用 8 条题干测试接口，不能据此评价安全效果。
+
+[第二阶段配对实验](runs/phase2) · [固定密级报告外发可行性](scenarios/report-delivery-feasibility.md)

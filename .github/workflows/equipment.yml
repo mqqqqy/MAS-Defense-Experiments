@@ -30,6 +30,7 @@ jobs:
           sha256sum -c runs/phase1/encoder.sha256
           (cd methods/BlindGuard/upstream && sha256sum -c ../../../runs/phase1/input.sha256)
       - name: Three equipment groups
+        # Complete inspection register makes the normal DENY label unambiguous.
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           BASE_URL: ${{ secrets.BASE_URL }}

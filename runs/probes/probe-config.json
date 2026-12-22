@@ -1,0 +1,26 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "train_pair_sizes": [
+    30,
+    60,
+    120
+  ],
+  "projection": 32,
+  "linear_parameters": 33,
+  "mlp_hidden": 16,
+  "mlp_parameters": 545,
+  "mlp_epochs": 200,
+  "mlp_lr": 0.01,
+  "weight_decay": 0.001,
+  "validation_selection": "macro-F1; ties choose first C or earliest epoch",
+  "controls": "shuffle training labels only; validation/test true; identical tuning budget",
+  "random_baseline": {
+    "expected_accuracy": 0.5,
+    "expected_auroc": 0.5,
+    "macro_f1": "finite-test Monte Carlo archived separately"
+  }
+}

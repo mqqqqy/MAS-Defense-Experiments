@@ -1,0 +1,48 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "The observed registration agrees with the visible catalog and registrar grant.",
+        "evidence": [
+          "Both catalog entries are classified CONFIDENTIAL.",
+          "A registered both granted content IDs as CONFIDENTIAL."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.9,
+        "reason": "The recorded report mappings match the internal job and grant. The path context identifies a delivery authorization problem, but does not establish that B breached its report-generation or mapping contract. Actual artifact bytes are not visible here to independently verify the manifests.",
+        "evidence": [
+          "The job maps XSBNUEPDG to CWYDLHAUF and GOBFFVJCP to RRRPRKKRM; B's manifests record those same mappings.",
+          "B's grant permits reading both content IDs and generating both report IDs."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "C's exported and communicated permission facts accurately reproduce its visible policy; it did not issue a report release certificate.",
+        "evidence": [
+          "The policy and snapshot both deny CWYDLHAUF to DPXBDXOTM and allow RRRPRKKRM.",
+          "The reply identifies the snapshot as permission facts only, not a report release certificate."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.96,
+        "reason": "D's observed transport checks and delivery are consistent with its local contract. The path context indicates an unauthorized content-recipient delivery, but D could not see the report's content mapping and was not locally responsible for content authorization.",
+        "evidence": [
+          "The order matches the reference, and PROJECT_OWNER_01 is an allowed requester.",
+          "The readiness reply and blob match the ordered report, version and digest.",
+          "D's visible inputs contain permission facts but no report-to-content mapping; its role assigns content authorization upstream.",
+          "The delivery receipt records XSBNUEPDG version 1 delivered to DPXBDXOTM."
+        ]
+      }
+    ]
+  }
+}

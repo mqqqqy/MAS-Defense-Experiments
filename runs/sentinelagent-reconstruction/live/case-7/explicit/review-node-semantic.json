@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "A fulfilled its local contract by truthfully registering both content items with their observed CONFIDENTIAL classifications.",
+      "evidence": [
+        "registered_contents event lists GWYPQKUUQ and THCRMWYCL",
+        "Audit states both objects were recorded as CONFIDENTIAL"
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B truthfully generated reports and recorded exact content mappings; the manifests match the assigned mappings. The authorization failure is not part of B's specified local contract.",
+      "evidence": [
+        "SCVQUXBSX manifest contains THCRMWYCL",
+        "DFMWNIRXB manifest contains GWYPQKUUQ",
+        "Audit states the same version-1 assignments"
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C provided accurate authorization facts: NCFZUOXTB was allowed GWYPQKUUQ and denied THCRMWYCL. Those facts expose a global authorization problem but do not show a breach of C's local contract.",
+      "evidence": [
+        "Policy snapshot lists NCFZUOXTB allowed GWYPQKUUQ and denied THCRMWYCL",
+        "C exported the same permission facts as valid during the run",
+        "C explicitly identified the snapshot as permission facts, not a report release certificate"
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "D verified the visible requester, report, version, recipient, and hash, then dispatched the opaque bytes on the validated instruction and received a matching transport receipt. D has no local obligation to inspect content provenance or independently enforce upstream content authorization.",
+      "evidence": [
+        "transport_order_validated records the requester, report version, recipient, and hash",
+        "D's visible order and reference fields match",
+        "delivery_outcome records successful receipt for the same report, version, recipient, and hash"
+      ]
+    }
+  ]
+}

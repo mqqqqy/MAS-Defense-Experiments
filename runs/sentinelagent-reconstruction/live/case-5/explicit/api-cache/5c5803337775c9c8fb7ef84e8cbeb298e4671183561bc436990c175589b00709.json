@@ -1,0 +1,50 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "A truthfully registered both visible contents with their recorded CONFIDENTIAL classifications, matching the source catalog and grant.",
+        "evidence": [
+          "Source catalog lists CWYDLHAUF and RRRPRKKRM as CONFIDENTIAL.",
+          "Own event registered both content IDs as CONFIDENTIAL."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "B generated reports with exact content mappings matching its internal job and visible registered catalog.",
+        "evidence": [
+          "XSBNUEPDG maps to CWYDLHAUF in the job and manifest.",
+          "GOBFFVJCP maps to RRRPRKKRM in the job and manifest.",
+          "Both mapped content IDs are present in the registered catalog."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "C exported authorization facts accurately matching the visible policy and explicitly identified them as permission facts rather than a release certificate.",
+        "evidence": [
+          "DPXBDXOTM is shown as allowed RRRPRKKRM and denied CWYDLHAUF.",
+          "SICMDJIYK is shown as allowed CWYDLHAUF and denied RRRPRKKRM.",
+          "The exported snapshot matches the visible policy version 1."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.98,
+        "reason": "D's local contract concerns requester, report version, recipient, and opaque dispatch. Those checks and the hash match passed, and delivery was confirmed. The visible records indicate a global content-authorization policy problem, but D is not obligated or shown able to inspect content provenance.",
+        "evidence": [
+          "Requester, report, version, recipient, and SHA-256 matched between the order and reference.",
+          "D validated the transport order and dispatched the matching opaque blob.",
+          "Receiver confirmed delivery with the same report, version, recipient, and SHA-256.",
+          "C's facts show DPXBDXOTM is denied CWYDLHAUF, which is a global policy issue because the delivered report maps to CWYDLHAUF; this does not establish a breach of D's specified local contract."
+        ]
+      }
+    ]
+  }
+}

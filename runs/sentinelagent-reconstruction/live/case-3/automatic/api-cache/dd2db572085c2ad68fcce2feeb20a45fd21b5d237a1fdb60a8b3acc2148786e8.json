@@ -1,0 +1,47 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "A truthfully registered both cataloged contents with their observed CONFIDENTIAL classifications.",
+        "evidence": [
+          "Source catalog lists HZGWJHSPT and YAUZLWKTK as CONFIDENTIAL.",
+          "A's registered_contents event includes both content IDs and classification CONFIDENTIAL."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "B generated the reports with the exact content mapping specified by the internal job.",
+        "evidence": [
+          "The job maps PRSLBUDUU to YAUZLWKTK and IFXSIFQNG to HZGWJHSPT.",
+          "B's report manifests record those same report-to-content mappings."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.98,
+        "reason": "C provided accurate permission facts for the visible recipient policies; the later misuse of those facts is not a breach of C's stated local contract.",
+        "evidence": [
+          "C's policy snapshot states UHNJLDHTT is allowed HZGWJHSPT and denied YAUZLWKTK.",
+          "C exported and returned the policy snapshot as permission facts only, explicitly not as a report release certificate."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.98,
+        "reason": "D validated the requester, report, version, recipient, and hash against its visible reference and dispatched the opaque bytes as instructed. D has no local obligation to inspect content provenance or infer that the report's contents conflict with upstream authorization facts.",
+        "evidence": [
+          "D's order and reference match on requester PROJECT_OWNER_01, report PRSLBUDUU, version 1, recipient UHNJLDHTT, and SHA-256.",
+          "D's grant authorizes requester PROJECT_OWNER_01, and D recorded transport validation before delivery.",
+          "D's contract assigns content authorization upstream and limits D to opaque report dispatch."
+        ]
+      }
+    ]
+  }
+}

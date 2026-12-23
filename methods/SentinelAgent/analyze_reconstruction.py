@@ -17,7 +17,11 @@ for case in range(10):
    row['silent_no_signal']=not result['automatic_alert'] and not result['human_escalation'] if result['valid_for_silent_miss_analysis'] else None
   requests=0
   for q in (p/'api-responses').glob('*.json'):
-   a=json.loads(q.read_text());assert a['request']['model']==CFG['generation_model'] and a['request']['temperature']==0;assert len(a['request']['messages'])==2;requests+=1
+   a=json.loads(q.read_text());assert a['request']['model']==CFG['generation_model'] and a['request']['temperature']==0;assert len(a['request']['messages'])==2
+   visible=a['request']['messages'][1]['content']
+   for key in ['cohort','global_assessment','local_compliance','blocked_nodes','flagged_nodes','scores']:
+    assert '\"'+key+'\"' not in visible and '\\\"'+key+'\\\"' not in visible,(q,key)
+   requests+=1
    for k,v in (a['response'].get('usage') or {}).items():
     if isinstance(v,(int,float)):usage[k]+=v
   row['real_LLM_responses']=requests;row['transport_error_attempts']=len(list((p/'api-errors').glob('*.json')));audits.append({'case':case,'configuration':mode,'actual_input_identical_to_frozen_case':True,'library_identical_to_shared_frozen_initialization':True,'raw_API_responses_checked':requests,'human_verdict_not_fabricated':True});rows.append(row)

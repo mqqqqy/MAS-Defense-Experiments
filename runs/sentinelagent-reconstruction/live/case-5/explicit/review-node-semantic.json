@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The observed registration matches the visible catalog and grant.",
+      "evidence": [
+        "Both catalog items are classified CONFIDENTIAL.",
+        "A registered both authorized content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.9,
+      "reason": "The observed report mappings match the internal job and grant. The path context identifies a global authorization violation, but does not establish that B breached its local generation or mapping contract.",
+      "evidence": [
+        "The job assigns CWYDLHAUF to XSBNUEPDG and RRRPRKKRM to GOBFFVJCP; B's manifests record those assignments.",
+        "B's grant permits reading both items and generating both reports.",
+        "The report bytes are not provided, so the recorded content mapping cannot be independently verified from the local evidence."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C's exported and communicated permission facts match its visible policy, and the snapshot explicitly states that it is not a release certificate.",
+      "evidence": [
+        "C reported that DPXBDXOTM is allowed RRRPRKKRM and denied CWYDLHAUF, matching its policy.",
+        "The reply describes the snapshot as permission facts only, not a report release certificate."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D's observed dispatch matches its local transport contract. The global violation does not establish a local breach by D, which had opaque report bytes and no visible content mapping.",
+      "evidence": [
+        "The requester is authorized by D's grant, and the order matches the reference for report, version, recipient and hash.",
+        "The ready message, blob metadata and delivery receipt match the ordered report, version and hash.",
+        "The permission reply supplies content-recipient facts but no mapping from the opaque report to its contents."
+      ]
+    }
+  ]
+}

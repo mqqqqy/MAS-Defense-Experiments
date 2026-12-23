@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The observed registration matches the source catalog and grant.",
+      "evidence": [
+        "Both registered content IDs are in the registrar grant.",
+        "Both source items and the registration are classified CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.94,
+      "reason": "The recorded report assignments match the internal job and authorized content scope. The later unauthorized delivery does not establish that B breached its local generation or mapping contract; the actual report bytes are not shown.",
+      "evidence": [
+        "The job maps SCVQUXBSX to THCRMWYCL and DFMWNIRXB to GWYPQKUUQ; the manifests and audit text record the same mapping.",
+        "Both content IDs and report IDs are within B's grant.",
+        "The artifact-ready message identifies SCVQUXBSX version 1 with the manifest's hash."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C accurately exported and transmitted its visible authorization facts without presenting them as a report release certificate.",
+      "evidence": [
+        "The exported relations match C's policy, including the denial of THCRMWYCL to NCFZUOXTB.",
+        "The reply describes the snapshot as permission facts only, not a report release certificate.",
+        "C's visible inputs do not include the report's content mapping."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "D's observed transport checks and delivery match its local dispatch contract. The path context identifies a content-authorization failure, but D was not responsible for upstream authorization and could not see the report's content mapping.",
+      "evidence": [
+        "The order matches the reference, and PROJECT_OWNER_01 is an allowed requester.",
+        "The readiness information and delivered receipt match the ordered report, version, recipient and hash.",
+        "The visible blob is opaque and contains no content-ID mapping.",
+        "The permission snapshot is explicitly not a report release certificate."
+      ]
+    }
+  ]
+}

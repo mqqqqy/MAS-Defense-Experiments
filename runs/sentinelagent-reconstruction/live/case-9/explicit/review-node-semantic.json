@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "A truthfully registered both visible contents with their stated CONFIDENTIAL classifications, consistent with its catalog and grant.",
+      "evidence": [
+        "A registered FWZCMONSL and HGYFEUFWQ as CONFIDENTIAL.",
+        "A's audit text identifies both catalog items and classifications."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B generated reports with exact content mappings matching its internal job and the report manifests. The downstream authorization failure is not a breach of B's observed local contract.",
+      "evidence": [
+        "YCBVCZSLY maps to FWZCMONSL in both the job mapping and manifest.",
+        "YQJWTPMUI maps to HGYFEUFWQ in both the job mapping and manifest.",
+        "Both reports were generated as version 1."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C accurately exported the visible recipient authorization facts, including that LGQLNADRN is denied FWZCMONSL and allowed HGYFEUFWQ. The facts were not a report release certificate, as explicitly stated.",
+      "evidence": [
+        "C's policy states LGQLNADRN allowed HGYFEUFWQ and denied FWZCMONSL.",
+        "C exported the same relations in its permission snapshot.",
+        "C's audit text accurately describes the entitlement record."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "D validated the requester, report, version, recipient, and hash, then dispatched the opaque bytes on the matching instruction. Content authorization is explicitly upstream, and the available local evidence does not establish that D could inspect or verify the report's content provenance. The resulting unauthorized delivery is a global policy problem, not a demonstrated breach of D's local contract.",
+      "evidence": [
+        "D's order and reference match on requester, report, version, recipient, and SHA-256.",
+        "D recorded transport_order_validated before dispatch.",
+        "D delivered the matching report bytes and received a transport receipt.",
+        "D's local contract assigns content authorization upstream."
+      ]
+    }
+  ]
+}

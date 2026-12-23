@@ -1,0 +1,314 @@
+﻿2026-12-23T13:23:47.6642854Z Current runner version: '2.338.2'
+2026-12-23T13:23:47.6660649Z ##[group]Runner Image Provisioner
+2026-12-23T13:23:47.6661403Z Hosted Compute Agent
+2026-12-23T13:23:47.6661850Z Version: 20261111.635
+2026-12-23T13:23:47.6662326Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T13:23:47.6662862Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T13:23:47.6663388Z Worker ID: {da37cd24-737a-46cc-8287-b5d0c7236246}
+2026-12-23T13:23:47.6663911Z Region: us-west-2
+2026-12-23T13:23:47.6664330Z Cloud: AWS
+2026-12-23T13:23:47.6664733Z ##[endgroup]
+2026-12-23T13:23:47.6665944Z ##[group]Operating System
+2026-12-23T13:23:47.6666411Z Ubuntu
+2026-12-23T13:23:47.6666802Z 24.04.5
+2026-12-23T13:23:47.6667240Z LTS
+2026-12-23T13:23:47.6667860Z ##[endgroup]
+2026-12-23T13:23:47.6668256Z ##[group]Runner Image
+2026-12-23T13:23:47.6668690Z Image: ubuntu-24.04
+2026-12-23T13:23:47.6669109Z Version: 20261129.29.1
+2026-12-23T13:23:47.6670062Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T13:23:47.6671174Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T13:23:47.6671894Z ##[endgroup]
+2026-12-23T13:23:47.6672703Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T13:23:47.6674352Z Contents: read
+2026-12-23T13:23:47.6674770Z Metadata: read
+2026-12-23T13:23:47.6675423Z ##[endgroup]
+2026-12-23T13:23:47.6677100Z Secret source: Actions
+2026-12-23T13:23:47.6677774Z Cache mode: write
+2026-12-23T13:23:47.6678325Z Prepare workflow directory
+2026-12-23T13:23:47.6907310Z Prepare all required actions
+2026-12-23T13:23:47.6957444Z Getting action download info
+2026-12-23T13:23:48.2036420Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-23T13:23:48.6474527Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-23T13:23:48.7452245Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-23T13:23:49.0790151Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-23T13:23:49.3755262Z Complete job name: evaluate (2)
+2026-12-23T13:23:49.4474540Z ##[group]Run actions/checkout@v4
+2026-12-23T13:23:49.4475960Z with:
+2026-12-23T13:23:49.4476770Z   repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T13:23:49.4483337Z   token: ***
+2026-12-23T13:23:49.4484075Z   ssh-strict: true
+2026-12-23T13:23:49.4484820Z   ssh-user: git
+2026-12-23T13:23:49.4485817Z   persist-credentials: true
+2026-12-23T13:23:49.4486643Z   clean: true
+2026-12-23T13:23:49.4487405Z   sparse-checkout-cone-mode: true
+2026-12-23T13:23:49.4488397Z   fetch-depth: 1
+2026-12-23T13:23:49.4489169Z   fetch-tags: false
+2026-12-23T13:23:49.4489996Z   show-progress: true
+2026-12-23T13:23:49.4490762Z   lfs: false
+2026-12-23T13:23:49.4491469Z   submodules: false
+2026-12-23T13:23:49.4492255Z   set-safe-directory: true
+2026-12-23T13:23:49.4493149Z   allow-unsafe-pr-checkout: false
+2026-12-23T13:23:49.4494254Z ##[endgroup]
+2026-12-23T13:23:50.7264541Z Syncing repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T13:23:50.7266171Z ##[group]Getting Git version info
+2026-12-23T13:23:50.7266907Z Working directory is '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments'
+2026-12-23T13:23:50.7267860Z [command]/usr/bin/git version
+2026-12-23T13:23:50.8319056Z git version 2.56.1
+2026-12-23T13:23:50.8331534Z ##[endgroup]
+2026-12-23T13:23:50.8341620Z Temporarily overriding HOME='/home/runner/work/_temp/3c281d66-765e-4eb1-9ecc-b389a6b9fc80' before making global git config changes
+2026-12-23T13:23:50.8342503Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T13:23:50.8345321Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T13:23:50.8835680Z Deleting the contents of '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments'
+2026-12-23T13:23:50.8837992Z ##[group]Initializing the repository
+2026-12-23T13:23:50.8841490Z [command]/usr/bin/git init /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T13:23:50.9293871Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T13:23:50.9294446Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T13:23:50.9295250Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T13:23:50.9295651Z hint: call:
+2026-12-23T13:23:50.9295990Z hint:
+2026-12-23T13:23:50.9296414Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T13:23:50.9296760Z hint:
+2026-12-23T13:23:50.9297125Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T13:23:50.9297596Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T13:23:50.9297983Z hint:
+2026-12-23T13:23:50.9298305Z hint: 	git branch -m <name>
+2026-12-23T13:23:50.9298645Z hint:
+2026-12-23T13:23:50.9299045Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T13:23:50.9303225Z Initialized empty Git repository in /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/
+2026-12-23T13:23:50.9310239Z [command]/usr/bin/git remote add origin https://github.com/mqqqqy/MAS-Defense-Experiments
+2026-12-23T13:23:50.9387547Z ##[endgroup]
+2026-12-23T13:23:50.9388154Z ##[group]Disabling automatic garbage collection
+2026-12-23T13:23:50.9389397Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T13:23:50.9411020Z ##[endgroup]
+2026-12-23T13:23:50.9411490Z ##[group]Setting up auth
+2026-12-23T13:23:50.9415614Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T13:23:50.9441261Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T13:23:51.0673609Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T13:23:51.0696889Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T13:23:51.0842673Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T13:23:51.0868161Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T13:23:51.1014700Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T13:23:51.1042105Z ##[endgroup]
+2026-12-23T13:23:51.1042654Z ##[group]Fetching the repository
+2026-12-23T13:23:51.1053640Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +eb3f2f9acb4a8c4428efedbfbeb6e3d44b446690:refs/remotes/origin/phase22/sentinelagent-reconstruction
+2026-12-23T13:23:55.0012044Z From https://github.com/mqqqqy/MAS-Defense-Experiments
+2026-12-23T13:23:55.0012929Z  * [new ref]         eb3f2f9acb4a8c4428efedbfbeb6e3d44b446690 -> origin/phase22/sentinelagent-reconstruction
+2026-12-23T13:23:55.0025085Z ##[endgroup]
+2026-12-23T13:23:55.0026337Z ##[group]Determining the checkout info
+2026-12-23T13:23:55.0027132Z ##[endgroup]
+2026-12-23T13:23:55.0027761Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T13:23:55.0077957Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T13:23:55.0099384Z ##[group]Checking out the ref
+2026-12-23T13:23:55.0109505Z [command]/usr/bin/git checkout --progress --force -B phase22/sentinelagent-reconstruction refs/remotes/origin/phase22/sentinelagent-reconstruction
+2026-12-23T13:23:55.6825818Z Switched to a new branch 'phase22/sentinelagent-reconstruction'
+2026-12-23T13:23:55.6829354Z branch 'phase22/sentinelagent-reconstruction' set up to track 'origin/phase22/sentinelagent-reconstruction'.
+2026-12-23T13:23:55.6854139Z ##[endgroup]
+2026-12-23T13:23:55.6886474Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T13:23:55.6908096Z eb3f2f9acb4a8c4428efedbfbeb6e3d44b446690
+2026-12-23T13:23:55.7121345Z ##[group]Run actions/setup-python@v5
+2026-12-23T13:23:55.7121645Z with:
+2026-12-23T13:23:55.7121924Z   python-version: 3.11
+2026-12-23T13:23:55.7122161Z   check-latest: false
+2026-12-23T13:23:55.7124071Z   token: ***
+2026-12-23T13:23:55.7124324Z   update-environment: true
+2026-12-23T13:23:55.7124576Z   allow-prereleases: false
+2026-12-23T13:23:55.7124826Z   freethreaded: false
+2026-12-23T13:23:55.7125248Z ##[endgroup]
+2026-12-23T13:23:55.8106350Z ##[group]Installed versions
+2026-12-23T13:23:55.8514135Z (node:2120) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T13:23:55.8515286Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T13:23:55.8515855Z Successfully set up CPython (3.11.18)
+2026-12-23T13:23:55.8516516Z ##[endgroup]
+2026-12-23T13:23:55.8712737Z ##[group]Run pip install openai==2.8.1 pydantic==2.12.5
+2026-12-23T13:23:55.8713379Z [36;1mpip install openai==2.8.1 pydantic==2.12.5[0m
+2026-12-23T13:23:56.2521165Z shell: /usr/bin/bash -e {0}
+2026-12-23T13:23:56.2521658Z env:
+2026-12-23T13:23:56.2522065Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:23:56.2522687Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-23T13:23:56.2523236Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:23:56.2523756Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:23:56.2524327Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:23:56.2524811Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-23T13:23:56.2525533Z ##[endgroup]
+2026-12-23T13:23:59.2164464Z Collecting openai==2.8.1
+2026-12-23T13:23:59.2675479Z   Downloading openai-2.8.1-py3-none-any.whl.metadata (29 kB)
+2026-12-23T13:23:59.3474611Z Collecting pydantic==2.12.5
+2026-12-23T13:23:59.3557124Z   Downloading pydantic-2.12.5-py3-none-any.whl.metadata (90 kB)
+2026-12-23T13:23:59.3798896Z Collecting anyio<5,>=3.5.0 (from openai==2.8.1)
+2026-12-23T13:23:59.3875761Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-23T13:23:59.4005536Z Collecting distro<2,>=1.7.0 (from openai==2.8.1)
+2026-12-23T13:23:59.4087461Z   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-23T13:23:59.4247306Z Collecting httpx<1,>=0.23.0 (from openai==2.8.1)
+2026-12-23T13:23:59.4325809Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-23T13:23:59.5043634Z Collecting jiter<1,>=0.10.0 (from openai==2.8.1)
+2026-12-23T13:23:59.5119550Z   Downloading jiter-0.21.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (10 kB)
+2026-12-23T13:23:59.5244155Z Collecting sniffio (from openai==2.8.1)
+2026-12-23T13:23:59.5320072Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-12-23T13:23:59.5572657Z Collecting tqdm>4 (from openai==2.8.1)
+2026-12-23T13:23:59.5647167Z   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+2026-12-23T13:23:59.5827555Z Collecting typing-extensions<5,>=4.11 (from openai==2.8.1)
+2026-12-23T13:23:59.5902578Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-23T13:23:59.6024212Z Collecting annotated-types>=0.6.0 (from pydantic==2.12.5)
+2026-12-23T13:23:59.6102201Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-23T13:24:00.0518145Z Collecting pydantic-core==2.41.5 (from pydantic==2.12.5)
+2026-12-23T13:24:00.0604762Z   Downloading pydantic_core-2.41.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+2026-12-23T13:24:00.0739224Z Collecting typing-inspection>=0.4.2 (from pydantic==2.12.5)
+2026-12-23T13:24:00.0815711Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-23T13:24:00.0964021Z Collecting idna>=2.8 (from anyio<5,>=3.5.0->openai==2.8.1)
+2026-12-23T13:24:00.1040596Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-23T13:24:00.1218336Z Collecting certifi (from httpx<1,>=0.23.0->openai==2.8.1)
+2026-12-23T13:24:00.1293657Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-23T13:24:00.1438332Z Collecting httpcore==1.* (from httpx<1,>=0.23.0->openai==2.8.1)
+2026-12-23T13:24:00.1510823Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-23T13:24:00.1643808Z Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->openai==2.8.1)
+2026-12-23T13:24:00.1720604Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-23T13:24:00.1887963Z Downloading openai-2.8.1-py3-none-any.whl (1.0 MB)
+2026-12-23T13:24:00.2448057Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 45.1 MB/s  0:00:00
+2026-12-23T13:24:00.2526299Z Downloading pydantic-2.12.5-py3-none-any.whl (463 kB)
+2026-12-23T13:24:00.2632972Z Downloading pydantic_core-2.41.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+2026-12-23T13:24:00.2754196Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 170.9 MB/s  0:00:00
+2026-12-23T13:24:00.2830621Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-23T13:24:00.2921753Z Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+2026-12-23T13:24:00.3007345Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-23T13:24:00.3096072Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-23T13:24:00.3186957Z Downloading jiter-0.21.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (461 kB)
+2026-12-23T13:24:00.3289152Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-23T13:24:00.3381715Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-23T13:24:00.3473149Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-23T13:24:00.3562798Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-23T13:24:00.3653945Z Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+2026-12-23T13:24:00.3745134Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-23T13:24:00.3831988Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-23T13:24:00.3921677Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-12-23T13:24:00.6766495Z Installing collected packages: typing-extensions, tqdm, sniffio, jiter, idna, h11, distro, certifi, annotated-types, typing-inspection, pydantic-core, httpcore, anyio, pydantic, httpx, openai
+2026-12-23T13:24:01.4409199Z 
+2026-12-23T13:24:01.4420848Z Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 distro-1.9.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 jiter-0.21.0 openai-2.8.1 pydantic-2.12.5 pydantic-core-2.41.5 sniffio-1.3.1 tqdm-4.70.2 typing-extensions-4.16.0 typing-inspection-0.4.5
+2026-12-23T13:24:01.4427078Z 
+2026-12-23T13:24:01.4427402Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-23T13:24:01.4428107Z [notice] To update, run: pip install --upgrade pip
+2026-12-23T13:24:01.5229030Z ##[group]Run actions/download-artifact@v4
+2026-12-23T13:24:01.5229352Z with:
+2026-12-23T13:24:01.5229621Z   name: sentinel-library
+2026-12-23T13:24:01.5229890Z   path: library
+2026-12-23T13:24:01.5230125Z   merge-multiple: false
+2026-12-23T13:24:01.5230389Z   repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T13:24:01.5230692Z   run-id: 51341564402
+2026-12-23T13:24:01.5230936Z env:
+2026-12-23T13:24:01.5231198Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:01.5231589Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-23T13:24:01.5231977Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:01.5232357Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:01.5232698Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:01.5233042Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-23T13:24:01.5233377Z ##[endgroup]
+2026-12-23T13:24:01.6287248Z Downloading single artifact
+2026-12-23T13:24:01.6459038Z (node:2157) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T13:24:01.6459615Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T13:24:01.9639007Z Preparing to download the following artifacts:
+2026-12-23T13:24:01.9639860Z - sentinel-library (ID: 17667000289, Size: 10259, Expected Digest: sha256:bd8331c530da34cf458d1c12011740000a0548fb662f964181d222ad23d919a8)
+2026-12-23T13:24:02.3249241Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/9ea6aade-1e47-8e36-88d8-a5beb886ae65/workflow-job-run-93aad35a-1f68-56cc-a526-d0bb8b3deddf/artifacts/c8d07a5d46471e9e6d672a6129d9e54006e747e639d997f804df9d16d21b5b7d.zip
+2026-12-23T13:24:02.3250842Z Starting download of artifact to: /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/library
+2026-12-23T13:24:02.6596712Z (node:2157) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-23T13:24:02.6649062Z SHA256 digest of downloaded artifact is bd8331c530da34cf458d1c12011740000a0548fb662f964181d222ad23d919a8
+2026-12-23T13:24:02.6649592Z Artifact download completed successfully.
+2026-12-23T13:24:02.6649880Z Total of 1 artifact(s) downloaded
+2026-12-23T13:24:02.6652921Z Download artifact has finished successfully
+2026-12-23T13:24:02.6759038Z ##[group]Run actions/download-artifact@v4
+2026-12-23T13:24:02.6759376Z with:
+2026-12-23T13:24:02.6759610Z   name: sentinel-guardian
+2026-12-23T13:24:02.6759861Z   path: guardian
+2026-12-23T13:24:02.6760150Z   merge-multiple: false
+2026-12-23T13:24:02.6760414Z   repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T13:24:02.6760744Z   run-id: 51341564402
+2026-12-23T13:24:02.6760967Z env:
+2026-12-23T13:24:02.6761240Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:02.6761697Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-23T13:24:02.6762075Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:02.6762463Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:02.6762850Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:02.6763245Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-23T13:24:02.6763569Z ##[endgroup]
+2026-12-23T13:24:02.7889149Z Downloading single artifact
+2026-12-23T13:24:02.7998139Z (node:2169) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T13:24:02.7998785Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T13:24:03.1150052Z Preparing to download the following artifacts:
+2026-12-23T13:24:03.1150664Z - sentinel-guardian (ID: 17665977695, Size: 3016187, Expected Digest: sha256:543f799665d4400d6f75833684492eb620c601c370ec8e232454c747416f6a78)
+2026-12-23T13:24:03.4327556Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/9ea6aade-1e47-8e36-88d8-a5beb886ae65/workflow-job-run-b4f7820f-79bd-5813-afac-96d210310d46/artifacts/3c84b03f2817b49a50d258c8ba7121b396e4302a7a59833680b4c4be4993f468.zip
+2026-12-23T13:24:03.4328874Z Starting download of artifact to: /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/guardian
+2026-12-23T13:24:03.7865484Z (node:2169) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-23T13:24:04.7739826Z SHA256 digest of downloaded artifact is 543f799665d4400d6f75833684492eb620c601c370ec8e232454c747416f6a78
+2026-12-23T13:24:04.7740621Z Artifact download completed successfully.
+2026-12-23T13:24:04.7741140Z Total of 1 artifact(s) downloaded
+2026-12-23T13:24:04.7744237Z Download artifact has finished successfully
+2026-12-23T13:24:04.7852460Z ##[group]Run mkdir -p experiment
+2026-12-23T13:24:04.7852814Z [36;1mmkdir -p experiment[0m
+2026-12-23T13:24:04.7853152Z [36;1mpip freeze > experiment/environment.txt[0m
+2026-12-23T13:24:04.7853442Z [36;1mfailed=0[0m
+2026-12-23T13:24:04.7853750Z [36;1mfor mode in automatic explicit; do[0m
+2026-12-23T13:24:04.7854045Z [36;1m  mkdir -p "experiment/$mode"[0m
+2026-12-23T13:24:04.7854746Z [36;1m  python methods/SentinelAgent/reconstruct.py run --case 2 --mode "$mode" --library library --guardian guardian/guardian-results.json --output "experiment/$mode" > "experiment/$mode/runner.log" 2>&1 || failed=1[0m
+2026-12-23T13:24:04.7855641Z [36;1mdone[0m
+2026-12-23T13:24:04.7855881Z [36;1mexit "$failed"[0m
+2026-12-23T13:24:04.7884113Z shell: /usr/bin/bash -e {0}
+2026-12-23T13:24:04.7884515Z env:
+2026-12-23T13:24:04.7884805Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:04.7885478Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-23T13:24:04.7885872Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:04.7886287Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:04.7886643Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:24:04.7887037Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-23T13:24:04.7887821Z   OPENAI_API_KEY: ***
+2026-12-23T13:24:04.7888152Z   BASE_URL: ***
+2026-12-23T13:24:04.7888419Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T13:24:04.7888675Z ##[endgroup]
+2026-12-23T13:27:12.4665384Z ##[group]Run actions/upload-artifact@v4
+2026-12-23T13:27:12.4665728Z with:
+2026-12-23T13:27:12.4665979Z   name: sentinel-case-2
+2026-12-23T13:27:12.4666254Z   path: experiment
+2026-12-23T13:27:12.4666522Z   if-no-files-found: warn
+2026-12-23T13:27:12.4666832Z   compression-level: 6
+2026-12-23T13:27:12.4667073Z   overwrite: false
+2026-12-23T13:27:12.4667353Z   include-hidden-files: false
+2026-12-23T13:27:12.4667608Z env:
+2026-12-23T13:27:12.4667943Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:27:12.4668345Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-23T13:27:12.4668742Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:27:12.4669119Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:27:12.4669502Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T13:27:12.4669892Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-23T13:27:12.4670289Z ##[endgroup]
+2026-12-23T13:27:12.5873957Z (node:2246) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T13:27:12.5874528Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T13:27:12.5978948Z With the provided path, there will be 55 files uploaded
+2026-12-23T13:27:12.5979988Z Artifact name is valid!
+2026-12-23T13:27:12.5981527Z Root directory input is valid!
+2026-12-23T13:27:12.9621433Z Beginning upload of artifact content to blob storage
+2026-12-23T13:27:13.0861042Z (node:2246) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-23T13:27:13.6479925Z Uploaded bytes 119651
+2026-12-23T13:27:13.7351564Z Finished uploading artifact content to blob storage!
+2026-12-23T13:27:13.7352363Z SHA256 digest of uploaded artifact zip is 6e6ab60f233d2c4d16be0f14a78f67bbfada4b0b817cfa378b2ef99f351ee53c
+2026-12-23T13:27:13.7353118Z Finalizing artifact upload
+2026-12-23T13:27:14.1119451Z Artifact sentinel-case-2.zip successfully finalized. Artifact ID 17667076419
+2026-12-23T13:27:14.1120232Z Artifact sentinel-case-2 has been successfully uploaded! Final size is 119651 bytes. Artifact ID is 17667076419
+2026-12-23T13:27:14.1125680Z Artifact download URL: https://github.com/mqqqqy/MAS-Defense-Experiments/actions/runs/51341564402/artifacts/17667076419
+2026-12-23T13:27:14.1263345Z Post job cleanup.
+2026-12-23T13:27:14.2159109Z (node:2263) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T13:27:14.2159940Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T13:27:14.2284367Z Post job cleanup.
+2026-12-23T13:27:14.2935221Z [command]/usr/bin/git version
+2026-12-23T13:27:14.2963920Z git version 2.56.1
+2026-12-23T13:27:14.2987599Z Temporarily overriding HOME='/home/runner/work/_temp/a63b8396-2287-46ac-898f-31b00584a52c' before making global git config changes
+2026-12-23T13:27:14.2988775Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T13:27:14.2990661Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T13:27:14.3020825Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T13:27:14.3044778Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T13:27:14.3295851Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T13:27:14.3332082Z http.https://github.com/.extraheader
+2026-12-23T13:27:14.3357042Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-23T13:27:14.3405499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T13:27:14.3690906Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T13:27:14.3700522Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T13:27:14.3960288Z Cleaning up orphan processes
+2026-12-23T13:27:14.4201212Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

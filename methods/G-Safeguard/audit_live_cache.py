@@ -1,7 +1,7 @@
 """Verify prior actual successes survived resumes byte-for-byte."""
 import collections,hashlib,json,pathlib,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[2];r=ROOT/'runs/gsafeguard-csqa-live';out=[]
-for attempt in [1,2]:
+for attempt in [1,2,3]:
  z=zipfile.ZipFile(r/f'attempt-{attempt}/artifact.zip');matches=[]
  for name in z.namelist():
   if name.startswith('live-output/api-responses/') or (name.startswith('live-output/case-') and name.endswith('.json')):

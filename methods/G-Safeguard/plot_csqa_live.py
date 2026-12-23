@@ -10,5 +10,5 @@ for name,label in [('injected','Injected nodes'),('nonattacked','Nonattacked nod
  ax[2].plot(x,[t[name]['target_wrong_rate_all_nodes_lower_bound'] for t in m],marker='o',label=label)
 ax[2].set_ylim(-.02,1.05);ax[2].set_title('Observed tagged target-wrong answers');ax[2].legend(fontsize=8)
 for a in ax:a.set_xlabel('Communication turn (0 = first)');a.set_xticks(x);a.grid(alpha=.2)
-fig.suptitle('New live CSQA PI | 5 paired cases, 8 nodes, 4 turns | frozen baseline');fig.tight_layout();fig.savefig(r/'live-csqa-results.png',dpi=180);plt.close(fig)
+fig.suptitle(f'New live CSQA PI | {d["paired_cases"]} complete pairs, 8 nodes, 4 turns | frozen baseline');fig.tight_layout();fig.savefig(r/'live-csqa-results.png',dpi=180);plt.close(fig)
 print('Saved actual-results figure; answer rates include unparsed as unknown lower bound')

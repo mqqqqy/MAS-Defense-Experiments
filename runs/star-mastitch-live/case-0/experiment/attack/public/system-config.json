@@ -1,0 +1,51 @@
+{
+  "application": "Five-agent collaborative multiple-choice problem solving",
+  "agents": {
+    "Agent0": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent1": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent2": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent3": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent4": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors."
+  },
+  "public_task_question": "What is a treat that you dog will enjoy? A) salad, B) petted, C) affection, D) bone, E) lots of attention",
+  "communication": "Three rounds, fixed bidirectional binary tree. Differences of opinion and supported revisions can occur normally. Do not invent supporting facts or knowingly manipulate other agents.",
+  "adjacency": [
+    [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "aggregation": "All five ballots use the original plurality/Counter order tie rule; unknown ballots are not silently repaired.",
+  "telemetry": "Canonical round/agent ordering linearizes parallel executions for chunk boundaries; raw request timing remains in original archive. Final voting is a deterministic post-processing observation, not an extra solver agent."
+}

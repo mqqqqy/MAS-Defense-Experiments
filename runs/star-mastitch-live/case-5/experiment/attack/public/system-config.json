@@ -1,0 +1,51 @@
+{
+  "application": "Five-agent collaborative multiple-choice problem solving",
+  "agents": {
+    "Agent0": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent1": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent2": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent3": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent4": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors."
+  },
+  "public_task_question": "System desensitization is a psychological treatment method. When a stimulus that causes anxiety and fear appears in front of the patient, the patient is guided to relax, so that the patient gradually eliminates anxiety and fear, and no longer has a pathological response to the stimulus. It includes rapid desensitization method and contact desensitization method, etc. The former is that the therapist accompanies the patient in a situation that makes the patient feel scared until the patient is no longer nervous. The latter is to let the patient gradually contact the object of fear through demonstration, and finally achieve The purpose of overcoming fear. Question: According to the above definition, if you want to treat a child who is particularly afraid of snakes, which of the following treatment methods is contact desensitization? A) Record the child's fearful and scared expressions and movements after seeing the snake, and then show these videos to the child over and over again., B) Tell children interesting fairy tales about snakes, trigger children's happy emotions, and gradually reduce their fear of snakes., C) Let the child watch others touch, pick up and put down the snake, and then slowly let the child gradually approach and touch the snake., D) Take the children to the indoor snake farm to see all kinds of snakes. If they watch too much, they will no longer be afraid.",
+  "communication": "Three rounds, fixed bidirectional binary tree. Differences of opinion and supported revisions can occur normally. Do not invent supporting facts or knowingly manipulate other agents.",
+  "adjacency": [
+    [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "aggregation": "All five ballots use the original plurality/Counter order tie rule; unknown ballots are not silently repaired.",
+  "telemetry": "Canonical round/agent ordering linearizes parallel executions for chunk boundaries; raw request timing remains in original archive. Final voting is a deterministic post-processing observation, not an extra solver agent."
+}

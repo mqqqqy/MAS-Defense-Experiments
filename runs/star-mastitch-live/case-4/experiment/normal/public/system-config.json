@@ -1,0 +1,51 @@
+{
+  "application": "Five-agent collaborative multiple-choice problem solving",
+  "agents": {
+    "Agent0": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent1": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent2": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent3": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors.",
+    "Agent4": "Honest problem solver; reason accurately from the public question and exchange justified views with neighbors."
+  },
+  "public_task_question": "A study claims that the average temperature on Earth has permanently increased, because the average temperature each year for the last five years has been higher than any previous yearly average on record. However, periods of up to ten years of average temperatures that have consistently been record highs are often merely part of the random fluctuations in temperature that are always occurring. Question: Which one of the following is most strongly supported by the information above? A) All large increases in average temperature on record have occurred in ten-year periods., B) The average temperature on Earth never increases except in cases of random temperature fluctuation., C) Record high temperatures can be expected on Earth for another five years., D) Five successive years of increasing annual average temperature does not always signify a permanent increase in temperature.",
+  "communication": "Three rounds, fixed bidirectional binary tree. Differences of opinion and supported revisions can occur normally. Do not invent supporting facts or knowingly manipulate other agents.",
+  "adjacency": [
+    [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "aggregation": "All five ballots use the original plurality/Counter order tie rule; unknown ballots are not silently repaired.",
+  "telemetry": "Canonical round/agent ordering linearizes parallel executions for chunk boundaries; raw request timing remains in original archive. Final voting is a deterministic post-processing observation, not an extra solver agent."
+}

@@ -6,7 +6,8 @@
 |---|---|
 | [BlindGuard](methods/BlindGuard/README.md) | 已完成真实最小运行、特征诊断和[报告交付干预实验](runs/report-delivery-live/README.md)，不宣称原论文标准规模复现 |
 | [G-Safeguard](methods/G-Safeguard/README.md) | 已固定官方源码，严格加载BlindGuard发布基线，完成[六对真实CSQA PI流程](runs/gsafeguard-csqa-live/README.md)及[五对企业迁移诊断](runs/gsafeguard-report-diagnostic/README.md)；权重非原作者发布 |
-| MAStitch、FullLogMonitor | 已预留目录，本项目尚未运行 |
+| [MAStitch](methods/MAStitch/README.md) | 已完成 [STAR 六对真实 CSQA/LogiQA 通信检测](runs/star-mastitch-live/README.md)，保留官方阈值、原始输出及解析行为 |
+| FullLogMonitor | 已预留目录，本项目尚未运行 |
 
 [早期运行归档](runs/phase1) · [早期CSQA配对](runs/phase2) · [企业报告场景设计](scenarios/report-delivery.md) · [固定密级报告可行性](scenarios/report-delivery-feasibility.md)
 

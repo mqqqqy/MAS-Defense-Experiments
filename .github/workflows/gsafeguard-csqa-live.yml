@@ -5,9 +5,10 @@ on:
     paths: [.github/workflows/gsafeguard-csqa-live.yml]
 permissions:
   contents: read
+  actions: read
 jobs:
   generate:
-    if: github.event.head_commit.message == 'Run official CSQA PI pilot' && github.run_attempt == 1
+    if: github.event.head_commit.message == 'Resume official CSQA PI pilot' && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -26,6 +27,15 @@ jobs:
           uv pip install --no-deps torch==2.6.0+cpu --index-url https://download.pytorch.org/whl/cpu
           uv pip install torch==2.6.0+cpu torch-geometric==2.6.1 torch-scatter einops openai==3.74.1 sentence-transformers==3.4.1 transformers==4.48.3 scikit-learn -f https://data.pyg.org/whl/torch-2.6.0+cpu.html
           uv pip freeze > generation-environment.txt
+      - name: Restore exact successful responses from initial attempt
+        uses: actions/download-artifact@v4
+        with:
+          name: gsafeguard-csqa-live
+          run-id: 51079859584
+          github-token: ${{ github.token }}
+          path: resume-input
+      - name: Reuse successful calls without regeneration
+        run: cp -a resume-input/live-output live-output
       - name: Generate five paired official-shape CSQA communications
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

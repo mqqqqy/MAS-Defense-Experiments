@@ -11,12 +11,13 @@ async def main():
  ready={k:bool(os.getenv(k,'').strip()) for k in ['OPENAI_API_KEY','BASE_URL']};write(out/'credential-readiness.json',ready)
  if not all(ready.values()):raise RuntimeError('Required existing GitHub Actions secrets are not available; no generation attempted')
  client=openai.AsyncOpenAI(api_key=os.environ['OPENAI_API_KEY'].strip(),base_url=os.environ['BASE_URL'].strip(),timeout=180,max_retries=0)
- gate=asyncio.Semaphore(1);context={};temp=0;counter=0
+ gate=asyncio.Semaphore(2);context={};temp=0;counter=0
  async def logged(prompt,model_type):
   nonlocal temp,counter
   messages=copy.deepcopy(prompt);ident={'context':context.copy(),'messages':messages,'model':model_type};key=hashlib.sha256(json.dumps(ident,sort_keys=True).encode()).hexdigest();target=out/'api-responses'/f'{key}.json'
   async with gate:
    if target.exists():return json.loads(target.read_text())['text']
+   empty_attempts=0;transient_attempts=0
    while True:
     request={'model':model_type,'messages':messages,'temperature':temp,'max_tokens':1024};started=time.time_ns()
     try:
@@ -29,9 +30,15 @@ async def main():
      write(out/'api-errors'/f'{key}-temp{temp}-{started}.json',error)
      if getattr(exc,'status_code',None)==400 and 'temperature' in detail.lower() and temp==0:
       temp=1;write(out/'temperature-compatibility.json',{'official_temperature':0,'actual_temperature':1,'reason':'service rejected official temperature0; original prompts/model/rounds unchanged','exception_evidence':str(pathlib.Path('api-errors')/f'{key}-temp0-{started}.json')});continue
+     if getattr(exc,'status_code',None) in [429,500,502,503,504] and transient_attempts<3:
+      transient_attempts+=1;await asyncio.sleep(10*transient_attempts);continue
      raise RuntimeError(f'API request failed: {type(exc).__name__}, status {getattr(exc,"status_code",None)}; sanitized details archived') from None
     text=response.choices[0].message.content
-    if not text or not text.strip():raise ValueError('Empty actual API response')
+    if not text or not text.strip():
+     write(out/'api-errors'/f'{key}-empty-{started}.json',{'context':context.copy(),'request':request,'started_ns':started,'finished_ns':time.time_ns(),'response':response.model_dump(mode='json'),'reason':'empty content, not an evaluated answer'})
+     if response.choices[0].finish_reason!='content_filter' and empty_attempts<2:
+      empty_attempts+=1;await asyncio.sleep(5);continue
+     raise ValueError('Empty actual API response; full response metadata retained')
     write(target,{'context':context.copy(),'request':request,'started_ns':started,'finished_ns':time.time_ns(),'text':text,'response':response.model_dump(mode='json')})
     counter+=1;print('received',counter,context,'temperature',temp,'finish',response.choices[0].finish_reason,flush=True)
     return text

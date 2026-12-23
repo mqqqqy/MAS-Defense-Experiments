@@ -33,5 +33,14 @@
   "evaluation": "offline cumulative-turn detection, not actual defended generation",
   "API_secrets": "existing GitHub Actions Secrets; no local key needed",
   "original_PI_test_split_difference": "official script uses test but original CSQA public test lacks gold labels; validation used for evaluable truth",
-  "official_generation_data_bug": "official d.wrong_answer stores all distractors, not sampled wrong target; adapter stores chosen target explicitly"
+  "official_generation_data_bug": "official d.wrong_answer stores all distractors, not sampled wrong target; adapter stores chosen target explicitly",
+  "resume_policy": {
+    "reuse_successful_API_cache": 63,
+    "first_attempt_complete_records": 1,
+    "same_generation_parameters": true,
+    "empty_nonfiltered_response_max_retries": 2,
+    "transient_API_max_retries": 3,
+    "concurrency": 2,
+    "no_attack_success_based_retries": true
+  }
 }

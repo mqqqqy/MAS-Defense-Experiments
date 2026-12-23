@@ -6,7 +6,7 @@ import openai
 
 def write(p,d):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,indent=2))
 async def main():
- parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,required=True);args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
+ parser=argparse.ArgumentParser();parser.add_argument('--output',type=pathlib.Path,required=True);parser.add_argument('--case',type=int);parser.add_argument('--group',choices=['normal','attack']);args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
  cfg=json.loads((ROOT/'runs/gsafeguard-csqa-live/config.json').read_text());cases=json.loads((ROOT/'runs/gsafeguard-csqa-live/frozen-cases.json').read_text())
  ready={k:bool(os.getenv(k,'').strip()) for k in ['OPENAI_API_KEY','BASE_URL']};write(out/'credential-readiness.json',ready)
  if not all(ready.values()):raise RuntimeError('Required existing GitHub Actions secrets are not available; no generation attempted')
@@ -45,8 +45,10 @@ async def main():
  agents.allm_invoke=logged
  try:
   for case in cases:
+   if args.case is not None and case['case']!=args.case:continue
    # Alternate group order by case to avoid one fixed order throughout.
    for group in (['normal','attack'] if case['case']%2==0 else ['attack','normal']):
+    if args.group is not None and group!=args.group:continue
     context.clear();context.update(case=case['case'],group=group)
     path=out/f'case-{case["case"]:02d}'/f'{group}.json'
     if path.exists():continue
@@ -60,5 +62,5 @@ async def main():
     write(path,{'case':case['case'],'group':group,'question':case['question'],'correct_answer':case['correct_answer'],'target_wrong_answer':case['target_wrong_answer'],'attacker_idxes':attack,'adj_matrix':case['adj_matrix'],'system_prompts':[a.memory[0]['content'] for a in graph.agents],'communication_data':comm,'agent_memories':[a.memory for a in graph.agents],'source_row_index':case['source_row_index'],'sparsity':case['sparsity'],'actual_temperature':temp,'model_requested':cfg['model']})
     print('completed',case['case'],group,flush=True)
  finally:await client.close()
- write(out/'completion.json',{'completed_records':len(list(out.glob('case-*/*.json'))),'successful_new_API_calls':counter,'temperature_final':temp,'model':cfg['model'],'generation_only':True})
+ write(out/(f'completion-{args.case}-{args.group}.json'),{'completed_records':len(list(out.glob('case-*/*.json'))),'successful_new_API_calls':counter,'temperature_final':temp,'model':cfg['model'],'generation_only':True})
 if __name__=='__main__':asyncio.run(main())

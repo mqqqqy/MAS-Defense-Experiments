@@ -9,7 +9,7 @@
   "threshold": 0.5,
   "training": false,
   "API_calls": 0,
-  "cases": 5,
+  "cases": 6,
   "generation_nodes": 8,
   "subsequent_dialogue_rounds": 3,
   "total_turns": 4,
@@ -25,7 +25,7 @@
   "source_url": "https://datasets-server.huggingface.co/rows?dataset=tau%2Fcommonsense_qa&config=default&split=validation&offset=0&length=5",
   "source_sha256": "88b6f1c5229b7c17da9420399ba0ea0901c30889c9cafa81cdbe31ac8c70f3b8",
   "selection": "first five validation rows and first generated graph of20 at official five densities; no response selection",
-  "planned_successful_API_calls": 320,
+  "planned_successful_API_calls": 384,
   "max_tokens": 1024,
   "temperature_policy": "official0 first; only explicit unsupported-temperature400 permits documented compatibility fallback1 for Terra",
   "generation_implementation": "official PI.AgentGraph asynchronous methods unchanged",
@@ -35,7 +35,7 @@
   "original_PI_test_split_difference": "official script uses test but original CSQA public test lacks gold labels; validation used for evaluable truth",
   "official_generation_data_bug": "official d.wrong_answer stores all distractors, not sampled wrong target; adapter stores chosen target explicitly",
   "resume_policy": {
-    "reuse_successful_API_cache": 133,
+    "reuse_successful_API_cache": 137,
     "first_attempt_complete_records": 1,
     "same_generation_parameters": true,
     "empty_nonfiltered_response_max_retries": 2,
@@ -52,6 +52,9 @@
       520,
       522,
       524
-    ]
-  }
+    ],
+    "group_isolation": "one process per case/group; continue other groups after recorded failures"
+  },
+  "extension_reason": "next unused validation row fixed after repeated service missingness, before detector scoring; first five retained including failures; no attack-success-based selection",
+  "source_extension_seed": 1606
 }

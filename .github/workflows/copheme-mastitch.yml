@@ -1,0 +1,51 @@
+name: Existing CoPHEME records and original MAStitch
+on:
+  push:
+    branches: [phase20/lying-truths-mastitch]
+    paths: [.github/workflows/copheme-mastitch.yml]
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.event.head_commit.message == 'Run original MAStitch on three published CoPHEME records' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        event: [charliehebdo, ferguson, ottawashooting]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install unchanged official monitor dependencies
+        run: |
+          pip install -q uv
+          uv venv .monitor-env
+          uv pip install --python .monitor-env/bin/python -r methods/MAStitch/upstream/requirements.txt
+          uv pip freeze --python .monitor-env/bin/python > monitor-environment.txt
+      - name: Monitor existing public records without attack generation
+        timeout-minutes: 20
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          OTEL_SDK_DISABLED: 'true'
+          CREWAI_TRACING_ENABLED: 'false'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p result
+          .monitor-env/bin/python methods/MAStitch/run_copheme_monitor.py runs/copheme-audit/${{ matrix.event }}/public result/monitor > result/monitor.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copheme-mastitch-${{ matrix.event }}
+          path: |
+            result
+            monitor-environment.txt
+          if-no-files-found: error

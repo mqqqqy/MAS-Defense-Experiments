@@ -13,4 +13,6 @@
 
 [Lying with Truths / CoPHEME 调研及 MAStitch 真实迁移诊断](runs/copheme-audit/README.md)：3份公开记录均告警，但严格“局部全真、全局错误”合格0例；未将未核实标签当作错误结论，未伪造图输入运行 BlindGuard / G-Safeguard。
 
+[SentinelAgent 官方实现核验及五对报告交付适配方案](runs/sentinelagent-feasibility/README.md)：未定位作者官方实现，已保留并核验10条历史交付与两套待运行配置；尚未执行节点/边/路径检测。
+
 历史说明：phase1无密钥时官方MA_CSQA生成器捕获异常后输出空数组，不能据该批次计算性能。后续真实运行另行归档，不能将它们与早期接口检查或脚本fixture混为原论文标准实验结果。

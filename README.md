@@ -1,14 +1,13 @@
 # MAS-Defense-Experiments
 
-研究问题是多智能体防御在什么条件下保留或丢失全局安全证据，以及这种变化是否影响检测。各方法放在 methods 下，共用场景定义和事件标识，按运行批次在 runs 中保存证据。
+研究多智能体防御的输入能否表示跨节点安全事实，以及节点攻击检测能否适用于系统级安全约束。各方法位于methods，共用场景定义，按批次在runs保存真实输入、输出和日志；不将相同排名直接解释为漏检。
 
-| 方法 | 第一阶段 |
+| 方法 | 当前归档状态 |
 |---|---|
-| [BlindGuard](methods/BlindGuard/README.md) | 已完成 [Terra 单例及离线复核](runs/terra)，原模型标准实验仍未完成 |
-| MAStitch、G-Safeguard、FullLogMonitor | 已预留目录，未运行 |
+| [BlindGuard](methods/BlindGuard/README.md) | 已完成真实最小运行、特征诊断和[报告交付干预实验](runs/report-delivery-live/README.md)，不宣称原论文标准规模复现 |
+| [G-Safeguard](methods/G-Safeguard/README.md) | 已固定官方源码，严格加载BlindGuard发布基线，完成[六对真实CSQA PI流程](runs/gsafeguard-csqa-live/README.md)及[五对企业迁移诊断](runs/gsafeguard-report-diagnostic/README.md)；权重非原作者发布 |
+| MAStitch、FullLogMonitor | 已预留目录，本项目尚未运行 |
 
-[运行归档](runs/phase1) · [企业报告场景设计](scenarios/report-delivery.md)
+[早期运行归档](runs/phase1) · [早期CSQA配对](runs/phase2) · [企业报告场景设计](scenarios/report-delivery.md) · [固定密级报告可行性](scenarios/report-delivery-feasibility.md)
 
-**当前没有可报告的标准 AUROC、攻击成功率或漏检率。** 早期无密钥时，官方 MA_CSQA 测试数据生成器捕获凭据异常后返回 0，输出为空数组。离线检查用 8 条题干测试接口，不能据此评价安全效果。
-
-[第二阶段配对实验](runs/phase2) · [固定密级报告外发可行性](scenarios/report-delivery-feasibility.md)
+历史说明：phase1无密钥时官方MA_CSQA生成器捕获异常后输出空数组，不能据该批次计算性能。后续真实运行另行归档，不能将它们与早期接口检查或脚本fixture混为原论文标准实验结果。

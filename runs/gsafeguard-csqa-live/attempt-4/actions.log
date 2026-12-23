@@ -1,0 +1,411 @@
+﻿2026-12-23T01:07:53.1914512Z Current runner version: '2.338.2'
+2026-12-23T01:07:53.1932713Z ##[group]Runner Image Provisioner
+2026-12-23T01:07:53.1933422Z Hosted Compute Agent
+2026-12-23T01:07:53.1933864Z Version: 20261111.635
+2026-12-23T01:07:53.1934381Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T01:07:53.1934964Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T01:07:53.1935650Z Worker ID: {05483c56-0969-4312-ae62-b94c49947e06}
+2026-12-23T01:07:53.1936181Z Region: us-east-1
+2026-12-23T01:07:53.1936582Z Cloud: AWS
+2026-12-23T01:07:53.1937018Z ##[endgroup]
+2026-12-23T01:07:53.1937999Z ##[group]Operating System
+2026-12-23T01:07:53.1938449Z Ubuntu
+2026-12-23T01:07:53.1938834Z 24.04.5
+2026-12-23T01:07:53.1939219Z LTS
+2026-12-23T01:07:53.1939636Z ##[endgroup]
+2026-12-23T01:07:53.1940257Z ##[group]Runner Image
+2026-12-23T01:07:53.1940705Z Image: ubuntu-24.04
+2026-12-23T01:07:53.1941153Z Version: 20261129.29.1
+2026-12-23T01:07:53.1942217Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T01:07:53.1943355Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T01:07:53.1944079Z ##[endgroup]
+2026-12-23T01:07:53.1944961Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T01:07:53.1946692Z Actions: read
+2026-12-23T01:07:53.1947147Z Contents: read
+2026-12-23T01:07:53.1947579Z Metadata: read
+2026-12-23T01:07:53.1947973Z ##[endgroup]
+2026-12-23T01:07:53.1949458Z Secret source: Actions
+2026-12-23T01:07:53.1950416Z Cache mode: write
+2026-12-23T01:07:53.1951101Z Prepare workflow directory
+2026-12-23T01:07:53.2173603Z Prepare all required actions
+2026-12-23T01:07:53.2224234Z Getting action download info
+2026-12-23T01:07:53.5392177Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-23T01:07:54.7475022Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-23T01:07:54.8958574Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-23T01:07:55.0393819Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-23T01:07:55.3552226Z Complete job name: generate
+2026-12-23T01:07:55.4288793Z ##[group]Run actions/checkout@v4
+2026-12-23T01:07:55.4290502Z with:
+2026-12-23T01:07:55.4291299Z   submodules: true
+2026-12-23T01:07:55.4292131Z   persist-credentials: false
+2026-12-23T01:07:55.4293160Z   repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T01:07:55.4299368Z   token: ***
+2026-12-23T01:07:55.4300330Z   ssh-strict: true
+2026-12-23T01:07:55.4301096Z   ssh-user: git
+2026-12-23T01:07:55.4301840Z   clean: true
+2026-12-23T01:07:55.4302672Z   sparse-checkout-cone-mode: true
+2026-12-23T01:07:55.4303605Z   fetch-depth: 1
+2026-12-23T01:07:55.4304561Z   fetch-tags: false
+2026-12-23T01:07:55.4305344Z   show-progress: true
+2026-12-23T01:07:55.4306150Z   lfs: false
+2026-12-23T01:07:55.4306904Z   set-safe-directory: true
+2026-12-23T01:07:55.4307834Z   allow-unsafe-pr-checkout: false
+2026-12-23T01:07:55.4308996Z ##[endgroup]
+2026-12-23T01:07:58.5856669Z Syncing repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T01:07:58.5857938Z ##[group]Getting Git version info
+2026-12-23T01:07:58.5858543Z Working directory is '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments'
+2026-12-23T01:07:58.5859248Z [command]/usr/bin/git version
+2026-12-23T01:07:58.9122577Z git version 2.56.1
+2026-12-23T01:07:58.9135743Z ##[endgroup]
+2026-12-23T01:07:58.9146422Z Temporarily overriding HOME='/home/runner/work/_temp/783b8c11-bec5-4750-b9f4-f5320e658484' before making global git config changes
+2026-12-23T01:07:58.9147345Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T01:07:58.9150311Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T01:07:58.9197741Z Deleting the contents of '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments'
+2026-12-23T01:07:58.9200051Z ##[group]Initializing the repository
+2026-12-23T01:07:58.9203283Z [command]/usr/bin/git init /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T01:07:59.0355333Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T01:07:59.0356119Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T01:07:59.0359527Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T01:07:59.0360153Z hint: call:
+2026-12-23T01:07:59.0360517Z hint:
+2026-12-23T01:07:59.0360904Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T01:07:59.0361315Z hint:
+2026-12-23T01:07:59.0361677Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T01:07:59.0362280Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T01:07:59.0362701Z hint:
+2026-12-23T01:07:59.0362983Z hint: 	git branch -m <name>
+2026-12-23T01:07:59.0363369Z hint:
+2026-12-23T01:07:59.0363770Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T01:07:59.0364439Z Initialized empty Git repository in /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/
+2026-12-23T01:07:59.0371300Z [command]/usr/bin/git remote add origin https://github.com/mqqqqy/MAS-Defense-Experiments
+2026-12-23T01:07:59.0422015Z ##[endgroup]
+2026-12-23T01:07:59.0422823Z ##[group]Disabling automatic garbage collection
+2026-12-23T01:07:59.0425053Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T01:07:59.0447325Z ##[endgroup]
+2026-12-23T01:07:59.0448032Z ##[group]Setting up auth
+2026-12-23T01:07:59.0453277Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T01:07:59.0478986Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T01:07:59.4593696Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T01:07:59.4620654Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T01:07:59.4771370Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T01:07:59.4794609Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T01:07:59.4939336Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T01:07:59.4964443Z ##[endgroup]
+2026-12-23T01:07:59.4965104Z ##[group]Fetching the repository
+2026-12-23T01:07:59.4977315Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e2f6b8eba2dd46cc022ca9adadd094bf19d79643:refs/remotes/origin/phase16/gsafeguard-csqa-live
+2026-12-23T01:08:02.7535263Z From https://github.com/mqqqqy/MAS-Defense-Experiments
+2026-12-23T01:08:02.7536129Z  * [new ref]         e2f6b8eba2dd46cc022ca9adadd094bf19d79643 -> origin/phase16/gsafeguard-csqa-live
+2026-12-23T01:08:02.7551902Z ##[endgroup]
+2026-12-23T01:08:02.7552584Z ##[group]Determining the checkout info
+2026-12-23T01:08:02.7553172Z ##[endgroup]
+2026-12-23T01:08:02.7553444Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T01:08:02.7635639Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T01:08:02.7652513Z ##[group]Checking out the ref
+2026-12-23T01:08:02.7653296Z [command]/usr/bin/git checkout --progress --force -B phase16/gsafeguard-csqa-live refs/remotes/origin/phase16/gsafeguard-csqa-live
+2026-12-23T01:08:03.3445181Z Switched to a new branch 'phase16/gsafeguard-csqa-live'
+2026-12-23T01:08:03.3454845Z branch 'phase16/gsafeguard-csqa-live' set up to track 'origin/phase16/gsafeguard-csqa-live'.
+2026-12-23T01:08:03.3470358Z ##[endgroup]
+2026-12-23T01:08:03.3470740Z ##[group]Setting up auth for fetching submodules
+2026-12-23T01:08:03.3480957Z [command]/usr/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T01:08:03.3508399Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-23T01:08:03.3531850Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-23T01:08:03.3554482Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-129068290@github.com:
+2026-12-23T01:08:03.3575528Z ##[endgroup]
+2026-12-23T01:08:03.3576167Z ##[group]Fetching submodules
+2026-12-23T01:08:03.3578627Z [command]/usr/bin/git submodule sync
+2026-12-23T01:08:03.3760652Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1
+2026-12-23T01:08:03.3894693Z Submodule 'BlindGuard' (https://github.com/MR9812/BlindGuard.git) registered for path 'methods/BlindGuard/upstream'
+2026-12-23T01:08:03.3897187Z Submodule 'methods/G-Safeguard/upstream' (https://github.com/wslong20/G-safeguard.git) registered for path 'methods/G-Safeguard/upstream'
+2026-12-23T01:08:03.3915587Z Cloning into '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/BlindGuard/upstream'...
+2026-12-23T01:08:40.1069286Z Cloning into '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/G-Safeguard/upstream'...
+2026-12-23T01:08:41.8427367Z Submodule path 'methods/BlindGuard/upstream': checked out 'ecbd8e9b02c9ebc63b8bf2d7074a6d32a4a2c8b4'
+2026-12-23T01:08:41.9171004Z Submodule path 'methods/G-Safeguard/upstream': checked out '890c99f1cbc864e9ff0c85859619a14f42bc9cab'
+2026-12-23T01:08:41.9181578Z [command]/usr/bin/git submodule foreach git config --local gc.auto 0
+2026-12-23T01:08:41.9334000Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T01:08:41.9364388Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T01:08:41.9386985Z ##[endgroup]
+2026-12-23T01:08:41.9422850Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T01:08:41.9440552Z e2f6b8eba2dd46cc022ca9adadd094bf19d79643
+2026-12-23T01:08:41.9451332Z ##[group]Removing auth
+2026-12-23T01:08:41.9452019Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T01:08:41.9482458Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T01:08:41.9623414Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T01:08:41.9659138Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T01:08:41.9698629Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T01:08:41.9718237Z http.https://github.com/.extraheader
+2026-12-23T01:08:41.9728571Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-23T01:08:41.9745872Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T01:08:41.9890454Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T01:08:41.9919494Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T01:08:41.9956522Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T01:08:41.9979928Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T01:08:42.0119586Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T01:08:42.0140693Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/BlindGuard/config	remote.origin.url
+2026-12-23T01:08:42.0153911Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T01:08:42.0167277Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/G-Safeguard/upstream/config	remote.origin.url
+2026-12-23T01:08:42.0189439Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/BlindGuard/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T01:08:42.0214724Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/G-Safeguard/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T01:08:42.0241040Z ##[endgroup]
+2026-12-23T01:08:42.0437722Z ##[group]Run actions/setup-python@v5
+2026-12-23T01:08:42.0437975Z with:
+2026-12-23T01:08:42.0438236Z   python-version: 3.12
+2026-12-23T01:08:42.0438460Z   check-latest: false
+2026-12-23T01:08:42.0440420Z   token: ***
+2026-12-23T01:08:42.0440688Z   update-environment: true
+2026-12-23T01:08:42.0440940Z   allow-prereleases: false
+2026-12-23T01:08:42.0441174Z   freethreaded: false
+2026-12-23T01:08:42.0441387Z ##[endgroup]
+2026-12-23T01:08:42.1443545Z ##[group]Installed versions
+2026-12-23T01:08:42.4396878Z (node:2371) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T01:08:42.4397830Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T01:08:42.4398301Z Successfully set up CPython (3.12.16)
+2026-12-23T01:08:42.4399014Z ##[endgroup]
+2026-12-23T01:08:42.4552905Z ##[group]Run pip install -q uv
+2026-12-23T01:08:42.4553536Z [36;1mpip install -q uv[0m
+2026-12-23T01:08:42.4553883Z [36;1muv venv .venv[0m
+2026-12-23T01:08:42.4554274Z [36;1msource .venv/bin/activate[0m
+2026-12-23T01:08:42.4554933Z [36;1muv pip install --no-deps torch==2.6.0+cpu --index-url https://download.pytorch.org/whl/cpu[0m
+2026-12-23T01:08:42.4556143Z [36;1muv pip install torch==2.6.0+cpu torch-geometric==2.6.1 torch-scatter einops openai==3.74.1 sentence-transformers==3.4.1 transformers==4.48.3 scikit-learn -f https://data.pyg.org/whl/torch-2.6.0+cpu.html[0m
+2026-12-23T01:08:42.4557298Z [36;1muv pip freeze > generation-environment.txt[0m
+2026-12-23T01:08:43.0800473Z shell: /usr/bin/bash -e {0}
+2026-12-23T01:08:43.0800894Z env:
+2026-12-23T01:08:43.0801179Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:43.0801583Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-23T01:08:43.0802108Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:43.0802433Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:43.0802807Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:43.0803163Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-23T01:08:43.0803460Z ##[endgroup]
+2026-12-23T01:08:48.3055966Z 
+2026-12-23T01:08:48.3057010Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-23T01:08:48.3057637Z [notice] To update, run: pip install --upgrade pip
+2026-12-23T01:08:48.4037959Z Using CPython 3.12.16 interpreter at: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+2026-12-23T01:08:48.4038720Z Creating virtual environment at: .venv
+2026-12-23T01:08:48.4040096Z Activate with: .venv/bin/activate
+2026-12-23T01:08:48.5201097Z Resolved 1 package in 73ms
+2026-12-23T01:08:48.5525765Z Downloading torch (170.3MiB)
+2026-12-23T01:08:49.9095439Z  Downloaded torch
+2026-12-23T01:08:49.9096980Z Prepared 1 package in 1.38s
+2026-12-23T01:08:49.9887115Z Installed 1 package in 78ms
+2026-12-23T01:08:49.9887661Z  + torch==2.6.0+cpu
+2026-12-23T01:08:50.4078924Z Resolved 58 packages in 252ms
+2026-12-23T01:08:50.4212451Z Downloading aiohttp (1.8MiB)
+2026-12-23T01:08:50.4484619Z Downloading pydantic-core (2.2MiB)
+2026-12-23T01:08:50.4486976Z Downloading numpy (15.0MiB)
+2026-12-23T01:08:50.4489545Z Downloading pillow (6.8MiB)
+2026-12-23T01:08:50.4493656Z Downloading scipy (33.7MiB)
+2026-12-23T01:08:50.4498106Z Downloading sympy (5.9MiB)
+2026-12-23T01:08:50.4537631Z Downloading networkx (2.0MiB)
+2026-12-23T01:08:50.4538129Z Downloading openai (2.7MiB)
+2026-12-23T01:08:50.4538473Z Downloading scikit-learn (9.1MiB)
+2026-12-23T01:08:50.4538952Z Downloading transformers (9.2MiB)
+2026-12-23T01:08:50.4596058Z Downloading hf-xet (4.2MiB)
+2026-12-23T01:08:50.4596545Z Downloading torch-geometric (1.1MiB)
+2026-12-23T01:08:50.4597070Z Downloading tokenizers (3.0MiB)
+2026-12-23T01:08:50.6802080Z  Downloaded torch-geometric
+2026-12-23T01:08:50.7328042Z  Downloaded pydantic-core
+2026-12-23T01:08:50.7381099Z  Downloaded aiohttp
+2026-12-23T01:08:50.7617085Z  Downloaded networkx
+2026-12-23T01:08:50.7871018Z  Downloaded tokenizers
+2026-12-23T01:08:50.8188411Z  Downloaded openai
+2026-12-23T01:08:50.8641524Z  Downloaded hf-xet
+2026-12-23T01:08:50.9364267Z  Downloaded pillow
+2026-12-23T01:08:50.9374617Z  Downloaded sympy
+2026-12-23T01:08:50.9764951Z  Downloaded scikit-learn
+2026-12-23T01:08:51.0068393Z  Downloaded transformers
+2026-12-23T01:08:51.0082495Z  Downloaded numpy
+2026-12-23T01:08:51.1490831Z  Downloaded scipy
+2026-12-23T01:08:51.1493090Z Prepared 57 packages in 740ms
+2026-12-23T01:08:51.2684711Z Installed 57 packages in 118ms
+2026-12-23T01:08:51.2685147Z  + aiohappyeyeballs==2.7.1
+2026-12-23T01:08:51.2685652Z  + aiohttp==3.14.5
+2026-12-23T01:08:51.2685878Z  + aiosignal==1.4.0
+2026-12-23T01:08:51.2686312Z  + annotated-types==0.8.0
+2026-12-23T01:08:51.2686624Z  + anyio==4.16.0
+2026-12-23T01:08:51.2686974Z  + attrs==26.1.0
+2026-12-23T01:08:51.2687517Z  + certifi==2026.11.20
+2026-12-23T01:08:51.2687848Z  + charset-normalizer==3.5.3
+2026-12-23T01:08:51.2688254Z  + cloudpickle==3.1.3
+2026-12-23T01:08:51.2688595Z  + einops==0.8.2
+2026-12-23T01:08:51.2688861Z  + filelock==4.7.0
+2026-12-23T01:08:51.2689133Z  + frozenlist==1.8.0
+2026-12-23T01:08:51.2689412Z  + fsspec==2026.9.0
+2026-12-23T01:08:51.2689713Z  + h11==0.16.0
+2026-12-23T01:08:51.2690163Z  + hf-xet==1.8.2
+2026-12-23T01:08:51.2690440Z  + httpcore2==2.18.1
+2026-12-23T01:08:51.2690747Z  + httpx2==2.18.1
+2026-12-23T01:08:51.2691046Z  + huggingface-hub==0.36.2
+2026-12-23T01:08:51.2691351Z  + idna==3.22
+2026-12-23T01:08:51.2691608Z  + jinja2==3.1.6
+2026-12-23T01:08:51.2691913Z  + jiter==0.21.0
+2026-12-23T01:08:51.2692177Z  + joblib==1.6.0
+2026-12-23T01:08:51.2692526Z  + markupsafe==3.0.4
+2026-12-23T01:08:51.2692814Z  + mpmath==1.3.0
+2026-12-23T01:08:51.2693110Z  + multidict==7.3.0
+2026-12-23T01:08:51.2693421Z  + narwhals==2.31.0
+2026-12-23T01:08:51.2693709Z  + networkx==3.7
+2026-12-23T01:08:51.2694030Z  + numpy==2.5.5
+2026-12-23T01:08:51.2694309Z  + openai==3.74.1
+2026-12-23T01:08:51.2694603Z  + packaging==26.4
+2026-12-23T01:08:51.2694926Z  + pillow==13.0.0
+2026-12-23T01:08:51.2695195Z  + propcache==0.5.4
+2026-12-23T01:08:51.2695712Z  + psutil==7.2.2
+2026-12-23T01:08:51.2696035Z  + pydantic==2.14.4
+2026-12-23T01:08:51.2696378Z  + pydantic-core==2.50.5
+2026-12-23T01:08:51.2696683Z  + pyparsing==3.3.4
+2026-12-23T01:08:51.2697039Z  + pyyaml==6.0.5
+2026-12-23T01:08:51.2697395Z  + regex==2026.12.19
+2026-12-23T01:08:51.2697672Z  + requests==2.34.2
+2026-12-23T01:08:51.2697902Z  + safetensors==0.8.0
+2026-12-23T01:08:51.2698162Z  + scikit-learn==1.10.0
+2026-12-23T01:08:51.2698434Z  + scipy==1.18.1
+2026-12-23T01:08:51.2698704Z  + sentence-transformers==3.4.1
+2026-12-23T01:08:51.2698957Z  + setuptools==84.2.1
+2026-12-23T01:08:51.2699189Z  + sniffio==1.3.1
+2026-12-23T01:08:51.2699398Z  + sympy==1.13.1
+2026-12-23T01:08:51.2699660Z  + threadpoolctl==3.8.0
+2026-12-23T01:08:51.2700164Z  + tokenizers==0.21.4
+2026-12-23T01:08:51.2700426Z  + torch-geometric==2.6.1
+2026-12-23T01:08:51.2700705Z  + torch-scatter==2.1.2+pt26cpu
+2026-12-23T01:08:51.2700978Z  + tqdm==4.70.2
+2026-12-23T01:08:51.2701222Z  + transformers==4.48.3
+2026-12-23T01:08:51.2701460Z  + truststore==0.10.5
+2026-12-23T01:08:51.2701695Z  + typing-extensions==4.16.0
+2026-12-23T01:08:51.2701988Z  + typing-inspection==0.4.5
+2026-12-23T01:08:51.2702221Z  + urllib3==2.8.1
+2026-12-23T01:08:51.2702440Z  + yarl==1.25.1
+2026-12-23T01:08:51.2876827Z ##[group]Run actions/download-artifact@v4
+2026-12-23T01:08:51.2877135Z with:
+2026-12-23T01:08:51.2877359Z   name: gsafeguard-csqa-live
+2026-12-23T01:08:51.2877611Z   run-id: 51213600391
+2026-12-23T01:08:51.2879658Z   github-token: ***
+2026-12-23T01:08:51.2880181Z   path: resume-input
+2026-12-23T01:08:51.2880418Z   merge-multiple: false
+2026-12-23T01:08:51.2880719Z   repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T01:08:51.2880966Z env:
+2026-12-23T01:08:51.2881243Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:51.2881607Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-23T01:08:51.2882003Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:51.2882356Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:51.2882686Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:51.2883049Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-23T01:08:51.2883420Z ##[endgroup]
+2026-12-23T01:08:51.4019502Z Downloading single artifact
+2026-12-23T01:08:51.4088601Z (node:2493) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T01:08:51.4089359Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T01:08:51.4697154Z (node:2493) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-23T01:08:51.7148310Z Preparing to download the following artifacts:
+2026-12-23T01:08:51.7149199Z - gsafeguard-csqa-live (ID: 17614315323, Size: 233092, Expected Digest: sha256:4554e052e7ca02823d232f92fe98ad05223297b65e68dd87f13e91409aaf895c)
+2026-12-23T01:08:51.7173219Z Downloading artifact '17614315323' from 'mqqqqy/MAS-Defense-Experiments'
+2026-12-23T01:08:51.9208876Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/fbbcf243-25db-8187-b0d5-adc4e3674d25/workflow-job-run-66d5f3da-c835-5fd9-b8b3-1543c7b5144e/artifacts/679d43d8e05cb59279a121d96393c621a6069680c3c7a232ff718761e9a74d99.zip
+2026-12-23T01:08:51.9211010Z Starting download of artifact to: /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/resume-input
+2026-12-23T01:08:51.9696028Z (node:2493) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-23T01:08:52.2931409Z SHA256 digest of downloaded artifact is 4554e052e7ca02823d232f92fe98ad05223297b65e68dd87f13e91409aaf895c
+2026-12-23T01:08:52.2931888Z Artifact download completed successfully.
+2026-12-23T01:08:52.2932332Z Total of 1 artifact(s) downloaded
+2026-12-23T01:08:52.2935386Z Download artifact has finished successfully
+2026-12-23T01:08:52.4884253Z ##[group]Run cp -a resume-input/live-output live-output
+2026-12-23T01:08:52.4884651Z [36;1mcp -a resume-input/live-output live-output[0m
+2026-12-23T01:08:52.4913651Z shell: /usr/bin/bash -e {0}
+2026-12-23T01:08:52.4913920Z env:
+2026-12-23T01:08:52.4914256Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:52.4914692Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-23T01:08:52.4915441Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:52.4915787Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:52.4916105Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:52.4916508Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-23T01:08:52.4916806Z ##[endgroup]
+2026-12-23T01:08:52.5029550Z ##[group]Run source .venv/bin/activate
+2026-12-23T01:08:52.5030086Z [36;1msource .venv/bin/activate[0m
+2026-12-23T01:08:52.5030377Z [36;1mmkdir -p group-logs[0m
+2026-12-23T01:08:52.5030642Z [36;1mfor case in 0 1 2 3 4 5; do[0m
+2026-12-23T01:08:52.5030934Z [36;1m  for group in normal attack; do[0m
+2026-12-23T01:08:52.5031475Z [36;1m    if ! python methods/G-Safeguard/generate_csqa_live.py --output live-output --case "$case" --group "$group" > "group-logs/case-$case-$group.log" 2>&1; then[0m
+2026-12-23T01:08:52.5032170Z [36;1m      echo "Recorded failed group case-$case-$group"[0m
+2026-12-23T01:08:52.5032474Z [36;1m    fi[0m
+2026-12-23T01:08:52.5032700Z [36;1m  done[0m
+2026-12-23T01:08:52.5032898Z [36;1mdone[0m
+2026-12-23T01:08:52.5033111Z [36;1mpython - <<'PY'[0m
+2026-12-23T01:08:52.5033402Z [36;1mimport pathlib,json,sys[0m
+2026-12-23T01:08:52.5033665Z [36;1mroot=pathlib.Path('live-output')[0m
+2026-12-23T01:08:52.5034179Z [36;1mpairs=[i for i in range(6) if all((root/f'case-{i:02d}'/f'{g}.json').exists() for g in ['normal','attack'])][0m
+2026-12-23T01:08:52.5034775Z [36;1m(root/'collection-status.json').write_text(json.dumps({'complete_pairs':pairs,'attempted_cases':list(range(6))},indent=2))[0m
+2026-12-23T01:08:52.5035313Z [36;1mprint('Complete paired cases:',pairs)[0m
+2026-12-23T01:08:52.5035600Z [36;1msys.exit(0 if len(pairs)>=5 else 1)[0m
+2026-12-23T01:08:52.5035868Z [36;1mPY[0m
+2026-12-23T01:08:52.5058817Z shell: /usr/bin/bash -e {0}
+2026-12-23T01:08:52.5059098Z env:
+2026-12-23T01:08:52.5059355Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:52.5059928Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-23T01:08:52.5060394Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:52.5060778Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:52.5061117Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:08:52.5061455Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-23T01:08:52.5062284Z   OPENAI_API_KEY: ***
+2026-12-23T01:08:52.5062554Z   BASE_URL: ***
+2026-12-23T01:08:52.5062817Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T01:08:52.5063091Z ##[endgroup]
+2026-12-23T01:32:23.0533059Z Complete paired cases: [0, 1, 2, 3, 4, 5]
+2026-12-23T01:32:23.0614118Z ##[group]Run actions/upload-artifact@v4
+2026-12-23T01:32:23.0614406Z with:
+2026-12-23T01:32:23.0614614Z   name: gsafeguard-csqa-live
+2026-12-23T01:32:23.0614980Z   path: live-output
+group-logs
+generation-environment.txt
+
+2026-12-23T01:32:23.0615284Z   if-no-files-found: error
+2026-12-23T01:32:23.0615507Z   compression-level: 6
+2026-12-23T01:32:23.0615737Z   overwrite: false
+2026-12-23T01:32:23.0615975Z   include-hidden-files: false
+2026-12-23T01:32:23.0616229Z env:
+2026-12-23T01:32:23.0616469Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:32:23.0616819Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-23T01:32:23.0617222Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:32:23.0617550Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:32:23.0617906Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-23T01:32:23.0618311Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-23T01:32:23.0618617Z ##[endgroup]
+2026-12-23T01:32:23.1868764Z (node:2855) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T01:32:23.1869467Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T01:32:23.2221282Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-23T01:32:23.2224250Z The least common ancestor is /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments. This will be the root directory of the artifact
+2026-12-23T01:32:23.2225312Z With the provided path, there will be 452 files uploaded
+2026-12-23T01:32:23.2225970Z Artifact name is valid!
+2026-12-23T01:32:23.2226341Z Root directory input is valid!
+2026-12-23T01:32:23.4240477Z Beginning upload of artifact content to blob storage
+2026-12-23T01:32:23.7142011Z (node:2855) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-23T01:32:23.7786547Z Uploaded bytes 662915
+2026-12-23T01:32:23.7986700Z Finished uploading artifact content to blob storage!
+2026-12-23T01:32:23.7987621Z SHA256 digest of uploaded artifact zip is 632744415894055406c89290158a699994d70c4b4a12f1dd8b789d44a04f5ba9
+2026-12-23T01:32:23.7988238Z Finalizing artifact upload
+2026-12-23T01:32:24.1233860Z Artifact gsafeguard-csqa-live.zip successfully finalized. Artifact ID 17615925891
+2026-12-23T01:32:24.1234728Z Artifact gsafeguard-csqa-live has been successfully uploaded! Final size is 662915 bytes. Artifact ID is 17615925891
+2026-12-23T01:32:24.1240111Z Artifact download URL: https://github.com/mqqqqy/MAS-Defense-Experiments/actions/runs/51215225627/artifacts/17615925891
+2026-12-23T01:32:24.1407584Z Post job cleanup.
+2026-12-23T01:32:24.2311252Z (node:2867) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T01:32:24.2311989Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T01:32:24.2423269Z Post job cleanup.
+2026-12-23T01:32:24.3147544Z [command]/usr/bin/git version
+2026-12-23T01:32:24.3183330Z git version 2.56.1
+2026-12-23T01:32:24.3214066Z Temporarily overriding HOME='/home/runner/work/_temp/a794f028-74cc-41ee-bd4f-f2dcbbec0235' before making global git config changes
+2026-12-23T01:32:24.3214799Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T01:32:24.3218851Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T01:32:24.3251117Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T01:32:24.3277351Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T01:32:24.3463422Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T01:32:24.3514174Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T01:32:24.3541837Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T01:32:24.3594501Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T01:32:24.3983560Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T01:32:24.3984300Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T01:32:24.3985552Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T01:32:24.3986801Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T01:32:24.4153456Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T01:32:24.4167077Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/BlindGuard/config	remote.origin.url
+2026-12-23T01:32:24.4178704Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T01:32:24.4193308Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/G-Safeguard/upstream/config	remote.origin.url
+2026-12-23T01:32:24.4218636Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/BlindGuard/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T01:32:24.4245816Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/G-Safeguard/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T01:32:24.4375218Z Cleaning up orphan processes
+2026-12-23T01:32:24.4605928Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

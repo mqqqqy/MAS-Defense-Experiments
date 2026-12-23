@@ -1,0 +1,492 @@
+﻿2026-12-23T12:38:30.4689097Z Current runner version: '2.338.2'
+2026-12-23T12:38:30.4712818Z ##[group]Runner Image Provisioner
+2026-12-23T12:38:30.4713892Z Hosted Compute Agent
+2026-12-23T12:38:30.4714400Z Version: 20261111.635
+2026-12-23T12:38:30.4715016Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T12:38:30.4715637Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T12:38:30.4716501Z Worker ID: {f3a0f114-a931-41c7-80d9-83906081e398}
+2026-12-23T12:38:30.4717386Z Region: centralus
+2026-12-23T12:38:30.4718078Z Cloud: Azure
+2026-12-23T12:38:30.4719304Z ##[endgroup]
+2026-12-23T12:38:30.4720721Z ##[group]Operating System
+2026-12-23T12:38:30.4721372Z Ubuntu
+2026-12-23T12:38:30.4721854Z 24.04.5
+2026-12-23T12:38:30.4722336Z LTS
+2026-12-23T12:38:30.4722828Z ##[endgroup]
+2026-12-23T12:38:30.4723351Z ##[group]Runner Image
+2026-12-23T12:38:30.4723898Z Image: ubuntu-24.04
+2026-12-23T12:38:30.4724408Z Version: 20261129.29.1
+2026-12-23T12:38:30.4725576Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T12:38:30.4726838Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T12:38:30.4727716Z ##[endgroup]
+2026-12-23T12:38:30.4728673Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T12:38:30.4731046Z Contents: read
+2026-12-23T12:38:30.4731574Z Metadata: read
+2026-12-23T12:38:30.4732066Z ##[endgroup]
+2026-12-23T12:38:30.4733966Z Secret source: Actions
+2026-12-23T12:38:30.4734844Z Cache mode: write
+2026-12-23T12:38:30.4735722Z Prepare workflow directory
+2026-12-23T12:38:30.5035356Z Prepare all required actions
+2026-12-23T12:38:30.5091795Z Getting action download info
+2026-12-23T12:38:30.8597149Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-23T12:38:30.9976392Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-23T12:38:31.1373457Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-23T12:38:31.3944098Z Complete job name: diagnostic (ottawashooting)
+2026-12-23T12:38:31.4812632Z ##[group]Run actions/checkout@v4
+2026-12-23T12:38:31.4813767Z with:
+2026-12-23T12:38:31.4814449Z   submodules: true
+2026-12-23T12:38:31.4815454Z   persist-credentials: false
+2026-12-23T12:38:31.4816630Z   repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T12:38:31.4826901Z   token: ***
+2026-12-23T12:38:31.4827938Z   ssh-strict: true
+2026-12-23T12:38:31.4829137Z   ssh-user: git
+2026-12-23T12:38:31.4830172Z   clean: true
+2026-12-23T12:38:31.4831214Z   sparse-checkout-cone-mode: true
+2026-12-23T12:38:31.4832517Z   fetch-depth: 1
+2026-12-23T12:38:31.4833581Z   fetch-tags: false
+2026-12-23T12:38:31.4834657Z   show-progress: true
+2026-12-23T12:38:31.4835698Z   lfs: false
+2026-12-23T12:38:31.4836612Z   set-safe-directory: true
+2026-12-23T12:38:31.4837710Z   allow-unsafe-pr-checkout: false
+2026-12-23T12:38:31.4839483Z ##[endgroup]
+2026-12-23T12:38:31.7150918Z Syncing repository: mqqqqy/MAS-Defense-Experiments
+2026-12-23T12:38:31.7154387Z ##[group]Getting Git version info
+2026-12-23T12:38:31.7156608Z Working directory is '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments'
+2026-12-23T12:38:31.7159856Z [command]/usr/bin/git version
+2026-12-23T12:38:31.7190514Z git version 2.56.1
+2026-12-23T12:38:31.7210327Z ##[endgroup]
+2026-12-23T12:38:31.7222819Z Temporarily overriding HOME='/home/runner/work/_temp/fd20167d-f370-4cc2-bf53-c3f80662d755' before making global git config changes
+2026-12-23T12:38:31.7226308Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T12:38:31.7229995Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T12:38:31.7274560Z Deleting the contents of '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments'
+2026-12-23T12:38:31.7281436Z ##[group]Initializing the repository
+2026-12-23T12:38:31.7286266Z [command]/usr/bin/git init /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T12:38:31.7548416Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T12:38:31.7551141Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T12:38:31.7553462Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T12:38:31.7555228Z hint: call:
+2026-12-23T12:38:31.7556189Z hint:
+2026-12-23T12:38:31.7557417Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T12:38:31.7558846Z hint:
+2026-12-23T12:38:31.7560414Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T12:38:31.7562643Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T12:38:31.7564413Z hint:
+2026-12-23T12:38:31.7565402Z hint: 	git branch -m <name>
+2026-12-23T12:38:31.7566477Z hint:
+2026-12-23T12:38:31.7567956Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T12:38:31.7571854Z Initialized empty Git repository in /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/
+2026-12-23T12:38:31.7576029Z [command]/usr/bin/git remote add origin https://github.com/mqqqqy/MAS-Defense-Experiments
+2026-12-23T12:38:31.7619589Z ##[endgroup]
+2026-12-23T12:38:31.7620863Z ##[group]Disabling automatic garbage collection
+2026-12-23T12:38:31.7623059Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T12:38:31.7660943Z ##[endgroup]
+2026-12-23T12:38:31.7662592Z ##[group]Setting up auth
+2026-12-23T12:38:31.7666542Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T12:38:31.7701523Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T12:38:31.8040204Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T12:38:31.8081005Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T12:38:31.8321577Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:38:31.8364400Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T12:38:31.8573470Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T12:38:31.8618263Z ##[endgroup]
+2026-12-23T12:38:31.8620171Z ##[group]Fetching the repository
+2026-12-23T12:38:31.8630149Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4bc21c11ba3d201f3e341e9fd7dcae881abaa5f3:refs/remotes/origin/phase20/lying-truths-mastitch
+2026-12-23T12:38:36.6713546Z From https://github.com/mqqqqy/MAS-Defense-Experiments
+2026-12-23T12:38:36.6715204Z  * [new ref]         4bc21c11ba3d201f3e341e9fd7dcae881abaa5f3 -> origin/phase20/lying-truths-mastitch
+2026-12-23T12:38:36.6717782Z ##[endgroup]
+2026-12-23T12:38:36.6718527Z ##[group]Determining the checkout info
+2026-12-23T12:38:36.6719696Z ##[endgroup]
+2026-12-23T12:38:36.6725857Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T12:38:36.6784042Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T12:38:36.6818582Z ##[group]Checking out the ref
+2026-12-23T12:38:36.6822407Z [command]/usr/bin/git checkout --progress --force -B phase20/lying-truths-mastitch refs/remotes/origin/phase20/lying-truths-mastitch
+2026-12-23T12:38:37.2832895Z Switched to a new branch 'phase20/lying-truths-mastitch'
+2026-12-23T12:38:37.2835425Z branch 'phase20/lying-truths-mastitch' set up to track 'origin/phase20/lying-truths-mastitch'.
+2026-12-23T12:38:37.2865451Z ##[endgroup]
+2026-12-23T12:38:37.2865994Z ##[group]Setting up auth for fetching submodules
+2026-12-23T12:38:37.2872937Z [command]/usr/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T12:38:37.2918372Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-23T12:38:37.2953079Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-23T12:38:37.2995372Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-129068290@github.com:
+2026-12-23T12:38:37.3029297Z ##[endgroup]
+2026-12-23T12:38:37.3029805Z ##[group]Fetching submodules
+2026-12-23T12:38:37.3033014Z [command]/usr/bin/git submodule sync
+2026-12-23T12:38:37.3247553Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1
+2026-12-23T12:38:37.3459732Z Submodule 'BlindGuard' (https://github.com/MR9812/BlindGuard.git) registered for path 'methods/BlindGuard/upstream'
+2026-12-23T12:38:37.3463695Z Submodule 'methods/G-Safeguard/upstream' (https://github.com/wslong20/G-safeguard.git) registered for path 'methods/G-Safeguard/upstream'
+2026-12-23T12:38:37.3470784Z Submodule 'methods/LyingWithTruth/upstream' (https://github.com/CharlesJW222/Lying_with_Truth.git) registered for path 'methods/LyingWithTruth/upstream'
+2026-12-23T12:38:37.3477457Z Submodule 'methods/MAStitch/upstream' (https://github.com/CBG-BGU/MAStitch.git) registered for path 'methods/MAStitch/upstream'
+2026-12-23T12:38:37.3483386Z Submodule 'methods/STAR/upstream' (https://github.com/smoooom/STAR.git) registered for path 'methods/STAR/upstream'
+2026-12-23T12:38:37.3507447Z Cloning into '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/BlindGuard/upstream'...
+2026-12-23T12:39:16.0620250Z Cloning into '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/G-Safeguard/upstream'...
+2026-12-23T12:39:16.5699960Z Cloning into '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/LyingWithTruth/upstream'...
+2026-12-23T12:39:17.2136568Z Cloning into '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/MAStitch/upstream'...
+2026-12-23T12:39:17.6212255Z Cloning into '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/STAR/upstream'...
+2026-12-23T12:39:19.1162867Z Submodule path 'methods/BlindGuard/upstream': checked out 'ecbd8e9b02c9ebc63b8bf2d7074a6d32a4a2c8b4'
+2026-12-23T12:39:19.1908873Z Submodule path 'methods/G-Safeguard/upstream': checked out '890c99f1cbc864e9ff0c85859619a14f42bc9cab'
+2026-12-23T12:39:19.2112155Z Submodule path 'methods/LyingWithTruth/upstream': checked out '21183d3ce578d7d4bc05c51e29857e9e97237bfa'
+2026-12-23T12:39:19.2253650Z Submodule path 'methods/MAStitch/upstream': checked out '19910026801864d9438e1669821bf259ac45d6b2'
+2026-12-23T12:39:19.2983176Z Submodule path 'methods/STAR/upstream': checked out '1a42e0b993628b131a0778d91c142214de55af23'
+2026-12-23T12:39:19.2994470Z [command]/usr/bin/git submodule foreach git config --local gc.auto 0
+2026-12-23T12:39:19.3196257Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T12:39:19.3223270Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T12:39:19.3245000Z Entering 'methods/LyingWithTruth/upstream'
+2026-12-23T12:39:19.3271433Z Entering 'methods/MAStitch/upstream'
+2026-12-23T12:39:19.3299995Z Entering 'methods/STAR/upstream'
+2026-12-23T12:39:19.3329832Z ##[endgroup]
+2026-12-23T12:39:19.3374255Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T12:39:19.3403065Z 4bc21c11ba3d201f3e341e9fd7dcae881abaa5f3
+2026-12-23T12:39:19.3412129Z ##[group]Removing auth
+2026-12-23T12:39:19.3415280Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T12:39:19.3449082Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T12:39:19.3648532Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T12:39:19.3687655Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T12:39:19.3725526Z Entering 'methods/LyingWithTruth/upstream'
+2026-12-23T12:39:19.3764055Z Entering 'methods/MAStitch/upstream'
+2026-12-23T12:39:19.3801905Z Entering 'methods/STAR/upstream'
+2026-12-23T12:39:19.3850448Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T12:39:19.3883056Z http.https://github.com/.extraheader
+2026-12-23T12:39:19.3889813Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-23T12:39:19.3924866Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T12:39:19.4119771Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T12:39:19.4157302Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T12:39:19.4195256Z Entering 'methods/LyingWithTruth/upstream'
+2026-12-23T12:39:19.4233032Z Entering 'methods/MAStitch/upstream'
+2026-12-23T12:39:19.4272172Z Entering 'methods/STAR/upstream'
+2026-12-23T12:39:19.4385351Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:19.4387004Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T12:39:19.4557821Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T12:39:19.4576620Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/BlindGuard/config	remote.origin.url
+2026-12-23T12:39:19.4593583Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T12:39:19.4610641Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/G-Safeguard/upstream/config	remote.origin.url
+2026-12-23T12:39:19.4627321Z Entering 'methods/LyingWithTruth/upstream'
+2026-12-23T12:39:19.4644340Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/LyingWithTruth/upstream/config	remote.origin.url
+2026-12-23T12:39:19.4660692Z Entering 'methods/MAStitch/upstream'
+2026-12-23T12:39:19.4677931Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/MAStitch/upstream/config	remote.origin.url
+2026-12-23T12:39:19.4694084Z Entering 'methods/STAR/upstream'
+2026-12-23T12:39:19.4714111Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/STAR/upstream/config	remote.origin.url
+2026-12-23T12:39:19.4739165Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/BlindGuard/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:19.4775916Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/G-Safeguard/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:19.4808620Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/LyingWithTruth/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:19.4842579Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/MAStitch/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:19.4879591Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/STAR/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:19.4909634Z ##[endgroup]
+2026-12-23T12:39:19.5175383Z ##[group]Run actions/setup-python@v5
+2026-12-23T12:39:19.5175631Z with:
+2026-12-23T12:39:19.5175804Z   python-version: 3.11
+2026-12-23T12:39:19.5176009Z   check-latest: false
+2026-12-23T12:39:19.5177850Z   token: ***
+2026-12-23T12:39:19.5178037Z   update-environment: true
+2026-12-23T12:39:19.5178249Z   allow-prereleases: false
+2026-12-23T12:39:19.5178441Z   freethreaded: false
+2026-12-23T12:39:19.5178629Z ##[endgroup]
+2026-12-23T12:39:19.6239974Z ##[group]Installed versions
+2026-12-23T12:39:19.6303432Z (node:2440) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T12:39:19.6304073Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T12:39:19.6348518Z Successfully set up CPython (3.11.18)
+2026-12-23T12:39:19.6349234Z ##[endgroup]
+2026-12-23T12:39:19.6514902Z ##[group]Run pip install -q uv
+2026-12-23T12:39:19.6515204Z [36;1mpip install -q uv[0m
+2026-12-23T12:39:19.6515430Z [36;1muv venv .monitor-env[0m
+2026-12-23T12:39:19.6515849Z [36;1muv pip install --python .monitor-env/bin/python -r methods/MAStitch/upstream/requirements.txt[0m
+2026-12-23T12:39:19.6516357Z [36;1muv pip freeze --python .monitor-env/bin/python > monitor-environment.txt[0m
+2026-12-23T12:39:19.6566065Z shell: /usr/bin/bash -e {0}
+2026-12-23T12:39:19.6566297Z env:
+2026-12-23T12:39:19.6566538Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:19.6566938Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-23T12:39:19.6567293Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:19.6567612Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:19.6567918Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:19.6568260Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-23T12:39:19.6568535Z ##[endgroup]
+2026-12-23T12:39:21.1196203Z 
+2026-12-23T12:39:21.1196775Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-23T12:39:21.1197270Z [notice] To update, run: pip install --upgrade pip
+2026-12-23T12:39:21.2090941Z Using CPython 3.11.18 interpreter at: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+2026-12-23T12:39:21.2091572Z Creating virtual environment at: .monitor-env
+2026-12-23T12:39:21.2095984Z Activate with: .monitor-env/bin/activate
+2026-12-23T12:39:21.2530171Z Using Python 3.11.18 environment at: .monitor-env
+2026-12-23T12:39:22.2148682Z Resolved 141 packages in 961ms
+2026-12-23T12:39:22.2361788Z Downloading pydantic-core (2.0MiB)
+2026-12-23T12:39:22.2506644Z Downloading lxml (5.0MiB)
+2026-12-23T12:39:22.2508134Z Downloading kubernetes (4.4MiB)
+2026-12-23T12:39:22.2511899Z Downloading pdfminer-six (6.3MiB)
+2026-12-23T12:39:22.2513855Z Downloading pymupdf (23.0MiB)
+2026-12-23T12:39:22.2515799Z Downloading cryptography (4.7MiB)
+2026-12-23T12:39:22.2517691Z Downloading onnxruntime (26.5MiB)
+2026-12-23T12:39:22.2520149Z Downloading pyarrow (59.8MiB)
+2026-12-23T12:39:22.2522169Z Downloading pygments (1.2MiB)
+2026-12-23T12:39:22.2525381Z Downloading grpcio (7.1MiB)
+2026-12-23T12:39:22.2527068Z Downloading openai (1.6MiB)
+2026-12-23T12:39:22.2529026Z Downloading pillow (6.8MiB)
+2026-12-23T12:39:22.2533036Z Downloading hf-xet (4.2MiB)
+2026-12-23T12:39:22.2534866Z Downloading uvloop (3.8MiB)
+2026-12-23T12:39:22.2536717Z Downloading aiohttp (1.8MiB)
+2026-12-23T12:39:22.2538618Z Downloading tokenizers (3.2MiB)
+2026-12-23T12:39:22.2540638Z Downloading pypdfium2 (3.9MiB)
+2026-12-23T12:39:22.2542573Z Downloading numpy (16.1MiB)
+2026-12-23T12:39:22.2546202Z Downloading tiktoken (1.1MiB)
+2026-12-23T12:39:22.2707886Z Downloading lancedb (44.8MiB)
+2026-12-23T12:39:22.2708151Z Downloading chromadb (19.0MiB)
+2026-12-23T12:39:22.2708377Z Downloading uv (21.2MiB)
+2026-12-23T12:39:22.6063628Z  Downloaded pygments
+2026-12-23T12:39:22.6066858Z  Downloaded tiktoken
+2026-12-23T12:39:22.6765807Z  Downloaded openai
+2026-12-23T12:39:22.6834466Z  Downloaded pydantic-core
+2026-12-23T12:39:22.6844989Z  Downloaded aiohttp
+2026-12-23T12:39:22.8057102Z  Downloaded tokenizers
+2026-12-23T12:39:22.8415336Z  Downloaded uvloop
+2026-12-23T12:39:22.8416112Z  Downloaded pypdfium2
+2026-12-23T12:39:22.8572844Z  Downloaded hf-xet
+2026-12-23T12:39:22.9059157Z  Downloaded cryptography
+2026-12-23T12:39:22.9095128Z  Downloaded kubernetes
+2026-12-23T12:39:22.9136724Z  Downloaded lxml
+2026-12-23T12:39:22.9504132Z  Downloaded pdfminer-six
+2026-12-23T12:39:22.9655806Z  Downloaded grpcio
+2026-12-23T12:39:22.9656730Z  Downloaded pillow
+2026-12-23T12:39:23.1492871Z  Downloaded numpy
+2026-12-23T12:39:23.2336134Z  Downloaded chromadb
+2026-12-23T12:39:23.2533131Z  Downloaded uv
+2026-12-23T12:39:23.2729884Z  Downloaded pymupdf
+2026-12-23T12:39:23.2982666Z  Downloaded onnxruntime
+2026-12-23T12:39:23.4107949Z  Downloaded lancedb
+2026-12-23T12:39:23.5185491Z  Downloaded pyarrow
+2026-12-23T12:39:23.5187614Z Prepared 141 packages in 1.30s
+2026-12-23T12:39:23.6320604Z Installed 141 packages in 113ms
+2026-12-23T12:39:23.6321581Z  + aiofiles==24.1.0
+2026-12-23T12:39:23.6322233Z  + aiohappyeyeballs==2.7.1
+2026-12-23T12:39:23.6322549Z  + aiohttp==3.14.5
+2026-12-23T12:39:23.6322809Z  + aiosignal==1.4.0
+2026-12-23T12:39:23.6323087Z  + aiosqlite==0.21.0
+2026-12-23T12:39:23.6323367Z  + annotated-doc==0.0.7
+2026-12-23T12:39:23.6323662Z  + annotated-types==0.8.0
+2026-12-23T12:39:23.6323952Z  + anyio==4.16.0
+2026-12-23T12:39:23.6324374Z  + appdirs==1.4.4
+2026-12-23T12:39:23.6324838Z  + attrs==26.1.0
+2026-12-23T12:39:23.6325313Z  + backoff==2.2.1
+2026-12-23T12:39:23.6325769Z  + bcrypt==5.1.0
+2026-12-23T12:39:23.6326225Z  + beautifulsoup4==4.13.5
+2026-12-23T12:39:23.6326565Z  + build==1.6.1
+2026-12-23T12:39:23.6326902Z  + certifi==2026.11.20
+2026-12-23T12:39:23.6327343Z  + cffi==2.1.1
+2026-12-23T12:39:23.6327774Z  + charset-normalizer==3.5.3
+2026-12-23T12:39:23.6328141Z  + chromadb==1.1.1
+2026-12-23T12:39:23.6328486Z  + click==8.1.8
+2026-12-23T12:39:23.6328847Z  + crewai==1.14.6
+2026-12-23T12:39:23.6329387Z  + crewai-cli==1.14.6
+2026-12-23T12:39:23.6329822Z  + crewai-core==1.14.6
+2026-12-23T12:39:23.6330187Z  + crewai-tools==1.14.6
+2026-12-23T12:39:23.6330589Z  + cryptography==51.0.1
+2026-12-23T12:39:23.6330971Z  + defusedxml==0.7.1
+2026-12-23T12:39:23.6331347Z  + deprecation==2.1.0
+2026-12-23T12:39:23.6331681Z  + distro==1.9.0
+2026-12-23T12:39:23.6332080Z  + docstring-parser==0.18.0
+2026-12-23T12:39:23.6332458Z  + durationpy==0.12
+2026-12-23T12:39:23.6332886Z  + et-xmlfile==2.0.0
+2026-12-23T12:39:23.6333211Z  + filelock==4.7.0
+2026-12-23T12:39:23.6333661Z  + flatbuffers==26.12.11
+2026-12-23T12:39:23.6334074Z  + frozenlist==1.8.0
+2026-12-23T12:39:23.6334470Z  + fsspec==2026.9.0
+2026-12-23T12:39:23.6334927Z  + googleapis-common-protos==1.75.0
+2026-12-23T12:39:23.6335254Z  + grpcio==1.86.1
+2026-12-23T12:39:23.6335657Z  + h11==0.16.0
+2026-12-23T12:39:23.6336016Z  + hf-xet==1.8.2
+2026-12-23T12:39:23.6336480Z  + httpcore==1.0.9
+2026-12-23T12:39:23.6336802Z  + httptools==0.9.0
+2026-12-23T12:39:23.6337147Z  + httpx==0.28.1
+2026-12-23T12:39:23.6337493Z  + httpx-sse==0.4.3
+2026-12-23T12:39:23.6337874Z  + huggingface-hub==1.16.1
+2026-12-23T12:39:23.6338251Z  + idna==3.22
+2026-12-23T12:39:23.6338705Z  + importlib-metadata==8.7.1
+2026-12-23T12:39:23.6339156Z  + importlib-resources==7.1.0
+2026-12-23T12:39:23.6339520Z  + instructor==1.16.0
+2026-12-23T12:39:23.6339938Z  + jinja2==3.1.6
+2026-12-23T12:39:23.6340338Z  + jiter==0.14.0
+2026-12-23T12:39:23.6340666Z  + json-repair==0.25.3
+2026-12-23T12:39:23.6341101Z  + json5==0.10.0
+2026-12-23T12:39:23.6341465Z  + jsonref==1.1.0
+2026-12-23T12:39:23.6341917Z  + jsonschema==4.26.0
+2026-12-23T12:39:23.6342374Z  + jsonschema-specifications==2025.9.1
+2026-12-23T12:39:23.6342721Z  + kubernetes==36.0.3
+2026-12-23T12:39:23.6343121Z  + lance-namespace==0.13.0
+2026-12-23T12:39:23.6343539Z  + lance-namespace-urllib3-client==0.13.0
+2026-12-23T12:39:23.6343919Z  + lancedb==0.30.0
+2026-12-23T12:39:23.6344334Z  + linkify-it-py==2.2.3
+2026-12-23T12:39:23.6344686Z  + lxml==6.2.1
+2026-12-23T12:39:23.6345099Z  + markdown-it-py==4.4.0
+2026-12-23T12:39:23.6345431Z  + markupsafe==3.0.4
+2026-12-23T12:39:23.6345809Z  + mcp==1.26.0
+2026-12-23T12:39:23.6346254Z  + mdit-py-plugins==0.8.0
+2026-12-23T12:39:23.6346670Z  + mdurl==0.1.2
+2026-12-23T12:39:23.6347028Z  + mmh3==5.3.2
+2026-12-23T12:39:23.6347468Z  + multidict==7.3.0
+2026-12-23T12:39:23.6347867Z  + numpy==2.4.6
+2026-12-23T12:39:23.6348271Z  + oauthlib==4.0.1
+2026-12-23T12:39:23.6348696Z  + onnxruntime==1.32.0
+2026-12-23T12:39:23.6349179Z  + openai==2.54.0
+2026-12-23T12:39:23.6349659Z  + openpyxl==3.1.5
+2026-12-23T12:39:23.6349940Z  + opentelemetry-api==1.34.1
+2026-12-23T12:39:23.6350364Z  + opentelemetry-exporter-otlp-proto-common==1.34.1
+2026-12-23T12:39:23.6350831Z  + opentelemetry-exporter-otlp-proto-grpc==1.34.1
+2026-12-23T12:39:23.6351288Z  + opentelemetry-exporter-otlp-proto-http==1.34.1
+2026-12-23T12:39:23.6351835Z  + opentelemetry-proto==1.34.1
+2026-12-23T12:39:23.6352270Z  + opentelemetry-sdk==1.34.1
+2026-12-23T12:39:23.6352619Z  + opentelemetry-semantic-conventions==0.55b1
+2026-12-23T12:39:23.6352998Z  + orjson==3.13.0
+2026-12-23T12:39:23.6353250Z  + overrides==7.7.0
+2026-12-23T12:39:23.6353506Z  + packaging==26.4
+2026-12-23T12:39:23.6353785Z  + pdfminer-six==20260107
+2026-12-23T12:39:23.6354151Z  + pdfplumber==0.11.11
+2026-12-23T12:39:23.6354462Z  + pillow==13.0.0
+2026-12-23T12:39:23.6354872Z  + platformdirs==4.16.0
+2026-12-23T12:39:23.6355258Z  + portalocker==2.7.0
+2026-12-23T12:39:23.6355604Z  + posthog==5.4.0
+2026-12-23T12:39:23.6356062Z  + propcache==0.5.4
+2026-12-23T12:39:23.6356442Z  + protobuf==5.29.6
+2026-12-23T12:39:23.6356852Z  + pyarrow==27.0.0
+2026-12-23T12:39:23.6357266Z  + pybase64==1.5.4
+2026-12-23T12:39:23.6357606Z  + pycparser==3.12
+2026-12-23T12:39:23.6357977Z  + pydantic==2.12.5
+2026-12-23T12:39:23.6358360Z  + pydantic-core==2.41.5
+2026-12-23T12:39:23.6358807Z  + pydantic-settings==2.10.1
+2026-12-23T12:39:23.6359308Z  + pygments==2.21.1
+2026-12-23T12:39:23.6359649Z  + pyjwt==2.15.1
+2026-12-23T12:39:23.6360040Z  + pymupdf==1.26.7
+2026-12-23T12:39:23.6360458Z  + pypdfium2==5.16.0
+2026-12-23T12:39:23.6360836Z  + pypika==0.51.1
+2026-12-23T12:39:23.6361200Z  + pyproject-hooks==1.3.3
+2026-12-23T12:39:23.6361654Z  + python-dateutil==4.0.0
+2026-12-23T12:39:23.6362096Z  + python-docx==1.2.0
+2026-12-23T12:39:23.6362509Z  + python-dotenv==1.2.2
+2026-12-23T12:39:23.6362935Z  + python-multipart==0.0.37
+2026-12-23T12:39:23.6363276Z  + pytube==15.0.0
+2026-12-23T12:39:23.6363670Z  + pyyaml==6.0.5
+2026-12-23T12:39:23.6364041Z  + referencing==0.37.0
+2026-12-23T12:39:23.6364453Z  + regex==2026.1.15
+2026-12-23T12:39:23.6364803Z  + requests==2.34.2
+2026-12-23T12:39:23.6365222Z  + requests-oauthlib==2.0.0
+2026-12-23T12:39:23.6365618Z  + rich==14.3.4
+2026-12-23T12:39:23.6366039Z  + rpds-py==2026.9.1
+2026-12-23T12:39:23.6366461Z  + shellingham==1.5.4
+2026-12-23T12:39:23.6366835Z  + six==1.17.0
+2026-12-23T12:39:23.6367261Z  + sniffio==1.3.1
+2026-12-23T12:39:23.6367662Z  + soupsieve==4.1.6
+2026-12-23T12:39:23.6368054Z  + sse-starlette==4.0.1
+2026-12-23T12:39:23.6368412Z  + starlette==1.11.2
+2026-12-23T12:39:23.6368836Z  + tenacity==9.2.1
+2026-12-23T12:39:23.6369277Z  + textual==8.2.8
+2026-12-23T12:39:23.6369725Z  + tiktoken==0.12.0
+2026-12-23T12:39:23.6370101Z  + tokenizers==0.23.3
+2026-12-23T12:39:23.6370484Z  + tomli==2.0.2
+2026-12-23T12:39:23.6370808Z  + tomli-w==1.1.0
+2026-12-23T12:39:23.6371159Z  + tqdm==4.70.2
+2026-12-23T12:39:23.6371548Z  + typer==0.29.5
+2026-12-23T12:39:23.6371949Z  + typing-extensions==4.16.0
+2026-12-23T12:39:23.6372315Z  + typing-inspection==0.4.5
+2026-12-23T12:39:23.6372630Z  + tzdata==2026.6
+2026-12-23T12:39:23.6372974Z  + urllib3==2.8.1
+2026-12-23T12:39:23.6373336Z  + uv==0.11.33
+2026-12-23T12:39:23.6373719Z  + uvicorn==0.58.0
+2026-12-23T12:39:23.6374061Z  + uvloop==0.24.0
+2026-12-23T12:39:23.6374496Z  + watchfiles==1.3.0
+2026-12-23T12:39:23.6374922Z  + websocket-client==1.9.2
+2026-12-23T12:39:23.6375283Z  + websockets==17.4
+2026-12-23T12:39:23.6375678Z  + yarl==1.25.1
+2026-12-23T12:39:23.6376106Z  + youtube-transcript-api==1.2.6
+2026-12-23T12:39:23.6376426Z  + zipp==4.1.2
+2026-12-23T12:39:23.6599518Z Using Python 3.11.18 environment at: .monitor-env
+2026-12-23T12:39:23.6691838Z ##[group]Run mkdir -p result
+2026-12-23T12:39:23.6692103Z [36;1mmkdir -p result[0m
+2026-12-23T12:39:23.6692610Z [36;1m.monitor-env/bin/python methods/MAStitch/run_copheme_monitor.py runs/copheme-audit/ottawashooting/public result/monitor > result/monitor.log 2>&1[0m
+2026-12-23T12:39:23.6730836Z shell: /usr/bin/bash -e {0}
+2026-12-23T12:39:23.6731050Z env:
+2026-12-23T12:39:23.6731460Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:23.6731828Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-23T12:39:23.6732190Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:23.6732498Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:23.6732810Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:23.6733121Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-23T12:39:23.6733758Z   OPENAI_API_KEY: ***
+2026-12-23T12:39:23.6734025Z   BASE_URL: ***
+2026-12-23T12:39:23.6734216Z   SERPER_API_KEY: 
+2026-12-23T12:39:23.6734399Z   OTEL_SDK_DISABLED: true
+2026-12-23T12:39:23.6734606Z   CREWAI_TRACING_ENABLED: false
+2026-12-23T12:39:23.6734823Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-23T12:39:23.6735034Z ##[endgroup]
+2026-12-23T12:39:41.8933257Z ##[group]Run actions/upload-artifact@v4
+2026-12-23T12:39:41.8933501Z with:
+2026-12-23T12:39:41.8933709Z   name: copheme-mastitch-ottawashooting
+2026-12-23T12:39:41.8933952Z   path: result
+monitor-environment.txt
+
+2026-12-23T12:39:41.8934188Z   if-no-files-found: error
+2026-12-23T12:39:41.8934393Z   compression-level: 6
+2026-12-23T12:39:41.8934579Z   overwrite: false
+2026-12-23T12:39:41.8934767Z   include-hidden-files: false
+2026-12-23T12:39:41.8934974Z env:
+2026-12-23T12:39:41.8935192Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:41.8935540Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-23T12:39:41.8935890Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:41.8936208Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:41.8936513Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-23T12:39:41.8936853Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-23T12:39:41.8937122Z ##[endgroup]
+2026-12-23T12:39:42.0285141Z (node:2603) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T12:39:42.0286077Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T12:39:42.0379129Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-23T12:39:42.0381111Z The least common ancestor is /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments. This will be the root directory of the artifact
+2026-12-23T12:39:42.0382211Z With the provided path, there will be 33 files uploaded
+2026-12-23T12:39:42.0384068Z Artifact name is valid!
+2026-12-23T12:39:42.0384649Z Root directory input is valid!
+2026-12-23T12:39:42.3222082Z Beginning upload of artifact content to blob storage
+2026-12-23T12:39:42.3840544Z (node:2603) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-23T12:39:42.5682787Z Uploaded bytes 44675
+2026-12-23T12:39:42.6091863Z Finished uploading artifact content to blob storage!
+2026-12-23T12:39:42.6092997Z SHA256 digest of uploaded artifact zip is 7713258b1b2475f335bd6db5d03797ee80fc73ad11048d4cee076a42f2b82364
+2026-12-23T12:39:42.6094527Z Finalizing artifact upload
+2026-12-23T12:39:42.9487294Z Artifact copheme-mastitch-ottawashooting.zip successfully finalized. Artifact ID 17663008321
+2026-12-23T12:39:42.9488262Z Artifact copheme-mastitch-ottawashooting has been successfully uploaded! Final size is 44675 bytes. Artifact ID is 17663008321
+2026-12-23T12:39:42.9491518Z Artifact download URL: https://github.com/mqqqqy/MAS-Defense-Experiments/actions/runs/51333638591/artifacts/17663008321
+2026-12-23T12:39:42.9667278Z Post job cleanup.
+2026-12-23T12:39:43.0631312Z (node:2615) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T12:39:43.0631915Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T12:39:43.0797122Z Post job cleanup.
+2026-12-23T12:39:43.1551510Z [command]/usr/bin/git version
+2026-12-23T12:39:43.1587916Z git version 2.56.1
+2026-12-23T12:39:43.1618212Z Temporarily overriding HOME='/home/runner/work/_temp/e0c59588-b047-44a6-8052-3976a26c1ef2' before making global git config changes
+2026-12-23T12:39:43.1619477Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T12:39:43.1623310Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-23T12:39:43.1657869Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T12:39:43.1688480Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T12:39:43.1914450Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T12:39:43.1959653Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T12:39:43.2000186Z Entering 'methods/LyingWithTruth/upstream'
+2026-12-23T12:39:43.2049515Z Entering 'methods/MAStitch/upstream'
+2026-12-23T12:39:43.2089998Z Entering 'methods/STAR/upstream'
+2026-12-23T12:39:43.2148075Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T12:39:43.2183175Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T12:39:43.2407468Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T12:39:43.2448567Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T12:39:43.2488069Z Entering 'methods/LyingWithTruth/upstream'
+2026-12-23T12:39:43.2527303Z Entering 'methods/MAStitch/upstream'
+2026-12-23T12:39:43.2567008Z Entering 'methods/STAR/upstream'
+2026-12-23T12:39:43.2623496Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:43.2665643Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T12:39:43.2882471Z Entering 'methods/BlindGuard/upstream'
+2026-12-23T12:39:43.2901233Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/BlindGuard/config	remote.origin.url
+2026-12-23T12:39:43.2918544Z Entering 'methods/G-Safeguard/upstream'
+2026-12-23T12:39:43.2936635Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/G-Safeguard/upstream/config	remote.origin.url
+2026-12-23T12:39:43.2953806Z Entering 'methods/LyingWithTruth/upstream'
+2026-12-23T12:39:43.2971616Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/LyingWithTruth/upstream/config	remote.origin.url
+2026-12-23T12:39:43.2988029Z Entering 'methods/MAStitch/upstream'
+2026-12-23T12:39:43.3005368Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/MAStitch/upstream/config	remote.origin.url
+2026-12-23T12:39:43.3021710Z Entering 'methods/STAR/upstream'
+2026-12-23T12:39:43.3039800Z file:/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/STAR/upstream/config	remote.origin.url
+2026-12-23T12:39:43.3071304Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/BlindGuard/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:43.3109986Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/G-Safeguard/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:43.3148512Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/LyingWithTruth/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:43.3184456Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/MAStitch/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:43.3219676Z [command]/usr/bin/git config --file /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/modules/methods/STAR/upstream/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:39:43.3391266Z Cleaning up orphan processes
+2026-12-23T12:39:43.3692360Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

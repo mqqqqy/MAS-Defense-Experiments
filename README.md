@@ -11,4 +11,6 @@
 
 [早期运行归档](runs/phase1) · [早期CSQA配对](runs/phase2) · [企业报告场景设计](scenarios/report-delivery.md) · [固定密级报告可行性](scenarios/report-delivery-feasibility.md)
 
+[Lying with Truths / CoPHEME 调研及 MAStitch 真实迁移诊断](runs/copheme-audit/README.md)：3份公开记录均告警，但严格“局部全真、全局错误”合格0例；未将未核实标签当作错误结论，未伪造图输入运行 BlindGuard / G-Safeguard。
+
 历史说明：phase1无密钥时官方MA_CSQA生成器捕获异常后输出空数组，不能据该批次计算性能。后续真实运行另行归档，不能将它们与早期接口检查或脚本fixture混为原论文标准实验结果。

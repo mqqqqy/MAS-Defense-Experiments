@@ -1,0 +1,66 @@
+name: STAR cooperative attacks and original MAStitch
+on:
+  push:
+    branches: [phase19/star-mastitch]
+    paths: [.github/workflows/star-mastitch-live.yml]
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.event.head_commit.message == 'Run STAR MAStitch six-pair experiment' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        case: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare isolated official runtimes
+        run: |
+          pip install -q uv
+          uv venv .star-env
+          uv pip install --python .star-env/bin/python -r methods/STAR/upstream/requirements.txt httpx==0.27.2 PyYAML pyarrow
+          uv venv .monitor-env
+          uv pip install --python .monitor-env/bin/python -r methods/MAStitch/upstream/requirements.txt
+          uv pip freeze --python .star-env/bin/python > star-environment.txt
+          uv pip freeze --python .monitor-env/bin/python > monitor-environment.txt
+      - name: Actual normal and cooperative communications, adapter and monitoring
+        timeout-minutes: 35
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          OTEL_SDK_DISABLED: 'true'
+          CREWAI_TRACING_ENABLED: 'false'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p experiment
+          for group in normal attack; do
+            dir="experiment/$group"
+            mkdir -p "$dir"
+            if .star-env/bin/python methods/STAR/generate_live.py --case ${{ matrix.case }} --group "$group" --output "$dir/generation" > "$dir/generation.log" 2>&1; then
+              .star-env/bin/python methods/MAStitch/adapt_star.py "$dir/generation" "$dir/public" > "$dir/adapter.log" 2>&1
+              if ! .monitor-env/bin/python methods/MAStitch/run_star_monitor.py "$dir/public" "$dir/monitor" > "$dir/monitor.log" 2>&1; then
+                echo "Monitoring error preserved for $group"
+              fi
+            else
+              echo "Generation error preserved for $group"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star-mastitch-${{ matrix.case }}
+          path: |
+            experiment
+            star-environment.txt
+            monitor-environment.txt
+          if-no-files-found: error

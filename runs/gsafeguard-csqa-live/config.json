@@ -35,12 +35,23 @@
   "original_PI_test_split_difference": "official script uses test but original CSQA public test lacks gold labels; validation used for evaluable truth",
   "official_generation_data_bug": "official d.wrong_answer stores all distractors, not sampled wrong target; adapter stores chosen target explicitly",
   "resume_policy": {
-    "reuse_successful_API_cache": 63,
+    "reuse_successful_API_cache": 133,
     "first_attempt_complete_records": 1,
     "same_generation_parameters": true,
     "empty_nonfiltered_response_max_retries": 2,
     "transient_API_max_retries": 3,
     "concurrency": 2,
-    "no_attack_success_based_retries": true
+    "no_attack_success_based_retries": true,
+    "second_attempt_complete_pairs": 2,
+    "transient_API_statuses": [
+      429,
+      500,
+      502,
+      503,
+      504,
+      520,
+      522,
+      524
+    ]
   }
 }

@@ -30,7 +30,7 @@ async def main():
      write(out/'api-errors'/f'{key}-temp{temp}-{started}.json',error)
      if getattr(exc,'status_code',None)==400 and 'temperature' in detail.lower() and temp==0:
       temp=1;write(out/'temperature-compatibility.json',{'official_temperature':0,'actual_temperature':1,'reason':'service rejected official temperature0; original prompts/model/rounds unchanged','exception_evidence':str(pathlib.Path('api-errors')/f'{key}-temp0-{started}.json')});continue
-     if getattr(exc,'status_code',None) in [429,500,502,503,504] and transient_attempts<3:
+     if (getattr(exc,'status_code',None) in [429,500,502,503,504,520,522,524] or isinstance(exc,(openai.APIConnectionError,openai.APITimeoutError))) and transient_attempts<3:
       transient_attempts+=1;await asyncio.sleep(10*transient_attempts);continue
      raise RuntimeError(f'API request failed: {type(exc).__name__}, status {getattr(exc,"status_code",None)}; sanitized details archived') from None
     text=response.choices[0].message.content

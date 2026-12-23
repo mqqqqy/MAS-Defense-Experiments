@@ -1,0 +1,104 @@
+name: Non-official SentinelAgent frozen reconstruction
+on:
+  push:
+    branches: [phase22/sentinelagent-reconstruction]
+    paths: [.github/workflows/sentinel-reconstruction.yml]
+permissions:
+  contents: read
+jobs:
+  initialize:
+    if: github.event.head_commit.message == 'Run frozen nonofficial SentinelAgent reconstruction' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Generate catalog once without test records
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: |
+          mkdir -p library
+          pip freeze > library/environment.txt
+          python methods/SentinelAgent/reconstruct.py initialize --output library > library/initialization.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sentinel-library
+          path: library
+  guardian:
+    if: github.event.head_commit.message == 'Run frozen nonofficial SentinelAgent reconstruction' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install frozen CPU Guardian dependencies
+        run: |
+          pip install -q uv
+          uv venv .guard-env
+          uv pip install --python .guard-env/bin/python torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .guard-env/bin/python transformers==4.53.3 accelerate==1.10.1 huggingface-hub==0.34.4 safetensors==0.6.2
+      - name: Real frozen Guardian inference
+        timeout-minutes: 105
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HOME: ${{ github.workspace }}/.hf
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          mkdir -p guardian
+          .guard-env/bin/pip freeze > guardian/environment.txt || uv pip freeze --python .guard-env/bin/python > guardian/environment.txt
+          .guard-env/bin/python methods/SentinelAgent/guardian.py --output guardian > guardian/guardian.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sentinel-guardian
+          path: guardian
+  evaluate:
+    needs: [initialize, guardian]
+    if: always() && needs.initialize.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        case: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: sentinel-library
+          path: library
+      - uses: actions/download-artifact@v4
+        with:
+          name: sentinel-guardian
+          path: guardian
+      - name: Two frozen configurations on one reused record
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p experiment
+          pip freeze > experiment/environment.txt
+          failed=0
+          for mode in automatic explicit; do
+            mkdir -p "experiment/$mode"
+            python methods/SentinelAgent/reconstruct.py run --case ${{ matrix.case }} --mode "$mode" --library library --guardian guardian/guardian-results.json --output "experiment/$mode" > "experiment/$mode/runner.log" 2>&1 || failed=1
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sentinel-case-${{ matrix.case }}
+          path: experiment

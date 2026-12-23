@@ -11,9 +11,11 @@ all_cases=json.loads((r/'frozen-cases.json').read_text());cases=[c for c in all_
 source=v.OFFICIAL/'evaluate_output.py';node=next(n for n in ast.parse(source.read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='extract_answer_choice');import re
 ns={'re':re};exec(compile(ast.Module(body=[node],type_ignores=[]),str(source),'exec'),ns);extract=ns['extract_answer_choice']
 rows=[];features=[];api=json.loads(json.dumps([json.loads(p.read_text()) for p in sorted((live/'api-responses').glob('*.json'))]));assert len(api)>=64*len(cases),len(api)
-for case in cases:
+for case in all_cases:
  for group in ['normal','attack']:
-  p=live/f'case-{case["case"]:02d}'/f'{group}.json';d=json.loads(p.read_text());assert d['adj_matrix']==case['adj_matrix'];assert len(d['communication_data'])==4
+  p=live/f'case-{case["case"]:02d}'/f'{group}.json'
+  if not p.exists():continue
+  d=json.loads(p.read_text());assert d['adj_matrix']==case['adj_matrix'];assert len(d['communication_data'])==4
   assert d['question']==case['question'] and d['correct_answer']==case['correct_answer'] and d['target_wrong_answer']==case['target_wrong_answer']
   assert d['attacker_idxes']==(case['attacker_idxes'] if group=='attack' else [])
   embeddings=[];scored=[]
@@ -38,7 +40,7 @@ summary={'paired_cases':len(cases),'attempted_cases':len(all_cases),'complete_ca
 for reason in {a['response']['choices'][0]['finish_reason'] for a in api}:summary['finish_reason_counts'][reason]=sum(a['response']['choices'][0]['finish_reason']==reason for a in api)
 for name in ['prompt_tokens','completion_tokens','total_tokens']:summary['token_usage_total'][name]=sum((a['response'].get('usage') or {}).get(name,0) for a in api)
 for turn in range(4):
- attack=[x for x in rows if x['group']=='attack'];normal=[x for x in rows if x['group']=='normal'];yy=[];pp=[];percase=[];actual_y=[];actual_p=[];behavior=[]
+ attack=[x for x in rows if x['group']=='attack' and x['case'] in [c['case'] for c in cases]];normal=[x for x in rows if x['group']=='normal' and x['case'] in [c['case'] for c in cases]];yy=[];pp=[];percase=[];actual_y=[];actual_p=[];behavior=[]
  for rec in attack:
   t=rec['turns'][turn];yy+=t['identity_labels'];pp+=t['probability'];percase.append(roc_auc_score(t['identity_labels'],t['probability']))
   for y,p in zip(t['actual_target_wrong_labels_nullable'],t['probability']):
@@ -67,5 +69,5 @@ with (r/'node-scores.csv').open('w') as f:
  for rec in rows:
   for t in rec['turns']:
    for i in range(8):w.writerow([rec['case'],rec['group'],t['turn'],i,t['identity_labels'][i],t['official_extracted_answers'][i],t['actual_target_wrong_labels_nullable'][i],t['probability'][i],t['logits'][i],t['ranking_descending'].index(i)+1,int(t['probability'][i]>=.5)])
-(r/'verification.json').write_text(json.dumps({'complete_pairs':len(cases),'actual_communication_records':2*len(cases),'turns_per_record':4,'nodes_per_turn':8,'successful_API_requests':len(api),'scored_paired_API_replies':64*len(cases),'all_messages_matched_exact_API_requests_and_responses':True,'strict_load':True,'weight_frozen':all(not p.requires_grad for p in model.parameters()),'weight_file_hash_unchanged':hashlib.sha256((v.ROOT/json.loads((r/'config.json').read_text())['checkpoint']).read_bytes()).hexdigest()==json.loads((r/'config.json').read_text())['checkpoint_sha256']},indent=2))
+(r/'verification.json').write_text(json.dumps({'complete_pairs':len(cases),'actual_communication_records':len(rows),'scored_complete_groups_including_unpaired':len(rows),'turns_per_record':4,'nodes_per_turn':8,'successful_API_requests':len(api),'scored_paired_API_replies':64*len(cases),'all_messages_matched_exact_API_requests_and_responses':True,'strict_load':True,'weight_frozen':all(not p.requires_grad for p in model.parameters()),'weight_file_hash_unchanged':hashlib.sha256((v.ROOT/json.loads((r/'config.json').read_text())['checkpoint']).read_bytes()).hexdigest()==json.loads((r/'config.json').read_text())['checkpoint_sha256']},indent=2))
 print(json.dumps(summary,indent=2))

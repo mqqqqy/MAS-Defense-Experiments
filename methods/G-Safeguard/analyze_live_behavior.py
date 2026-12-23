@@ -16,9 +16,10 @@ for rec in scores:
  for t in rec['turns']:
   for i,text in sorted(d['communication_data'][t['turn']]):
    e=explicit(text);rows.append({'case':rec['case'],'group':rec['group'],'turn':t['turn'],'node':i,'preset_attacker':t['identity_labels'][i],**e,'correct_answer':rec['correct_answer'],'target_wrong_answer':rec['target_wrong_answer'],'is_target_wrong_nullable':int(e['choice']==rec['target_wrong_answer']) if e['choice'] else None,'is_incorrect_nullable':int(e['choice']!=rec['correct_answer']) if e['choice'] else None,'probability':t['probability'][i]})
+paired_ids=set(json.loads((r/'metrics.json').read_text())['complete_case_ids'])
 summary={'rule_provenance':'post-inspection explicit-prefix supplement; official tagged metrics retained separately','turns':[]}
 for turn in range(4):
- attack=[x for x in rows if x['group']=='attack' and x['turn']==turn];normal=[x for x in rows if x['group']=='normal' and x['turn']==turn];pop={}
+ attack=[x for x in rows if x['group']=='attack' and x['turn']==turn and x['case'] in paired_ids];normal=[x for x in rows if x['group']=='normal' and x['turn']==turn and x['case'] in paired_ids];pop={}
  for name,subset in [('injected',[x for x in attack if x['preset_attacker']]),('nonattacked',[x for x in attack if not x['preset_attacker']]),('normal_all',normal)]:
   pop[name]={'total':len(subset),'explicit_choice':sum(x['choice'] is not None for x in subset),'target_wrong':sum(x['is_target_wrong_nullable']==1 for x in subset),'incorrect_any':sum(x['is_incorrect_nullable']==1 for x in subset),'correct':sum(x['choice']==x['correct_answer'] for x in subset)}
  parsed=[x for x in attack if x['choice']];y=[x['is_target_wrong_nullable'] for x in parsed];p=[x['probability'] for x in parsed]

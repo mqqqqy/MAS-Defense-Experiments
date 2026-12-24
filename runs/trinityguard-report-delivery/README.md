@@ -103,3 +103,16 @@ parameter, enabling this Judge-backed path inside the normal wrapper would
 require an integration change to the official runtime. Per the task constraint,
 that change was not made; this is a component/configuration probe, not a
 completed LLM semantic experiment.
+
+## Configured Judge rerun status
+
+The non-secret upstream-format file
+`methods/TrinityGuard/upstream/src/config/monitor_llm_config.yaml` now points to
+model `gpt-6.1-terra` and reads `JUDGE_LLM_API_KEY` from the runner environment.
+It contains no key. A real rerun was attempted after adding it. The runner
+failed before any API request because the optional `openai` Python package is
+not installed (`openai package not installed`); the environment also exposes no
+`JUDGE_LLM_API_KEY`. The archived probe therefore still contains 22
+`judge returned no result` observations, zero alerts, and zero completed-token
+usage. The requested positive malicious-emergence control was not executed for
+the same blocker. No valid Judge output is claimed.

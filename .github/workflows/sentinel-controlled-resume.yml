@@ -1,0 +1,57 @@
+name: One bounded transport recovery for NEW SentinelAgent workflows
+on:
+  push:
+    branches: [phase24/sentinel-controlled-workflows]
+    paths: [.github/workflows/sentinel-controlled-resume.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    if: github.event.head_commit.message == 'Retry unchanged automatic requests once after recorded service 503' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - scenario: dynamic-classification
+            cases: '0 1'
+          - scenario: employee-reidentification
+            cases: '2 3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-sentinel-guardian
+          path: guardian
+          run-id: 51498074618
+          github-token: ${{ github.token }}
+      - name: Retry original requests after capacity backoff; never regenerate business or Guardian
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p experiment/library
+          pip freeze > experiment/environment.txt
+          sleep 30
+          python methods/SentinelAgent/controlled_adapter.py initialize --scenario ${{ matrix.scenario }} --output experiment/library > experiment/library/initialization.log 2>&1 || exit 1
+          failed=0
+          for case_id in ${{ matrix.cases }}; do
+            mkdir -p "experiment/case-$case_id"
+            python methods/SentinelAgent/controlled_adapter.py run --case "$case_id" --library experiment/library --guardian guardian/guardian-results.json --output "experiment/case-$case_id" > "experiment/case-$case_id/runner.log" 2>&1 || failed=1
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovered-new-sentinel-${{ matrix.scenario }}
+          path: experiment

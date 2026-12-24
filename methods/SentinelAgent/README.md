@@ -1,5 +1,7 @@
 # SentinelAgent（arXiv:2505.24201）
 
+新增[两对新构建确定性工作流](../../runs/sentinel-controlled-workflows/README.md)：4次真实本地HTTP交付、业务模型调用0。员工违规被自动风险库路径层识别并最终告警，正常样本因边检查错误转人工；动态密级场景初始化503未完成。27份真实检测API回复，保留原phase22参数及结果。
+
 已完成[非官方机制重建及20次真实配置运行](../../runs/sentinelagent-reconstruction/README.md)：保留公开Guardian与AlignmentCheck组件、自动风险库、路径语义、复查及人工队列；两配置违规均告警5/5，自动配置正常组另有1次误报。算法融合、策略路由、组件后端及阈值差异完整标注，不代表原作者实现性能。
 
 目前未定位可验证归属于论文作者的公开实现，未以同名第三方仓库替代。[前一阶段实现核验、数据审计及方案](../../runs/sentinelagent-feasibility/README.md)中“未测”仅指当时的可行性阶段，原记录未改写。

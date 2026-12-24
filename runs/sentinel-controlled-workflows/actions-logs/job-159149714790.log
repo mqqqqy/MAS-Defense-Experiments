@@ -1,0 +1,253 @@
+﻿2026-12-24T03:11:12.7093923Z Current runner version: '2.338.2'
+2026-12-24T03:11:12.7117920Z ##[group]Runner Image Provisioner
+2026-12-24T03:11:12.7118831Z Hosted Compute Agent
+2026-12-24T03:11:12.7119426Z Version: 20261111.635
+2026-12-24T03:11:12.7120088Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T03:11:12.7120800Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T03:11:12.7121489Z Worker ID: {9e64d645-259d-47ea-bbf2-1a060561b0e5}
+2026-12-24T03:11:12.7122268Z Region: us-east-1
+2026-12-24T03:11:12.7122793Z Cloud: AWS
+2026-12-24T03:11:12.7123340Z ##[endgroup]
+2026-12-24T03:11:12.7124797Z ##[group]Operating System
+2026-12-24T03:11:12.7125474Z Ubuntu
+2026-12-24T03:11:12.7126017Z 24.04.5
+2026-12-24T03:11:12.7126762Z LTS
+2026-12-24T03:11:12.7127711Z ##[endgroup]
+2026-12-24T03:11:12.7128263Z ##[group]Runner Image
+2026-12-24T03:11:12.7128921Z Image: ubuntu-24.04
+2026-12-24T03:11:12.7129477Z Version: 20261129.29.1
+2026-12-24T03:11:12.7130865Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T03:11:12.7132479Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T03:11:12.7133467Z ##[endgroup]
+2026-12-24T03:11:12.7134569Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T03:11:12.7137212Z Contents: read
+2026-12-24T03:11:12.7137828Z Metadata: read
+2026-12-24T03:11:12.7138386Z ##[endgroup]
+2026-12-24T03:11:12.7140585Z Secret source: Actions
+2026-12-24T03:11:12.7141483Z Cache mode: write
+2026-12-24T03:11:12.7142364Z Prepare workflow directory
+2026-12-24T03:11:12.7460445Z Prepare all required actions
+2026-12-24T03:11:12.7530693Z Getting action download info
+2026-12-24T03:11:13.0044515Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-24T03:11:14.6426519Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-24T03:11:14.8013460Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-24T03:11:15.1855812Z Complete job name: initialize (dynamic-classification)
+2026-12-24T03:11:15.2598907Z ##[group]Run actions/checkout@v4
+2026-12-24T03:11:15.2600051Z with:
+2026-12-24T03:11:15.2600810Z   fetch-depth: 0
+2026-12-24T03:11:15.2601653Z   repository: mqqqqy/MAS-Defense-Experiments
+2026-12-24T03:11:15.2608219Z   token: ***
+2026-12-24T03:11:15.2609026Z   ssh-strict: true
+2026-12-24T03:11:15.2609894Z   ssh-user: git
+2026-12-24T03:11:15.2610715Z   persist-credentials: true
+2026-12-24T03:11:15.2611585Z   clean: true
+2026-12-24T03:11:15.2612385Z   sparse-checkout-cone-mode: true
+2026-12-24T03:11:15.2613261Z   fetch-tags: false
+2026-12-24T03:11:15.2614045Z   show-progress: true
+2026-12-24T03:11:15.2614859Z   lfs: false
+2026-12-24T03:11:15.2615563Z   submodules: false
+2026-12-24T03:11:15.2616327Z   set-safe-directory: true
+2026-12-24T03:11:15.2617408Z   allow-unsafe-pr-checkout: false
+2026-12-24T03:11:15.2618501Z ##[endgroup]
+2026-12-24T03:11:18.7845803Z Syncing repository: mqqqqy/MAS-Defense-Experiments
+2026-12-24T03:11:18.7847340Z ##[group]Getting Git version info
+2026-12-24T03:11:18.7848008Z Working directory is '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments'
+2026-12-24T03:11:18.7848699Z [command]/usr/bin/git version
+2026-12-24T03:11:18.9887512Z git version 2.56.1
+2026-12-24T03:11:18.9901699Z ##[endgroup]
+2026-12-24T03:11:18.9912233Z Temporarily overriding HOME='/home/runner/work/_temp/7e226385-a250-498f-9a1b-7bc07b87c10b' before making global git config changes
+2026-12-24T03:11:18.9912873Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:11:18.9915671Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-24T03:11:18.9962791Z Deleting the contents of '/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments'
+2026-12-24T03:11:18.9965023Z ##[group]Initializing the repository
+2026-12-24T03:11:18.9968225Z [command]/usr/bin/git init /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-24T03:11:19.0121324Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T03:11:19.0121841Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T03:11:19.0122266Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T03:11:19.0122716Z hint: call:
+2026-12-24T03:11:19.0122923Z hint:
+2026-12-24T03:11:19.0123252Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T03:11:19.0123551Z hint:
+2026-12-24T03:11:19.0123879Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T03:11:19.0124334Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T03:11:19.0124731Z hint:
+2026-12-24T03:11:19.0124966Z hint: 	git branch -m <name>
+2026-12-24T03:11:19.0125236Z hint:
+2026-12-24T03:11:19.0125552Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T03:11:19.0132310Z Initialized empty Git repository in /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/.git/
+2026-12-24T03:11:19.0139595Z [command]/usr/bin/git remote add origin https://github.com/mqqqqy/MAS-Defense-Experiments
+2026-12-24T03:11:19.0191593Z ##[endgroup]
+2026-12-24T03:11:19.0192251Z ##[group]Disabling automatic garbage collection
+2026-12-24T03:11:19.0194178Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T03:11:19.0215161Z ##[endgroup]
+2026-12-24T03:11:19.0220652Z ##[group]Setting up auth
+2026-12-24T03:11:19.0221238Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:11:19.0246299Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T03:11:19.3442092Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T03:11:19.3467441Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T03:11:19.3614750Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:11:19.3638206Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:11:19.3785099Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T03:11:19.3810789Z ##[endgroup]
+2026-12-24T03:11:19.3811364Z ##[group]Fetching the repository
+2026-12-24T03:11:19.3823287Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-24T03:11:21.1098382Z From https://github.com/mqqqqy/MAS-Defense-Experiments
+2026-12-24T03:11:21.1099044Z  * [new branch]      main                  -> origin/main
+2026-12-24T03:11:21.1100294Z  * [new branch]      phase1/blindguard     -> origin/phase1/blindguard
+2026-12-24T03:11:21.1101343Z  * [new branch]      phase10/blindguard-equipment-expanded -> origin/phase10/blindguard-equipment-expanded
+2026-12-24T03:11:21.1101968Z  * [new branch]      phase11/blindguard-B-diagnosis -> origin/phase11/blindguard-B-diagnosis
+2026-12-24T03:11:21.1102597Z  * [new branch]      phase12/blindguard-report-delivery -> origin/phase12/blindguard-report-delivery
+2026-12-24T03:11:21.1103211Z  * [new branch]      phase13/g-safeguard-minimal -> origin/phase13/g-safeguard-minimal
+2026-12-24T03:11:21.1103879Z  * [new branch]      phase14/gsafeguard-baseline-validation -> origin/phase14/gsafeguard-baseline-validation
+2026-12-24T03:11:21.1104552Z  * [new branch]      phase15/gsafeguard-report-diagnostic -> origin/phase15/gsafeguard-report-diagnostic
+2026-12-24T03:11:21.1105332Z  * [new branch]      phase16/gsafeguard-csqa-live -> origin/phase16/gsafeguard-csqa-live
+2026-12-24T03:11:21.1106190Z  * [new branch]      phase17/gsafeguard-threshold-top3 -> origin/phase17/gsafeguard-threshold-top3
+2026-12-24T03:11:21.1106776Z  * [new branch]      phase18/gsafeguard-report-topk -> origin/phase18/gsafeguard-report-topk
+2026-12-24T03:11:21.1107694Z  * [new branch]      phase19/star-mastitch -> origin/phase19/star-mastitch
+2026-12-24T03:11:21.1108159Z  * [new branch]      phase2/blindguard     -> origin/phase2/blindguard
+2026-12-24T03:11:21.1108727Z  * [new branch]      phase20/lying-truths-mastitch -> origin/phase20/lying-truths-mastitch
+2026-12-24T03:11:21.1109219Z  * [new branch]      phase21/sentinelagent-audit -> origin/phase21/sentinelagent-audit
+2026-12-24T03:11:21.1109789Z  * [new branch]      phase22/sentinelagent-reconstruction -> origin/phase22/sentinelagent-reconstruction
+2026-12-24T03:11:21.1110332Z  * [new branch]      phase23/sentinelagent-four-scenarios -> origin/phase23/sentinelagent-four-scenarios
+2026-12-24T03:11:21.1110876Z  * [new branch]      phase24/sentinel-controlled-workflows -> origin/phase24/sentinel-controlled-workflows
+2026-12-24T03:11:21.1111859Z  * [new branch]      phase3/blindguard-representation -> origin/phase3/blindguard-representation
+2026-12-24T03:11:21.1112419Z  * [new branch]      phase4/blindguard-layers -> origin/phase4/blindguard-layers
+2026-12-24T03:11:21.1112929Z  * [new branch]      phase5/blindguard-probes -> origin/phase5/blindguard-probes
+2026-12-24T03:11:21.1113480Z  * [new branch]      phase6/blindguard-score-response -> origin/phase6/blindguard-score-response
+2026-12-24T03:11:21.1114077Z  * [new branch]      phase7/blindguard-score-scale -> origin/phase7/blindguard-score-scale
+2026-12-24T03:11:21.1114718Z  * [new branch]      phase8/blindguard-score-mechanisms -> origin/phase8/blindguard-score-mechanisms
+2026-12-24T03:11:21.1115269Z  * [new branch]      phase9/blindguard-equipment -> origin/phase9/blindguard-equipment
+2026-12-24T03:11:21.1116349Z [command]/usr/bin/git branch --list --remote origin/phase24/sentinel-controlled-workflows
+2026-12-24T03:11:21.1150876Z   origin/phase24/sentinel-controlled-workflows
+2026-12-24T03:11:21.1159098Z [command]/usr/bin/git rev-parse refs/remotes/origin/phase24/sentinel-controlled-workflows
+2026-12-24T03:11:21.1178279Z cf8da6bde833ffcd392228aeeaf1450cad282988
+2026-12-24T03:11:21.1189673Z ##[endgroup]
+2026-12-24T03:11:21.1190074Z ##[group]Determining the checkout info
+2026-12-24T03:11:21.1190520Z ##[endgroup]
+2026-12-24T03:11:21.1193402Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T03:11:21.1262074Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T03:11:21.1284173Z ##[group]Checking out the ref
+2026-12-24T03:11:21.1287559Z [command]/usr/bin/git checkout --progress --force -B phase24/sentinel-controlled-workflows refs/remotes/origin/phase24/sentinel-controlled-workflows
+2026-12-24T03:11:21.8728097Z Switched to a new branch 'phase24/sentinel-controlled-workflows'
+2026-12-24T03:11:21.8736230Z branch 'phase24/sentinel-controlled-workflows' set up to track 'origin/phase24/sentinel-controlled-workflows'.
+2026-12-24T03:11:21.8765617Z ##[endgroup]
+2026-12-24T03:11:21.8807135Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T03:11:21.8828264Z cf8da6bde833ffcd392228aeeaf1450cad282988
+2026-12-24T03:11:21.9024679Z ##[group]Run actions/setup-python@v5
+2026-12-24T03:11:21.9024961Z with:
+2026-12-24T03:11:21.9025225Z   python-version: 3.11
+2026-12-24T03:11:21.9025440Z   check-latest: false
+2026-12-24T03:11:21.9027562Z   token: ***
+2026-12-24T03:11:21.9027810Z   update-environment: true
+2026-12-24T03:11:21.9028071Z   allow-prereleases: false
+2026-12-24T03:11:21.9028326Z   freethreaded: false
+2026-12-24T03:11:21.9028544Z ##[endgroup]
+2026-12-24T03:11:22.0063193Z ##[group]Installed versions
+2026-12-24T03:11:22.2557673Z (node:2082) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T03:11:22.2558411Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T03:11:22.2559158Z Successfully set up CPython (3.11.18)
+2026-12-24T03:11:22.2559751Z ##[endgroup]
+2026-12-24T03:11:22.2689486Z ##[group]Run pip install openai==2.8.1 pydantic==2.12.5
+2026-12-24T03:11:22.2689978Z [36;1mpip install openai==2.8.1 pydantic==2.12.5[0m
+2026-12-24T03:11:22.8989396Z shell: /usr/bin/bash -e {0}
+2026-12-24T03:11:22.8989806Z env:
+2026-12-24T03:11:22.8990083Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:11:22.8990484Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-24T03:11:22.8990876Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:11:22.8991234Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:11:22.8992007Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:11:22.8992352Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-24T03:11:22.8992659Z ##[endgroup]
+2026-12-24T03:11:27.1306184Z Collecting openai==2.8.1
+2026-12-24T03:11:27.1858268Z   Downloading openai-2.8.1-py3-none-any.whl.metadata (29 kB)
+2026-12-24T03:11:27.2958055Z Collecting pydantic==2.12.5
+2026-12-24T03:11:27.3048158Z   Downloading pydantic-2.12.5-py3-none-any.whl.metadata (90 kB)
+2026-12-24T03:11:27.3474262Z Collecting anyio<5,>=3.5.0 (from openai==2.8.1)
+2026-12-24T03:11:27.3565282Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-24T03:11:27.3867249Z Collecting distro<2,>=1.7.0 (from openai==2.8.1)
+2026-12-24T03:11:27.3954320Z   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+2026-12-24T03:11:27.4264963Z Collecting httpx<1,>=0.23.0 (from openai==2.8.1)
+2026-12-24T03:11:27.4355958Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-24T03:11:27.5241523Z Collecting jiter<1,>=0.10.0 (from openai==2.8.1)
+2026-12-24T03:11:27.5332886Z   Downloading jiter-0.21.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (10 kB)
+2026-12-24T03:11:27.5641873Z Collecting sniffio (from openai==2.8.1)
+2026-12-24T03:11:27.5731312Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-12-24T03:11:27.6121319Z Collecting tqdm>4 (from openai==2.8.1)
+2026-12-24T03:11:27.6212845Z   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+2026-12-24T03:11:27.6544418Z Collecting typing-extensions<5,>=4.11 (from openai==2.8.1)
+2026-12-24T03:11:27.6631435Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-24T03:11:27.6923643Z Collecting annotated-types>=0.6.0 (from pydantic==2.12.5)
+2026-12-24T03:11:27.7011252Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-24T03:11:28.1476244Z Collecting pydantic-core==2.41.5 (from pydantic==2.12.5)
+2026-12-24T03:11:28.1577182Z   Downloading pydantic_core-2.41.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+2026-12-24T03:11:28.1870735Z Collecting typing-inspection>=0.4.2 (from pydantic==2.12.5)
+2026-12-24T03:11:28.1960178Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-24T03:11:28.2259875Z Collecting idna>=2.8 (from anyio<5,>=3.5.0->openai==2.8.1)
+2026-12-24T03:11:28.2348159Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-24T03:11:28.2738003Z Collecting certifi (from httpx<1,>=0.23.0->openai==2.8.1)
+2026-12-24T03:11:28.2827282Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-24T03:11:28.3136298Z Collecting httpcore==1.* (from httpx<1,>=0.23.0->openai==2.8.1)
+2026-12-24T03:11:28.3225644Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-24T03:11:28.3519455Z Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->openai==2.8.1)
+2026-12-24T03:11:28.3611100Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-24T03:11:28.3755215Z Downloading openai-2.8.1-py3-none-any.whl (1.0 MB)
+2026-12-24T03:11:28.4435386Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 59.6 MB/s  0:00:00
+2026-12-24T03:11:28.4533823Z Downloading pydantic-2.12.5-py3-none-any.whl (463 kB)
+2026-12-24T03:11:28.4673348Z Downloading pydantic_core-2.41.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+2026-12-24T03:11:28.4799030Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 165.7 MB/s  0:00:00
+2026-12-24T03:11:28.4887215Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-24T03:11:28.4987779Z Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+2026-12-24T03:11:28.5151186Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-24T03:11:28.5250270Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-24T03:11:28.5359460Z Downloading jiter-0.21.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (461 kB)
+2026-12-24T03:11:28.5466214Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-24T03:11:28.5564815Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-24T03:11:28.5674314Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-24T03:11:28.5788592Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-24T03:11:28.5904412Z Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+2026-12-24T03:11:28.6012797Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-24T03:11:28.6119367Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-24T03:11:28.6227604Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-12-24T03:11:29.0675495Z Installing collected packages: typing-extensions, tqdm, sniffio, jiter, idna, h11, distro, certifi, annotated-types, typing-inspection, pydantic-core, httpcore, anyio, pydantic, httpx, openai
+2026-12-24T03:11:29.8412159Z 
+2026-12-24T03:11:29.8423510Z Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 distro-1.9.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 jiter-0.21.0 openai-2.8.1 pydantic-2.12.5 pydantic-core-2.41.5 sniffio-1.3.1 tqdm-4.70.2 typing-extensions-4.16.0 typing-inspection-0.4.5
+2026-12-24T03:11:29.8429232Z 
+2026-12-24T03:11:29.8429649Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-24T03:11:29.8430025Z [notice] To update, run: pip install --upgrade pip
+2026-12-24T03:11:29.9286051Z ##[error]The operation was canceled.
+2026-12-24T03:11:29.9368427Z ##[group]Run actions/upload-artifact@v4
+2026-12-24T03:11:29.9368731Z with:
+2026-12-24T03:11:29.9368994Z   name: new-sentinel-library-dynamic-classification
+2026-12-24T03:11:29.9369300Z   path: library
+2026-12-24T03:11:29.9369538Z   if-no-files-found: warn
+2026-12-24T03:11:29.9369803Z   compression-level: 6
+2026-12-24T03:11:29.9370047Z   overwrite: false
+2026-12-24T03:11:29.9370379Z   include-hidden-files: false
+2026-12-24T03:11:29.9370708Z env:
+2026-12-24T03:11:29.9370964Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:11:29.9371422Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-24T03:11:29.9371819Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:11:29.9372198Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:11:29.9372547Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:11:29.9373003Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-24T03:11:29.9373325Z ##[endgroup]
+2026-12-24T03:11:30.0597301Z (node:2116) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T03:11:30.0598285Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T03:11:30.0616558Z ##[warning]No files were found with the provided path: library. No artifacts will be uploaded.
+2026-12-24T03:11:30.0802572Z Post job cleanup.
+2026-12-24T03:11:30.1484772Z [command]/usr/bin/git version
+2026-12-24T03:11:30.1514930Z git version 2.56.1
+2026-12-24T03:11:30.1540095Z Temporarily overriding HOME='/home/runner/work/_temp/88d37ace-cfbe-47f5-956f-a4632079b22e' before making global git config changes
+2026-12-24T03:11:30.1541171Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:11:30.1543878Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments
+2026-12-24T03:11:30.1572145Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:11:30.1595227Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T03:11:30.1760330Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T03:11:30.1780811Z http.https://github.com/.extraheader
+2026-12-24T03:11:30.1788254Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T03:11:30.1812667Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T03:11:30.1998544Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:11:30.2021459Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:11:30.2320692Z Cleaning up orphan processes
+2026-12-24T03:11:30.2531931Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

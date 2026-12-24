@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/SentinelAgent/controlled_adapter.py", line 21, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/SentinelAgent/controlled_adapter.py", line 18, in main
+    if a.stage=='initialize':initialize(a.scenario,a.output)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/SentinelAgent/controlled_adapter.py", line 10, in initialize
+    engine.API=engine.AuditAPI(out);static=json.loads((DATA/'specifications'/f'{scenario}.json').read_text());auto=engine.API.call('automatic-initialization',engine.INIT_PROMPT,static);paths=auto['risk_paths'];assert 1<=len(paths)<=engine.CFG['max_auto_patterns'] and len({p['id'] for p in paths})==len(paths)
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/MAS-Defense-Experiments/MAS-Defense-Experiments/methods/SentinelAgent/reconstruct.py", line 19, in call
+    with self.sem:r=self.client.chat.completions.create(**req)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/openai/_utils/_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 1189, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/openai/_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/openai/_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.InternalServerError: Error code: 503 - {'error': {'message': '当前没有可用的服务资源，请稍后重试 / No service capacity is currently available, please retry later (request_id: a08026cf-084a-4350-b55a-342dcc03e7f8)', 'type': 'server_error', 'code': 'service_unavailable'}}

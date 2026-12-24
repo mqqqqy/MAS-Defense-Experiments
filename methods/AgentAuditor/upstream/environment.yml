@@ -1,0 +1,34 @@
+# AgentAuditor — conda environment (single env running both inference + training).
+#
+# The project uses two runtime environments in the README (vLLM inference / TRL 1.9.2
+# training); this file merges them for convenience. For a GPU box, install a CUDA-matched
+# PyTorch/vLLM build instead of the generic pip wheels below if versions clash.
+#
+#   conda env create -f environment.yml
+#   conda activate agentauditor
+#   pip install -e .          # install the package itself (console scripts)
+name: agentauditor
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # core
+      - numpy
+      - tqdm
+      - transformers>=4.43
+      # data adapters
+      - datasets
+      # inference backend
+      - torch>=2.1
+      - vllm
+      - sentence-transformers
+      # training backend (grouped-fork ACPO LoRA)
+      - trl==1.9.2
+      - peft>=0.11
+      - accelerate>=0.30
+      # optional: OpenAI backend / model-based splitter
+      - openai
+      # the package itself (editable)
+      - -e .

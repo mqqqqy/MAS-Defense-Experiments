@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentauditor"
+version = "0.1.0"
+description = "Structure-aware, non-voting aggregation of multi-agent reasoning traces (divergence-fork trie + LLM fork-judge)."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "tqdm",
+    "transformers",
+    # inference/training backends (vllm, peft, torch, trl) and sentence-transformers
+    # are environment-provided; see README. Kept out of hard deps so the package
+    # imports for cache-mode reproduction without a GPU stack.
+]
+
+[project.scripts]
+agentauditor = "agentauditor.core.cli:main"
+agentauditor-demo = "agentauditor.eval.demo:main"
+agentauditor-build-demo = "agentauditor.eval.build_demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"

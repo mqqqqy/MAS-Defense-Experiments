@@ -1,0 +1,32 @@
+# AgentAuditor — Python dependencies (pip).
+#
+# The project uses TWO runtime environments (see README "Environment notes"):
+#   * inference: vLLM + sentence-transformers   (scripts/run.sh, run_lora.sh; PY=)
+#   * training:  TRL 1.9.2 + peft + accelerate   (scripts/train.sh;      PYTRAIN=)
+# This file lists both so a single env can run everything; split it per section if
+# you keep the envs separate. Requires Python >= 3.9.
+#
+#   pip install -r requirements.txt
+# GPU stacks (torch/vllm) usually need a CUDA-matched build — install per your CUDA
+# version (e.g. `pip install torch --index-url https://download.pytorch.org/whl/cu121`).
+
+# --- core (needed even for offline --mode cache reproduction) ---
+numpy
+tqdm
+transformers>=4.43
+
+# --- data adapters (HuggingFace datasets loading) ---
+datasets
+
+# --- inference backend (fork-judge at eval time) ---
+torch>=2.1
+vllm
+sentence-transformers
+
+# --- training backend (grouped-fork ACPO LoRA) ---
+trl==1.9.2
+peft>=0.11
+accelerate>=0.30
+
+# --- optional: OpenAI backend / model-based splitter (--llm_type openai) ---
+openai

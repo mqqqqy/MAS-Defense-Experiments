@@ -1,0 +1,33 @@
+name: SentinelAgent G2 risk-library ablation
+on:
+  push:
+    branches: [phase25/sentinel-targeted-recovery]
+    paths: [.github/workflows/sentinel-g2-ablation.yml]
+permissions:
+  contents: read
+jobs:
+  ablation:
+    if: github.event.head_commit.message == 'Run G2 SentinelAgent risk-library ablation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Reuse node and edge results; call only ablated path stage
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python methods/SentinelAgent/g2_ablation.py --output runs/sentinel-g2-ablation
+          pip freeze > runs/sentinel-g2-ablation/environment.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sentinel-g2-ablation
+          path: runs/sentinel-g2-ablation

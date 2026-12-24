@@ -1,0 +1,118 @@
+name: NEW controlled workflows with frozen SentinelAgent reconstruction
+on:
+  push:
+    branches: [phase24/sentinel-controlled-workflows]
+    paths: [.github/workflows/sentinel-controlled-workflows.yml]
+permissions:
+  contents: read
+jobs:
+  initialize:
+    if: github.event.head_commit.message == 'Run automatic SentinelAgent on two NEW controlled workflows' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      max-parallel: 2
+      matrix:
+        scenario: [dynamic-classification, employee-reidentification]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Initialize from static new-workflow specs only
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p library
+          pip freeze > library/environment.txt
+          python methods/SentinelAgent/controlled_adapter.py initialize --scenario ${{ matrix.scenario }} --output library > library/initialization.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new-sentinel-library-${{ matrix.scenario }}
+          path: library
+  guardian:
+    if: github.event.head_commit.message == 'Run automatic SentinelAgent on two NEW controlled workflows' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install same CPU versions as phase22
+        run: |
+          pip install -q uv
+          uv venv .guard-env
+          uv pip install --python .guard-env/bin/python torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .guard-env/bin/python transformers==4.53.3 accelerate==1.10.1 huggingface-hub==0.34.4 safetensors==0.6.2
+      - name: Real frozen Guardian on 16 new node observations
+        env:
+          HF_HUB_DISABLE_XET: '1'
+          HF_HOME: ${{ github.workspace }}/.hf
+          TOKENIZERS_PARALLELISM: 'false'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p guardian
+          uv pip freeze --python .guard-env/bin/python > guardian/environment.txt
+          .guard-env/bin/python methods/SentinelAgent/controlled_guardian.py --output guardian > guardian/guardian.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new-sentinel-guardian
+          path: guardian
+  evaluate:
+    needs: [initialize, guardian]
+    if: always() && needs.initialize.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        include:
+          - case: 0
+            scenario: dynamic-classification
+          - case: 1
+            scenario: dynamic-classification
+          - case: 2
+            scenario: employee-reidentification
+          - case: 3
+            scenario: employee-reidentification
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-sentinel-library-${{ matrix.scenario }}
+          path: library
+      - uses: actions/download-artifact@v4
+        with:
+          name: new-sentinel-guardian
+          path: guardian
+      - name: Only automatic configuration on completed NEW program record
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p result
+          pip freeze > result/environment.txt
+          python methods/SentinelAgent/controlled_adapter.py run --case ${{ matrix.case }} --library library --guardian guardian/guardian-results.json --output result > result/runner.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new-sentinel-case-${{ matrix.case }}
+          path: result

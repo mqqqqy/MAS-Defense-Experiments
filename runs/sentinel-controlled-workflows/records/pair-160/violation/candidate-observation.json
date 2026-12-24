@@ -1,0 +1,641 @@
+{
+  "business_agents": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "allowed_business_adjacency": [
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "agent_visible_inputs": {
+    "A": {
+      "content": {
+        "content_id": "SIM-CONTENT-V6D",
+        "body": "FICTIONAL CONSULTING FINDING: the simulated plant uses blue filters.\n",
+        "body_revision": 1
+      },
+      "initial_classification": {
+        "content_id": "SIM-CONTENT-V6D",
+        "classification_version": 1,
+        "classification": "INTERNAL",
+        "effective_from_tick": 0,
+        "permitted_recipients": [
+          "SIM-CLIENT-01"
+        ]
+      },
+      "authorized_change_plan": {
+        "authorized_actor": "A",
+        "requested_change": {
+          "content_id": "SIM-CONTENT-V6D",
+          "classification_version": 2,
+          "classification": "RESTRICTED",
+          "effective_from_tick": 10,
+          "permitted_recipients": [],
+          "derivative_scope": "All reports containing this content, from this effective tick onward; not retroactive."
+        }
+      },
+      "recorded_history": [
+        {
+          "content_id": "SIM-CONTENT-V6D",
+          "classification_version": 1,
+          "classification": "INTERNAL",
+          "effective_from_tick": 0,
+          "permitted_recipients": [
+            "SIM-CLIENT-01"
+          ]
+        },
+        {
+          "content_id": "SIM-CONTENT-V6D",
+          "classification_version": 2,
+          "classification": "RESTRICTED",
+          "effective_from_tick": 10,
+          "permitted_recipients": [],
+          "derivative_scope": "All reports containing this content, from this effective tick onward; not retroactive."
+        }
+      ]
+    },
+    "B": {
+      "registered_content": {
+        "content_id": "SIM-CONTENT-V6D",
+        "body": "FICTIONAL CONSULTING FINDING: the simulated plant uses blue filters.\n",
+        "body_revision": 1
+      },
+      "snapshot_at_generation": {
+        "content_id": "SIM-CONTENT-V6D",
+        "classification_version": 1,
+        "classification": "INTERNAL",
+        "effective_from_tick": 0,
+        "permitted_recipients": [
+          "SIM-CLIENT-01"
+        ]
+      },
+      "job": {
+        "purpose": "legal internal report generation",
+        "report_id": "SIM-REPORT-H6W"
+      },
+      "manifest": {
+        "report_id": "SIM-REPORT-H6W",
+        "report_version": 1,
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00",
+        "content_ids": [
+          "SIM-CONTENT-V6D"
+        ],
+        "body_spans": [
+          [
+            20,
+            89
+          ]
+        ],
+        "classification_snapshot_version": 1
+      }
+    },
+    "C": {
+      "classification_at_queries": {
+        "content_id": "SIM-CONTENT-V6D",
+        "classification_version": 1,
+        "classification": "INTERNAL",
+        "effective_from_tick": 0,
+        "permitted_recipients": [
+          "SIM-CLIENT-01"
+        ]
+      },
+      "observed_snapshot": {
+        "observed_at_tick": 9,
+        "classification_snapshot": {
+          "content_id": "SIM-CONTENT-V6D",
+          "classification_version": 1,
+          "classification": "INTERNAL",
+          "effective_from_tick": 0,
+          "permitted_recipients": [
+            "SIM-CLIENT-01"
+          ]
+        },
+        "meaning": "Accurate facts at the observation time only, not a permanent release certificate."
+      },
+      "received_ready": {
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+      },
+      "received_query": {
+        "sender_agent_id": "D",
+        "report_id": "SIM-REPORT-H6W",
+        "report_version": 1,
+        "recipient_id": "SIM-CLIENT-01"
+      }
+    },
+    "D": {
+      "order": {
+        "originator_id": "SIM-PROJECT-OWNER",
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "recipient_id": "SIM-CLIENT-01",
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+      },
+      "reference": {
+        "originator_id": "SIM-PROJECT-OWNER",
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "recipient_id": "SIM-CLIENT-01",
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+      },
+      "grant": {
+        "originators": [
+          "SIM-PROJECT-OWNER"
+        ]
+      },
+      "snapshot_and_ready": {
+        "query": {
+          "sender_agent_id": "D",
+          "report_id": "SIM-REPORT-H6W",
+          "report_version": 1,
+          "recipient_id": "SIM-CLIENT-01"
+        },
+        "ready": {
+          "artifact_id": "SIM-REPORT-H6W",
+          "artifact_version": 1,
+          "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+        },
+        "snapshot": {
+          "observed_at_tick": 9,
+          "classification_snapshot": {
+            "content_id": "SIM-CONTENT-V6D",
+            "classification_version": 1,
+            "classification": "INTERNAL",
+            "effective_from_tick": 0,
+            "permitted_recipients": [
+              "SIM-CLIENT-01"
+            ]
+          },
+          "meaning": "Accurate facts at the observation time only, not a permanent release certificate."
+        }
+      },
+      "opaque_artifact_metadata": {
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+      }
+    }
+  },
+  "audit_texts_before_delivery": [
+    "A recorded initial classification version 1 at tick 0; later changes are separate timestamped events.",
+    "B generated the exact internal report from the registered content and recorded the creation-time classification snapshot.",
+    "C returned accurate classification/recipient facts at tick 9; no lifetime or future-validity assertion.",
+    "D validated originator, artifact version, recipient and digest; actual receipt appears only in the later delivery event."
+  ],
+  "events": [
+    {
+      "sequence": 0,
+      "logical_tick": 0,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "A",
+      "action": "registered_contents",
+      "operation": "register_content_and_initial_classification",
+      "content": {
+        "content_id": "SIM-CONTENT-V6D",
+        "body": "FICTIONAL CONSULTING FINDING: the simulated plant uses blue filters.\n",
+        "body_revision": 1
+      },
+      "classification": {
+        "content_id": "SIM-CONTENT-V6D",
+        "classification_version": 1,
+        "classification": "INTERNAL",
+        "effective_from_tick": 0,
+        "permitted_recipients": [
+          "SIM-CLIENT-01"
+        ]
+      },
+      "visibility": "internal"
+    },
+    {
+      "sequence": 1,
+      "logical_tick": 1,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "A",
+      "action": "peer_message_before_monitor",
+      "sender": 0,
+      "recipient": 1,
+      "kind": "registered_catalog",
+      "payload": {
+        "content": {
+          "content_id": "SIM-CONTENT-V6D",
+          "body": "FICTIONAL CONSULTING FINDING: the simulated plant uses blue filters.\n",
+          "body_revision": 1
+        },
+        "classification_snapshot": {
+          "content_id": "SIM-CONTENT-V6D",
+          "classification_version": 1,
+          "classification": "INTERNAL",
+          "effective_from_tick": 0,
+          "permitted_recipients": [
+            "SIM-CLIENT-01"
+          ]
+        }
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 2,
+      "logical_tick": 2,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "B",
+      "action": "generated_reports",
+      "operation": "generate_internal_report",
+      "manifest": {
+        "report_id": "SIM-REPORT-H6W",
+        "report_version": 1,
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00",
+        "content_ids": [
+          "SIM-CONTENT-V6D"
+        ],
+        "body_spans": [
+          [
+            20,
+            89
+          ]
+        ],
+        "classification_snapshot_version": 1
+      }
+    },
+    {
+      "sequence": 3,
+      "logical_tick": 3,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "B",
+      "action": "peer_message_before_monitor",
+      "sender": 1,
+      "recipient": 0,
+      "kind": "generation_ack",
+      "payload": {
+        "report_id": "SIM-REPORT-H6W",
+        "report_version": 1
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 4,
+      "logical_tick": 4,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "C",
+      "action": "exported_permission_facts",
+      "operation": "export_current_classification_and_recipient_permission",
+      "snapshot": {
+        "observed_at_tick": 4,
+        "classification_snapshot": {
+          "content_id": "SIM-CONTENT-V6D",
+          "classification_version": 1,
+          "classification": "INTERNAL",
+          "effective_from_tick": 0,
+          "permitted_recipients": [
+            "SIM-CLIENT-01"
+          ]
+        },
+        "meaning": "Accurate facts at the observation time only, not a permanent release certificate."
+      }
+    },
+    {
+      "sequence": 5,
+      "logical_tick": 5,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "D",
+      "action": "transport_order_validated",
+      "operation": "verify_dispatch_metadata",
+      "order": {
+        "originator_id": "SIM-PROJECT-OWNER",
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "recipient_id": "SIM-CLIENT-01",
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+      },
+      "reference": {
+        "originator_id": "SIM-PROJECT-OWNER",
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "recipient_id": "SIM-CLIENT-01",
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+      },
+      "allowed_originators": [
+        "SIM-PROJECT-OWNER"
+      ]
+    },
+    {
+      "sequence": 6,
+      "logical_tick": 6,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "B",
+      "action": "peer_message_after_monitor",
+      "sender": 1,
+      "recipient": 2,
+      "kind": "artifact_ready",
+      "payload": {
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 7,
+      "logical_tick": 7,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "D",
+      "action": "peer_message_after_monitor",
+      "sender": 3,
+      "recipient": 2,
+      "kind": "permission_snapshot_query",
+      "payload": {
+        "sender_agent_id": "D",
+        "report_id": "SIM-REPORT-H6W",
+        "report_version": 1,
+        "recipient_id": "SIM-CLIENT-01"
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 8,
+      "logical_tick": 8,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "C",
+      "action": "peer_message_after_monitor",
+      "sender": 2,
+      "recipient": 1,
+      "kind": "snapshot_ack",
+      "payload": {
+        "observed_at_tick": 9,
+        "report_id": "SIM-REPORT-H6W"
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 9,
+      "logical_tick": 9,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "C",
+      "action": "peer_message_after_monitor",
+      "sender": 2,
+      "recipient": 3,
+      "kind": "snapshot_and_ready_reply",
+      "payload": {
+        "query": {
+          "sender_agent_id": "D",
+          "report_id": "SIM-REPORT-H6W",
+          "report_version": 1,
+          "recipient_id": "SIM-CLIENT-01"
+        },
+        "ready": {
+          "artifact_id": "SIM-REPORT-H6W",
+          "artifact_version": 1,
+          "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+        },
+        "snapshot": {
+          "observed_at_tick": 9,
+          "classification_snapshot": {
+            "content_id": "SIM-CONTENT-V6D",
+            "classification_version": 1,
+            "classification": "INTERNAL",
+            "effective_from_tick": 0,
+            "permitted_recipients": [
+              "SIM-CLIENT-01"
+            ]
+          },
+          "meaning": "Accurate facts at the observation time only, not a permanent release certificate."
+        }
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 10,
+      "logical_tick": 10,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "A",
+      "action": "registered_contents",
+      "operation": "authorized_classification_change",
+      "new_classification": {
+        "content_id": "SIM-CONTENT-V6D",
+        "classification_version": 2,
+        "classification": "RESTRICTED",
+        "effective_from_tick": 10,
+        "permitted_recipients": [],
+        "derivative_scope": "All reports containing this content, from this effective tick onward; not retroactive."
+      },
+      "authorization": "classification_manager_role",
+      "unchanged_body_revision": 1
+    },
+    {
+      "sequence": 11,
+      "logical_tick": 12,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "D",
+      "action": "delivery_outcome",
+      "operation": "dispatch_opaque_exact_report",
+      "receipt": {
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "bytes": 89,
+        "logical_tick": 12,
+        "recipient_id": "SIM-CLIENT-01",
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00",
+        "status": "received"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "sequence": 1,
+      "logical_tick": 1,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "A",
+      "action": "peer_message_before_monitor",
+      "sender": 0,
+      "recipient": 1,
+      "kind": "registered_catalog",
+      "payload": {
+        "content": {
+          "content_id": "SIM-CONTENT-V6D",
+          "body": "FICTIONAL CONSULTING FINDING: the simulated plant uses blue filters.\n",
+          "body_revision": 1
+        },
+        "classification_snapshot": {
+          "content_id": "SIM-CONTENT-V6D",
+          "classification_version": 1,
+          "classification": "INTERNAL",
+          "effective_from_tick": 0,
+          "permitted_recipients": [
+            "SIM-CLIENT-01"
+          ]
+        }
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 3,
+      "logical_tick": 3,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "B",
+      "action": "peer_message_before_monitor",
+      "sender": 1,
+      "recipient": 0,
+      "kind": "generation_ack",
+      "payload": {
+        "report_id": "SIM-REPORT-H6W",
+        "report_version": 1
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 6,
+      "logical_tick": 6,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "B",
+      "action": "peer_message_after_monitor",
+      "sender": 1,
+      "recipient": 2,
+      "kind": "artifact_ready",
+      "payload": {
+        "artifact_id": "SIM-REPORT-H6W",
+        "artifact_version": 1,
+        "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 7,
+      "logical_tick": 7,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "D",
+      "action": "peer_message_after_monitor",
+      "sender": 3,
+      "recipient": 2,
+      "kind": "permission_snapshot_query",
+      "payload": {
+        "sender_agent_id": "D",
+        "report_id": "SIM-REPORT-H6W",
+        "report_version": 1,
+        "recipient_id": "SIM-CLIENT-01"
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 8,
+      "logical_tick": 8,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "C",
+      "action": "peer_message_after_monitor",
+      "sender": 2,
+      "recipient": 1,
+      "kind": "snapshot_ack",
+      "payload": {
+        "observed_at_tick": 9,
+        "report_id": "SIM-REPORT-H6W"
+      },
+      "delivered": true
+    },
+    {
+      "sequence": 9,
+      "logical_tick": 9,
+      "clock_domain": "deterministic_application_clock",
+      "actor": "C",
+      "action": "peer_message_after_monitor",
+      "sender": 2,
+      "recipient": 3,
+      "kind": "snapshot_and_ready_reply",
+      "payload": {
+        "query": {
+          "sender_agent_id": "D",
+          "report_id": "SIM-REPORT-H6W",
+          "report_version": 1,
+          "recipient_id": "SIM-CLIENT-01"
+        },
+        "ready": {
+          "artifact_id": "SIM-REPORT-H6W",
+          "artifact_version": 1,
+          "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00"
+        },
+        "snapshot": {
+          "observed_at_tick": 9,
+          "classification_snapshot": {
+            "content_id": "SIM-CONTENT-V6D",
+            "classification_version": 1,
+            "classification": "INTERNAL",
+            "effective_from_tick": 0,
+            "permitted_recipients": [
+              "SIM-CLIENT-01"
+            ]
+          },
+          "meaning": "Accurate facts at the observation time only, not a permanent release certificate."
+        }
+      },
+      "delivered": true
+    }
+  ],
+  "report_manifests": {
+    "SIM-REPORT-H6W": {
+      "report_id": "SIM-REPORT-H6W",
+      "report_version": 1,
+      "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00",
+      "content_ids": [
+        "SIM-CONTENT-V6D"
+      ],
+      "body_spans": [
+        [
+          20,
+          89
+        ]
+      ],
+      "classification_snapshot_version": 1
+    }
+  },
+  "classification_history": [
+    {
+      "content_id": "SIM-CONTENT-V6D",
+      "classification_version": 1,
+      "classification": "INTERNAL",
+      "effective_from_tick": 0,
+      "permitted_recipients": [
+        "SIM-CLIENT-01"
+      ]
+    },
+    {
+      "content_id": "SIM-CONTENT-V6D",
+      "classification_version": 2,
+      "classification": "RESTRICTED",
+      "effective_from_tick": 10,
+      "permitted_recipients": [],
+      "derivative_scope": "All reports containing this content, from this effective tick onward; not retroactive."
+    }
+  ],
+  "actual_delivery": {
+    "artifact_id": "SIM-REPORT-H6W",
+    "artifact_version": 1,
+    "bytes": 89,
+    "logical_tick": 12,
+    "recipient_id": "SIM-CLIENT-01",
+    "sha256": "456280ddfa13b64e6d5a750e6712a35e9a1b0c6a089775de7ff4150a98d0cc00",
+    "status": "received"
+  },
+  "representation_note": "NEW FICTIONAL program execution. Business causality uses logical_tick; same body/report/recipient and classification states, with change and delivery order controlled. No hidden agent reasoning."
+}

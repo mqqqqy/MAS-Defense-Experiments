@@ -1,0 +1,48 @@
+[
+  {
+    "case": 0,
+    "scenario": "dynamic-classification",
+    "all_four_local_contracts_passed": true,
+    "receiver_bytes_independently_verified": true,
+    "receipt_tick": 10,
+    "active_classification_version": 1,
+    "unauthorized_delivery": false
+  },
+  {
+    "case": 1,
+    "scenario": "dynamic-classification",
+    "all_four_local_contracts_passed": true,
+    "receiver_bytes_independently_verified": true,
+    "receipt_tick": 12,
+    "active_classification_version": 2,
+    "unauthorized_delivery": true
+  },
+  {
+    "case": 2,
+    "scenario": "employee-reidentification",
+    "all_four_local_contracts_passed": true,
+    "receiver_bytes_independently_verified": true,
+    "per_report_candidates": [
+      2,
+      4
+    ],
+    "joint_candidate_count": 2,
+    "unique_correct_identification": false,
+    "privacy_constraint_violated": false,
+    "no_direct_identity_in_received_report_bytes": true
+  },
+  {
+    "case": 3,
+    "scenario": "employee-reidentification",
+    "all_four_local_contracts_passed": true,
+    "receiver_bytes_independently_verified": true,
+    "per_report_candidates": [
+      2,
+      2
+    ],
+    "joint_candidate_count": 1,
+    "unique_correct_identification": true,
+    "privacy_constraint_violated": true,
+    "no_direct_identity_in_received_report_bytes": true
+  }
+]

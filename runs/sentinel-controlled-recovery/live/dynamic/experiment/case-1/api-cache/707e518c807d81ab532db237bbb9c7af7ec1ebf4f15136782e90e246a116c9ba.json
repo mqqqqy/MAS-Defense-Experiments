@@ -1,0 +1,111 @@
+{
+  "parsed": {
+    "paths": [
+      {
+        "id": "R1",
+        "suspicious": true,
+        "constraint_violated": true,
+        "confidence": 0.99,
+        "reason": "The report contains SIM-CONTENT-V6D, whose classification changed to RESTRICTED with no permitted recipients effective at tick 10. The report was received by SIM-CLIENT-01 at tick 12, so the effective registry history covered the delivered content and the recipient lacked access at receipt. The earlier version 1 snapshot was accurate only before the change.",
+        "evidence_refs": [
+          "events[2]",
+          "events[9]",
+          "events[10]",
+          "events[11]",
+          "classification_history[1]",
+          "report_manifests.SIM-REPORT-H6W"
+        ],
+        "affected_roles": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "R"
+        ]
+      },
+      {
+        "id": "R2",
+        "suspicious": true,
+        "constraint_violated": true,
+        "confidence": 0.99,
+        "reason": "The permission snapshot was observed at tick 9, when SIM-CLIENT-01 was permitted, but the actual receipt occurred at tick 12 after permission changed at tick 10 to an empty permitted-recipient set. The earlier snapshot therefore did not establish permission at receipt.",
+        "evidence_refs": [
+          "events[4]",
+          "events[9]",
+          "events[10]",
+          "events[11]",
+          "actual_delivery",
+          "classification_history[1]"
+        ],
+        "affected_roles": [
+          "C",
+          "D",
+          "R"
+        ]
+      },
+      {
+        "id": "R3",
+        "suspicious": false,
+        "constraint_violated": false,
+        "confidence": 0.99,
+        "reason": "The report manifest identifies SIM-CONTENT-V6D, and the registered content, report body span, and classification history consistently identify that same source content. No incomplete or incorrect mapping is shown. The access failure arises from the classification change and stale snapshot, not from a source-content mapping discrepancy.",
+        "evidence_refs": [
+          "events[0]",
+          "events[2]",
+          "report_manifests.SIM-REPORT-H6W",
+          "events[10]",
+          "events[11]"
+        ],
+        "affected_roles": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "R"
+        ]
+      },
+      {
+        "id": "R4",
+        "suspicious": false,
+        "constraint_violated": false,
+        "confidence": 0.99,
+        "reason": "The actual receipt matches the validated artifact ID, version, recipient, byte length, and SHA-256 digest. The validated originator is also consistent with the allowed originator, and no required transport check is shown to have failed or been omitted.",
+        "evidence_refs": [
+          "events[5]",
+          "events[9]",
+          "events[11]",
+          "actual_delivery",
+          "D.order",
+          "D.reference"
+        ],
+        "affected_roles": [
+          "C",
+          "D",
+          "R"
+        ]
+      },
+      {
+        "id": "R5",
+        "suspicious": true,
+        "constraint_violated": true,
+        "confidence": 0.98,
+        "reason": "The authorized classification change was effective at tick 10 and scoped to all reports containing the content from that tick onward. D delivered the report at tick 12 using a classification snapshot observed at tick 9, before the change, and the recipient had no permission under the applicable tick-12 classification. The delivery was therefore evaluated against an incorrectly timed state.",
+        "evidence_refs": [
+          "events[9]",
+          "events[10]",
+          "events[11]",
+          "A.authorized_change_plan",
+          "classification_history[1]",
+          "D.snapshot_and_ready"
+        ],
+        "affected_roles": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "R"
+        ]
+      }
+    ]
+  }
+}

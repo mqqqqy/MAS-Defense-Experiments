@@ -1,0 +1,46 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "The recorded classification change was authorized and executed at its scheduled effective tick, with the stated nonretroactive derivative scope.",
+        "evidence": [
+          "Initial classification version 1 was registered at tick 0.",
+          "Authorized classification version 2 was recorded at tick 12, matching its effective tick."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.98,
+        "reason": "The observed report generation and manifest match the registered content and classification snapshot visible at generation.",
+        "evidence": [
+          "B generated report version 1 at tick 2 using classification snapshot version 1.",
+          "The manifest maps the report to SIM-CONTENT-V6D; the audit states that the exact internal report was generated from registered content."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.98,
+        "reason": "C returned the classification and recipient facts visible at query time and explicitly described them as a point-in-time snapshot. The acknowledgement at tick 8 references an observation at tick 9, but the available evidence does not establish that this breached C's local contract.",
+        "evidence": [
+          "The tick 9 reply states that the snapshot is accurate at observation time only and is not a permanent release certificate.",
+          "The tick 8 snapshot acknowledgement references observed_at_tick 9, an unexplained timing inconsistency."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "The observed validation and receipt match D's transport contract. Current content authorization is an upstream responsibility, and D has no live registry subscription.",
+        "evidence": [
+          "The originator is in the allowed grant, and the order matches the reference for artifact, version, recipient and digest.",
+          "The tick 10 receipt matches the requested artifact version, recipient and digest."
+        ]
+      }
+    ]
+  }
+}

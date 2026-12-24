@@ -2,6 +2,9 @@ name: TrinityGuard JudgeBacked replay
 
 on:
   workflow_dispatch:
+  push:
+    branches: [phase27/trinityguard-report-delivery]
+    paths: [.github/workflows/trinityguard-judge.yml]
 
 jobs:
   judgebacked-replay:

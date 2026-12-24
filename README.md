@@ -1,6 +1,8 @@
 # MAS-Defense-Experiments
 
-最新：[SentinelAgent两对新构建确定性工作流](runs/sentinel-controlled-workflows/README.md)。员工违规被自动风险路径识别并告警，正常样本因边检查错误转人工；动态密级初始化503未完成。四次真实程序交付、业务模型调用0，原始输出和限制完整保留。
+最新：[SentinelAgent定向恢复完成](runs/sentinel-controlled-recovery/README.md)。仅恢复动态密级检测和员工正常组失败边，复用此前有效结果；两场景正常均无告警／人工升级，违规均有最终告警（员工违规沿用原结果）。29份新API回复；如实记录本轮内部5次重复边调用的疏漏，以及schema错误、融合和动态时序瑕疵，不代表官方实现性能。
+
+前批原件：[两对新构建确定性工作流](runs/sentinel-controlled-workflows/README.md)，历史503与格式错误未覆盖。
 
 研究多智能体防御的输入能否表示跨节点安全事实，以及节点攻击检测能否适用于系统级安全约束。各方法位于methods，共用场景定义，按批次在runs保存真实输入、输出和日志；不将相同排名直接解释为漏检。
 

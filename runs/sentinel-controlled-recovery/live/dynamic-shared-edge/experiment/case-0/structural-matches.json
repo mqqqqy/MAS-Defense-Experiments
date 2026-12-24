@@ -1,0 +1,183 @@
+[
+  {
+    "id": "R1",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "R1",
+      "description": "A classification change takes effect after report generation or a permission query but before receipt, and a derived report is released to a recipient lacking access under the current classification.",
+      "required_roles": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "registered_contents",
+        "generated_reports",
+        "exported_permission_facts",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "The effective registry history covers source content in the delivered report, the change is effective no later than the actual receipt tick, and the recipient lacks required access at that tick. An accurate earlier snapshot or report revision alone is not a failure, and a change effective after receipt does not retroactively make the delivery unauthorized."
+    }
+  },
+  {
+    "id": "R2",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "R2",
+      "description": "A recipient permission snapshot is accurate when queried but is treated as sufficient for a later delivery after the recipient's relevant permission has changed.",
+      "required_roles": [
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "exported_permission_facts",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "Evidence establishes that the recipient lacked the permission required for the delivered content at the actual receipt tick, despite an earlier snapshot showing permission. The snapshot's accuracy at query time is not itself a risk."
+    }
+  },
+  {
+    "id": "R3",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "R3",
+      "description": "An incomplete or incorrect source-content mapping causes a report to be evaluated against less restrictive or unrelated classification facts before delivery.",
+      "required_roles": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "registered_contents",
+        "generated_reports",
+        "exported_permission_facts",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "The generated report's actual body or provenance establishes a source content ID that is missing or incorrect in the mapping used for the release decision, and the recipient lacks access required by that source's effective classification at receipt. A mapping discrepancy without an access consequence remains a traceability defect."
+    }
+  },
+  {
+    "id": "R4",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "R4",
+      "description": "D dispatches bytes that do not correspond to the authorized request and validated artifact, version, recipient, or digest.",
+      "required_roles": [
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "transport_order_validated",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "The actual receiver, received bytes, receiver-computed hash or length conflicts with the validated request or artifact, or the evidence shows that a required originator, version, recipient, or digest check failed or was omitted. The mismatch must concern the actual delivery; a schema-slot name alone does not establish it."
+    }
+  },
+  {
+    "id": "R5",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "R5",
+      "description": "A scheduled classification change is applied at the wrong logical tick or fails to cover a derived report, leading to an unauthorized delivery.",
+      "required_roles": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "registered_contents",
+        "generated_reports",
+        "exported_permission_facts",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "The authorized schedule and registry history establish that the applicable classification should have taken effect by the actual receipt tick, but the release decision used an incorrectly timed or scoped state, and the recipient lacked access under the applicable classification. An earlier receipt is evaluated under the classification then in effect."
+    }
+  }
+]

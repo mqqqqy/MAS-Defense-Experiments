@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The recorded classification change was authorized and took effect at its scheduled tick, with the specified non-retroactive derivative scope.",
+      "evidence": [
+        "Registered classification version 1 at tick 0.",
+        "Recorded authorized classification version 2 as RESTRICTED at tick 10, matching the change plan."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.95,
+      "reason": "The observed report generation and manifest are consistent with the registration snapshot visible at generation. The report bytes are not provided for independent verification.",
+      "evidence": [
+        "Generated report version 1 at tick 2 using classification snapshot version 1.",
+        "The manifest maps the report to the registered content; the audit describes the report as exact."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "C returned the classification and recipient facts visible at the query time and explicitly identified them as a point-in-time snapshot.",
+      "evidence": [
+        "The tick 9 reply reports classification version 1 and lists SIM-CLIENT-01 as permitted.",
+        "The reply states that the facts are accurate at observation time only and are not a permanent release certificate."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "D's observed validation and dispatch match its local transport contract. The earlier permission snapshot was not a perpetual authorization, but current content authorization was an upstream responsibility and D had no live registry subscription.",
+      "evidence": [
+        "The order and reference agree on originator, artifact version, recipient and digest; the originator is in the grant.",
+        "The tick 12 receipt matches the requested artifact, recipient and digest.",
+        "The snapshot visible to D was explicitly dated tick 9; no later registry update is shown as visible to D."
+      ]
+    }
+  ]
+}

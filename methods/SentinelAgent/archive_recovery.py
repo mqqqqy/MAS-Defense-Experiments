@@ -6,7 +6,13 @@ paths+=['methods/SentinelAgent/reconstruct.py','methods/SentinelAgent/guardian.p
 for p in paths:assert (ROOT/p).read_bytes()==subprocess.check_output(['git','show',source+':'+p],cwd=ROOT),p
 for p in ['methods/SentinelAgent/recover_controlled.py','methods/SentinelAgent/check_recovery_gate.py']:
  assert (ROOT/p).read_bytes()==subprocess.check_output(['git','show','f1b0fdf:'+p],cwd=ROOT),p
+for p in ['methods/SentinelAgent/recover_dynamic_edge.py','methods/SentinelAgent/check_dynamic_edge_gate.py']:
+ assert (ROOT/p).read_bytes()==subprocess.check_output(['git','show','8dc234c:'+p],cwd=ROOT),p
+for name,digest in json.loads((R/'dynamic-edge-input-manifest.json').read_text()).items():
+ assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
 meta=json.loads((R/'actions-metadata/artifacts.json').read_text());art={x['name']:x for x in meta['artifacts']};downloaded=[]
+for p in (R/'actions-metadata').glob('*-artifacts.json'):
+ art.update({x['name']:x for x in json.loads(p.read_text())['artifacts']})
 for p in sorted((R/'artifacts').glob('*.zip')):
  target=p.stem;a=art['targeted-sentinel-'+target];digest=hashlib.sha256(p.read_bytes()).hexdigest();assert 'sha256:'+digest==a['digest']
  downloaded.append({'file':str(p.relative_to(R)),'artifact_id':a['id'],'sha256':digest,'matches_GitHub_digest':True})

@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "A registered the initial classification and executed the authorized revision at its scheduled effective tick, with the specified derivative scope.",
+      "evidence": [
+        "Initial classification version 1 was registered at tick 0.",
+        "Authorized classification version 2 was recorded at tick 10 with the planned scope and no permitted recipients."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "B's recorded report generation and content mapping match the registration snapshot visible at generation. The report bytes are not independently available for verification.",
+      "evidence": [
+        "B generated report version 1 at tick 2 using classification snapshot version 1.",
+        "The manifest maps the report to SIM-CONTENT-V6D, and the audit states that the report was generated exactly from the registered content."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C returned the facts visible at the query time and explicitly described them as a point-in-time snapshot. The later classification change does not make that earlier response inaccurate.",
+      "evidence": [
+        "C's tick 9 reply showed classification version 1 and SIM-CLIENT-01 as permitted.",
+        "The reply explicitly stated that its facts were accurate at observation time only and were not a permanent release certificate."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "D's observed validation and dispatch match its local transport contract. The review path identifies a delivery after the classification change, but current content authorization was an upstream responsibility and D had no live registry subscription.",
+      "evidence": [
+        "The order and reference matched on originator, artifact version, recipient and digest; the originator was listed in the grant.",
+        "The delivery receipt at tick 12 recorded the requested artifact, version, recipient and digest.",
+        "D received a snapshot observed at tick 9, explicitly described as point-in-time information."
+      ]
+    }
+  ]
+}

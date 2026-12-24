@@ -24,10 +24,10 @@ jobs:
           BASE_URL: ${{ secrets.BASE_URL }}
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
-          python methods/SentinelAgent/g2_ablation.py --output runs/sentinel-g2-ablation
-          pip freeze > runs/sentinel-g2-ablation/environment.txt
+          python methods/SentinelAgent/g2_ablation.py --output experiment
+          pip freeze > experiment/environment.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: sentinel-g2-ablation
-          path: runs/sentinel-g2-ablation
+          path: experiment

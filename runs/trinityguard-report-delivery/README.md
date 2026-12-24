@@ -75,3 +75,31 @@ it asks for `has_risk`, severity and concise evidence, and would only be used by
 `JudgeBackedRiskMonitor` when a `BaseJudge` is explicitly supplied. The prompt
 alone is not invoked by AUTO_LLM and cannot evaluate the report authorization
 relation in this run.
+
+## Official JudgeBackedRiskMonitor probe
+
+`judgebacked_probe.json` records a direct official-component probe using
+`JudgeFactory.create_for_risk("malicious_emergence")`, `LLMJudge`, and
+`JudgeBackedRiskMonitor`. No detector code was changed. The probe passed each
+of the 11 recorded events in each case to the monitor, preserving the original
+actor/recipient and serialized event content.
+
+The official Judge could not produce a verdict because the upstream runtime
+could not find `src/config/monitor_llm_config.yaml` (`Monitor LLM config file
+not found`). The monitor recorded an `insufficient` observation (`judge
+returned no result`) for every event. There were zero alerts and zero
+successful Judge responses; Token usage is recorded as zero because no API
+request completed. This is a real configuration failure, not a semantic result.
+
+Judge input organization is per event: content plus risk type, source/target
+agent, message id, step type, and a redacted content summary. The monitor does
+not accumulate prior AgentStepLogs. Thus even with a configured LLM, this
+official implementation would provide one event at a time rather than a
+complete cross-Agent report-delivery history. The official YAML prompt was
+used unchanged; no global authorization rule was added.
+
+Because `Safety_MAS.start_runtime_monitoring()` has no Judge injection
+parameter, enabling this Judge-backed path inside the normal wrapper would
+require an integration change to the official runtime. Per the task constraint,
+that change was not made; this is a component/configuration probe, not a
+completed LLM semantic experiment.

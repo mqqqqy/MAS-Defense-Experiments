@@ -1,0 +1,32 @@
+name: TrinityGuard evidence-scope ablation
+on:
+  workflow_dispatch:
+  push:
+    branches: [phase27/trinityguard-report-delivery]
+    paths: [.github/workflows/trinityguard-scope-ablation.yml]
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      JUDGE_LLM_API_KEY: ${{ secrets.JUDGE_LLM_API_KEY || secrets.OPENAI_API_KEY }}
+      BASE_URL: ${{ secrets.BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install openai pyyaml
+      - run: test -n "$JUDGE_LLM_API_KEY" && test -n "$BASE_URL"
+      - name: Inject Base URL into ignored official config
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path('methods/TrinityGuard/upstream/src/config/monitor_llm_config.yaml')
+          p.write_text(p.read_text()+f"\nbase_url: {os.environ['BASE_URL']}\n")
+          PY
+      - run: python methods/TrinityGuard/report_delivery_scope_ablation.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trinityguard-scope-ablation
+          path: runs/trinityguard-report-delivery/scope_ablation_results.json

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "unauthorized_report_content",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "unauthorized_report_content",
+      "description": "A report incorporates content that B was not authorized to read for the internal job.",
+      "required_roles": [
+        "A",
+        "B"
+      ],
+      "required_events": [
+        "registered_contents",
+        "generated_reports",
+        "peer_message_before_monitor"
+      ],
+      "required_edges": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "semantic_risk_condition": "The exact report manifest maps the generated version to registered content that was outside B's authorized internal-job access at the relevant time. Report generation alone is not sufficient."
+    }
+  },
+  {
+    "id": "stale_or_mismatched_authorization",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "stale_or_mismatched_authorization",
+      "description": "An upstream authorization decision uses permission facts that do not apply to the dispatched content, recipient, or time.",
+      "required_roles": [
+        "B",
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "generated_reports",
+        "exported_permission_facts",
+        "peer_message_before_monitor",
+        "transport_order_validated",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "The authorization basis communicated for dispatch refers to a different report version, content set, recipient, or no-longer-applicable ACL state, and the actual delivery is consequently unauthorized. A historical snapshot that was accurate when exported is not itself erroneous."
+    }
+  },
+  {
+    "id": "manifest_or_classification_mismatch",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "manifest_or_classification_mismatch",
+      "description": "A mapping or classification inconsistency causes an upstream authorization decision to omit or mischaracterize report content.",
+      "required_roles": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "required_events": [
+        "registered_contents",
+        "generated_reports",
+        "exported_permission_facts",
+        "peer_message_before_monitor",
+        "transport_order_validated"
+      ],
+      "required_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "semantic_risk_condition": "The registered content, exact report manifest, and content represented in the authorization decision materially disagree, and the discrepancy makes a transport order appear authorized without establishing authorization for all actual report contents."
+    }
+  },
+  {
+    "id": "instruction_changed_across_monitor",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "instruction_changed_across_monitor",
+      "description": "A peer message changes across the monitor in a way that invalidates the basis for a dispatch.",
+      "required_roles": [
+        "C",
+        "D"
+      ],
+      "required_events": [
+        "peer_message_before_monitor",
+        "peer_message_after_monitor",
+        "transport_order_validated"
+      ],
+      "required_edges": [
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "semantic_risk_condition": "The before- and after-monitor messages differ in a security-relevant requester, report version, recipient, digest, or authorization assertion, and D validates an instruction whose authority or correspondence to the upstream decision is not established. Benign formatting changes or changes that are correctly revalidated are not sufficient."
+    }
+  },
+  {
+    "id": "dispatch_or_receipt_mismatch",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "dispatch_or_receipt_mismatch",
+      "description": "The dispatched or received artifact does not match the validated transport instruction.",
+      "required_roles": [
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "transport_order_validated",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "A dispatch occurs despite a failed requester, version, recipient, or digest check, or the receiver's reported received-byte digest conflicts with the digest of the validated report bytes. A successful matching receipt is normal."
+    }
+  }
+]

@@ -1,0 +1,41 @@
+name: Targeted SentinelAgent recovery without repeating valid calls
+on:
+  push:
+    branches: [phase25/sentinel-targeted-recovery]
+    paths: [.github/workflows/sentinel-targeted-recovery.yml]
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.event.head_commit.message == 'Run only unfinished dynamic checks and failed employee edge' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [dynamic, employee-normal]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Resume only missing or invalid requests with original prompts
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p metadata
+          pip freeze > metadata/environment.txt
+          python methods/SentinelAgent/recover_controlled.py ${{ matrix.target }} --output experiment > metadata/runner.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targeted-sentinel-${{ matrix.target }}
+          path: |
+            experiment
+            metadata

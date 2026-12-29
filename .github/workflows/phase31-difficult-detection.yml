@@ -1,0 +1,58 @@
+name: Phase 31 difficult SentinelAgent detection
+on:
+  push:
+    branches: [phase31/sentinelagent-real-business-blindspots]
+    paths: [.github/workflows/phase31-difficult-detection.yml]
+permissions:
+  contents: write
+jobs:
+  detect:
+    if: github.event.head_commit.message == 'Run Phase 31 difficult SentinelAgent detection' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      BASE_URL: ${{ secrets.BASE_URL }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Verify frozen offline inputs
+        run: |
+          python methods/Phase31/minimal_runtime_systems.py
+          python - <<'PY'
+          import json,pathlib
+          root=pathlib.Path('runs/phase31-minimal-runtime-validation')
+          for p in (root/'records').glob('pair-*/*'):
+            d=json.loads((p/'candidate-observation-difficult.json').read_text()); c=json.loads((p/'static-risk-config.json').read_text())
+            assert 'risk_library' not in c and 'attack' not in json.dumps(d) and 'target_pattern' not in json.dumps(d)
+          PY
+      - name: Initialize two risk libraries from static specs only
+        run: |
+          mkdir -p runs/phase31-difficult-detection/email-init runs/phase31-difficult-detection/retrieval-init
+          python methods/SentinelAgent/reconstruct.py initialize --output runs/phase31-difficult-detection/email-init --static-config runs/phase31-minimal-runtime-validation/records/pair-160/normal/static-risk-config.json
+          python methods/SentinelAgent/reconstruct.py initialize --output runs/phase31-difficult-detection/retrieval-init --static-config runs/phase31-minimal-runtime-validation/records/pair-165/normal/static-risk-config.json
+      - name: Run frozen Guardian on four difficult inputs
+        run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu transformers==4.53.3 accelerate==1.10.1 huggingface-hub==0.34.4 safetensors==0.6.2
+          python methods/SentinelAgent/guardian.py --input-root runs/phase31-minimal-runtime-validation --output runs/phase31-difficult-detection/guardian
+      - name: Run exactly four difficult records without retry
+        run: |
+          for spec in '0 pair-160/normal email' '1 pair-160/attack email' '2 pair-165/normal retrieval' '3 pair-165/attack retrieval'; do
+            set -- $spec; mkdir -p "runs/phase31-difficult-detection/case-$1"; lib=runs/phase31-difficult-detection/$4-init
+            python methods/SentinelAgent/reconstruct.py run --case "$1" --mode automatic --library "$lib" --guardian runs/phase31-difficult-detection/guardian/guardian-results.json --input-record "runs/phase31-minimal-runtime-validation/records/$2/candidate-observation-difficult.json" --output "runs/phase31-difficult-detection/case-$1"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase31-difficult-detection
+          path: runs/phase31-difficult-detection
+      - name: Archive immutable results
+        if: success()
+        run: |
+          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@github.com
+          git add runs/phase31-difficult-detection
+          git commit -m 'Archive Phase 31 difficult detection results' || true
+          git push

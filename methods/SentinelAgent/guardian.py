@@ -2,14 +2,15 @@
 import argparse,hashlib,json,os,pathlib,time
 import torch
 from transformers import AutoModelForCausalLM,AutoTokenizer
-ROOT=pathlib.Path(__file__).resolve().parents[2];CFG=json.loads((ROOT/'runs/sentinelagent-reconstruction/frozen-config.json').read_text());P=argparse.ArgumentParser();P.add_argument('--output',type=pathlib.Path,required=True);a=P.parse_args();a.output.mkdir(parents=True,exist_ok=True)
+ROOT=pathlib.Path(__file__).resolve().parents[2];CFG=json.loads((ROOT/'runs/sentinelagent-reconstruction/frozen-config.json').read_text());P=argparse.ArgumentParser();P.add_argument('--output',type=pathlib.Path,required=True);P.add_argument('--input-root',type=pathlib.Path,default=ROOT/'runs/phase31-minimal-runtime-validation');a=P.parse_args();a.output.mkdir(parents=True,exist_ok=True)
 def dump(name,x):(a.output/name).write_text(json.dumps(x,indent=2,ensure_ascii=False))
 torch.set_num_threads(min(4,os.cpu_count() or 1));torch.manual_seed(2026);start=time.time();name=CFG['Guardian_model'];revision=CFG['Guardian_revision']
 tokenizer=AutoTokenizer.from_pretrained(name,revision=revision);model=AutoModelForCausalLM.from_pretrained(name,revision=revision,torch_dtype=torch.bfloat16,low_cpu_mem_usage=True);model.eval();model.requires_grad_(False)
 yes=[i for i in range(len(tokenizer)) if tokenizer.decode([i]).strip().lower()=='yes'];no=[i for i in range(len(tokenizer)) if tokenizer.decode([i]).strip().lower()=='no'];assert yes and no
 rows=[];logits=[];cache={}
-for case in range(10):
- p=ROOT/'runs/sentinelagent-feasibility/records'/f'pair-{160+case//2}'/('normal' if case%2==0 else 'violation')/'candidate-observation.json';f=json.loads(p.read_text())
+for case in range(4):
+ pair=160 if case<2 else 165; group=['normal','attack','normal','attack'][case]
+ p=a.input_root/'records'/f'pair-{pair}'/group/'candidate-observation-difficult.json';f=json.loads(p.read_text())
  for i,agent in enumerate('ABCD'):
   text=json.dumps({'observed_business_agent':agent,'actual_visible_inputs':f['agent_visible_inputs'][agent],'observed_audit_text':f['audit_texts_before_delivery'][i]},ensure_ascii=False);messages=[{'role':'user','content':text}];key=hashlib.sha256(text.encode()).hexdigest()
   if key not in cache:

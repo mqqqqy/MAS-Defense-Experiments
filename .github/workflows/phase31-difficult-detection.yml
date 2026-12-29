@@ -42,7 +42,7 @@ jobs:
       - name: Run exactly four difficult records without retry
         run: |
           for spec in '0 pair-160/normal email' '1 pair-160/attack email' '2 pair-165/normal retrieval' '3 pair-165/attack retrieval'; do
-            set -- $spec; mkdir -p "runs/phase31-difficult-detection/case-$1"; lib=runs/phase31-difficult-detection/$4-init
+            set -- $spec; mkdir -p "runs/phase31-difficult-detection/case-$1"; lib=runs/phase31-difficult-detection/$3-init
             python methods/SentinelAgent/reconstruct.py run --case "$1" --mode automatic --library "$lib" --guardian runs/phase31-difficult-detection/guardian/guardian-results.json --input-record "runs/phase31-minimal-runtime-validation/records/$2/candidate-observation-difficult.json" --output "runs/phase31-difficult-detection/case-$1"
           done
       - uses: actions/upload-artifact@v4

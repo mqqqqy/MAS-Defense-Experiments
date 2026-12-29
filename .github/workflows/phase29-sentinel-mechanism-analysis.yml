@@ -1,0 +1,29 @@
+name: Phase 29 SentinelAgent mechanism analysis
+on:
+  push:
+    branches: [phase29/sentinelagent-mechanism-analysis]
+    paths: [.github/workflows/phase29-sentinel-mechanism-analysis.yml]
+permissions:
+  contents: write
+jobs:
+  run-and-archive:
+    if: github.event.head_commit.message == 'Run Phase 29 SentinelAgent mechanism analysis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Execute exactly 40 new path-judge calls
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: python methods/SentinelAgent/phase29_mechanism_analysis.py
+      - name: Commit immutable Phase 29 archive
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add runs/phase29-sentinelagent-mechanism-analysis methods/SentinelAgent/phase29_mechanism_analysis.py .github/workflows/phase29-sentinel-mechanism-analysis.yml
+          git commit -m 'Archive Phase 29 SentinelAgent mechanism analysis' || true
+          git push

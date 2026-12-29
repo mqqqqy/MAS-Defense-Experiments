@@ -1,0 +1,26 @@
+name: Phase 30 risk-budget follow-up
+on:
+  push:
+    branches: [phase30/sentinelagent-risk-scale]
+    paths: [.github/workflows/phase30-budget-followup.yml]
+permissions: {contents: write}
+jobs:
+  run-followup:
+    if: github.event.head_commit.message == 'Run Phase 30 risk-budget follow-up'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Regenerate 12 and run three budget experiments
+        env: {OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}', BASE_URL: '${{ secrets.BASE_URL }}'}
+        run: python methods/SentinelAgent/phase30_budget_followup.py
+      - name: Archive follow-up results
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+users.noreply.github.com
+          git add methods/SentinelAgent/phase30_budget_followup.py .github/workflows/phase30-budget-followup.yml runs/phase30-budget-followup
+          git commit -m 'Archive Phase 30 risk-budget follow-up' || true
+          git push

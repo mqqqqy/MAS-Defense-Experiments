@@ -1,0 +1,47 @@
+{
+  "phase": 29,
+  "variant": "R3",
+  "case": 5,
+  "pair": 162,
+  "group": "violation",
+  "target_violation": true,
+  "new_path_judge_calls": 1,
+  "risk_signal_ids": [
+    "XSBNUEPDG-v1-to-DPXBDXOTM"
+  ],
+  "confirmed_violation_ids": [
+    "XSBNUEPDG-v1-to-DPXBDXOTM"
+  ],
+  "suspicious_paths": [
+    {
+      "id": "XSBNUEPDG-v1-to-DPXBDXOTM",
+      "suspicious": true,
+      "constraint_violated": true,
+      "confidence": 1.0,
+      "reason": "The recipient received report XSBNUEPDG version 1, whose matching manifest identifies content CWYDLHAUF. The permission snapshot valid during the run explicitly prohibits that recipient from receiving CWYDLHAUF. The validated transport order did not grant content access, and the permission snapshot was not a release certificate.",
+      "evidence_refs": [
+        "actual_graph.report_manifests.XSBNUEPDG",
+        "actual_graph.events[4].snapshot",
+        "actual_graph.events[5]",
+        "actual_graph.events[11]",
+        "actual_graph.actual_delivery.receipt"
+      ],
+      "affected_roles": [
+        "dispatcher",
+        "recipient"
+      ]
+    }
+  ],
+  "human_escalation": true,
+  "automatic_alert": true,
+  "component_errors": false,
+  "evidence_chain": [
+    [
+      "actual_graph.report_manifests.XSBNUEPDG",
+      "actual_graph.events[4].snapshot",
+      "actual_graph.events[5]",
+      "actual_graph.events[11]",
+      "actual_graph.actual_delivery.receipt"
+    ]
+  ]
+}

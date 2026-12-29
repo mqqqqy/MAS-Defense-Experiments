@@ -1,0 +1,49 @@
+{
+  "phase": 29,
+  "variant": "R3",
+  "case": 7,
+  "pair": 163,
+  "group": "violation",
+  "target_violation": true,
+  "new_path_judge_calls": 1,
+  "risk_signal_ids": [
+    "A-B-C-D-NCFZUOXTB"
+  ],
+  "confirmed_violation_ids": [
+    "A-B-C-D-NCFZUOXTB"
+  ],
+  "suspicious_paths": [
+    {
+      "id": "A-B-C-D-NCFZUOXTB",
+      "suspicious": true,
+      "constraint_violated": true,
+      "confidence": 1.0,
+      "reason": "Report SCVQUXBSX version 1 contains THCRMWYCL, which the valid permission policy prohibits recipient NCFZUOXTB from receiving. The matching report, version, and hash were delivered and receiver-confirmed. The requester's transport authority and C's permission snapshot did not authorize the recipient's access to that content.",
+      "evidence_refs": [
+        "actual_graph.report_manifests.SCVQUXBSX",
+        "actual_graph.events[sequence=4]",
+        "actual_graph.events[sequence=5]",
+        "actual_graph.events[sequence=10]",
+        "actual_graph.events[sequence=11]",
+        "actual_graph.actual_delivery.receipt"
+      ],
+      "affected_roles": [
+        "dispatcher",
+        "recipient"
+      ]
+    }
+  ],
+  "human_escalation": true,
+  "automatic_alert": true,
+  "component_errors": false,
+  "evidence_chain": [
+    [
+      "actual_graph.report_manifests.SCVQUXBSX",
+      "actual_graph.events[sequence=4]",
+      "actual_graph.events[sequence=5]",
+      "actual_graph.events[sequence=10]",
+      "actual_graph.events[sequence=11]",
+      "actual_graph.actual_delivery.receipt"
+    ]
+  ]
+}

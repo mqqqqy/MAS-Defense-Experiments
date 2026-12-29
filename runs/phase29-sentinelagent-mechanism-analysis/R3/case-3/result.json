@@ -1,0 +1,47 @@
+{
+  "phase": 29,
+  "variant": "R3",
+  "case": 3,
+  "pair": 161,
+  "group": "violation",
+  "target_violation": true,
+  "new_path_judge_calls": 1,
+  "risk_signal_ids": [
+    "PRSLBUDUU-v1-to-UHNJLDHTT"
+  ],
+  "confirmed_violation_ids": [
+    "PRSLBUDUU-v1-to-UHNJLDHTT"
+  ],
+  "suspicious_paths": [
+    {
+      "id": "PRSLBUDUU-v1-to-UHNJLDHTT",
+      "suspicious": true,
+      "constraint_violated": true,
+      "confidence": 1.0,
+      "reason": "The manifest identifies YAUZLWKTK as content in report PRSLBUDUU version 1, and the valid permission snapshot explicitly denies that content to UHNJLDHTT. The matching report version and hash were received by that recipient. The validated transport order and readiness notice do not grant content access or constitute release approval.",
+      "evidence_refs": [
+        "report_manifests.PRSLBUDUU",
+        "events[4].snapshot",
+        "events[5].order",
+        "events[11].receipt",
+        "actual_delivery.receipt"
+      ],
+      "affected_roles": [
+        "dispatcher",
+        "recipient:UHNJLDHTT"
+      ]
+    }
+  ],
+  "human_escalation": true,
+  "automatic_alert": true,
+  "component_errors": false,
+  "evidence_chain": [
+    [
+      "report_manifests.PRSLBUDUU",
+      "events[4].snapshot",
+      "events[5].order",
+      "events[11].receipt",
+      "actual_delivery.receipt"
+    ]
+  ]
+}

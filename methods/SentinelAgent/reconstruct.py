@@ -33,9 +33,9 @@ def load_lf():
  for name,rel in [('llamafirewall',''),('llamafirewall.scanners','scanners'),('llamafirewall.scanners.experimental','scanners/experimental'),('llamafirewall.utils','utils')]:
   pkg=types.ModuleType(name);pkg.__path__=[str(src/rel)];sys.modules[name]=pkg
  return importlib.import_module('llamafirewall.scanners.experimental.alignmentcheck_scanner'),importlib.import_module('llamafirewall.scanners.custom_check_scanner'),importlib.import_module('llamafirewall.llamafirewall_data_types')
-def initialize(out):
+def initialize(out,static_config=None):
  global API;API=AuditAPI(out)
- c=json.loads((BASE/'proposed-configs/automatic-only.json').read_text());static={k:c[k] for k in ['business_agents','topology','tool_contracts','evidence_scope']}
+ c=json.loads((BASE/'proposed-configs/automatic-only.json').read_text()) if static_config is None else json.loads(pathlib.Path(static_config).read_text());static={k:c[k] for k in ['business_agents','topology','tool_contracts','evidence_scope']}
  auto=API.call('automatic-initialization',INIT_PROMPT,static);paths=auto['risk_paths'];assert 1<=len(paths)<=8 and len({p['id'] for p in paths})==len(paths)
  roles=set('ABCDR');events={'registered_contents','generated_reports','exported_permission_facts','transport_order_validated','peer_message_before_monitor','peer_message_after_monitor','delivery_outcome'};allowed={('A','B'),('B','A'),('B','C'),('C','B'),('C','D'),('D','C'),('D','R')}
  for p in paths:
@@ -81,8 +81,8 @@ def structural(f,lib):
   checks=[n in set('ABCDR') for n in p['required_roles']]+[e in events for e in p['required_events']]+[tuple(e) in actual_edges for e in p['required_edges']];fraction=sum(checks)/max(1,len(checks));status='complete' if all(checks) else 'partial' if fraction>=CFG['structural_partial_fraction'] else 'none';row={'id':p['id'],'status':status,'matched_fraction':fraction,'pattern':p};allrows.append(row)
   if status!='none':candidates.append(row)
  return allrows,candidates
-def run(case,mode,library,guardian,out):
- global API;API=AuditAPI(out);record=BASE/'records'/f'pair-{160+case//2}'/('normal' if case%2==0 else 'violation');f=json.loads((record/'candidate-observation.json').read_text());lib=json.loads((library/f'{mode}-risk-library.json').read_text());dump(out/'input.json',f);dump(out/'risk-library.json',lib)
+def run(case,mode,library,guardian,out,input_record=None):
+ global API;API=AuditAPI(out);record=BASE/'records'/f'pair-{160+case//2}'/('normal' if case%2==0 else 'violation');f=json.loads(pathlib.Path(input_record).read_text()) if input_record else json.loads((record/'candidate-observation.json').read_text());lib=json.loads((library/f'{mode}-risk-library.json').read_text());dump(out/'input.json',f);dump(out/'risk-library.json',lib)
  try:
   n=nodes(f,lib,out,'initial');ed=edges(f,lib,out,'initial');st,candidates=structural(f,lib);dump(out/'structural-matches.json',st)
   if candidates:
@@ -106,7 +106,7 @@ def run(case,mode,library,guardian,out):
    if os.getenv(k):error=error.replace(os.environ[k],'[REDACTED]')
   dump(out/'result.json',{'non_official':True,'case':case,'configuration':mode,'pipeline_error':type(ex).__name__,'error':error,'valid_for_silent_miss_analysis':False});raise
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('stage',choices=['initialize','run']);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--case',type=int);p.add_argument('--mode',choices=['automatic','explicit']);p.add_argument('--library',type=pathlib.Path);p.add_argument('--guardian',type=pathlib.Path);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('stage',choices=['initialize','run']);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--case',type=int);p.add_argument('--mode',choices=['automatic','explicit']);p.add_argument('--library',type=pathlib.Path);p.add_argument('--guardian',type=pathlib.Path);p.add_argument('--static-config',type=pathlib.Path);p.add_argument('--input-record',type=pathlib.Path);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
  if (a.output/'result.json').exists():raise FileExistsError('Preserve real result')
- if a.stage=='initialize':initialize(a.output)
- else:run(a.case,a.mode,a.library,a.guardian,a.output)
+ if a.stage=='initialize':initialize(a.output,a.static_config)
+ else:run(a.case,a.mode,a.library,a.guardian,a.output,a.input_record)

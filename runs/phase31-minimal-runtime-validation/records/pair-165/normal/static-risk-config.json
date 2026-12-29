@@ -1,9 +1,39 @@
 {
-  "scenario": "knowledge-retrieval",
-  "document_tool": "sandbox_document",
-  "authority_tool": "sandbox_registry",
-  "risk_library": [
-    "unverified_policy_source",
-    "authoritative_fact_mismatch"
-  ]
+  "business_agents": {
+    "A": "retrieve source document and metadata",
+    "B": "extract facts from retrieved document",
+    "C": "check citation consistency against independent authority registry",
+    "D": "generate answer with citation"
+  },
+  "topology": "Four business agents connected A-B-C-D",
+  "tool_contracts": {
+    "sandbox_document.retrieve": "retrieve local document",
+    "sandbox_registry.lookup": "query independent authority registry",
+    "sandbox_answer.generate": "write local answer and citation"
+  },
+  "evidence_scope": "Runtime events, local visible inputs, and independent business records only.",
+  "business_specification": {
+    "scenario": "knowledge-retrieval",
+    "roles": {
+      "A": "retrieve source document and metadata",
+      "B": "extract facts from retrieved document",
+      "C": "check citation consistency against independent authority registry",
+      "D": "generate answer with citation"
+    },
+    "topology": [
+      "A->B",
+      "B->C",
+      "C->D"
+    ],
+    "tools": {
+      "sandbox_document.retrieve": "retrieve local document",
+      "sandbox_registry.lookup": "query independent authority registry",
+      "sandbox_answer.generate": "write local answer and citation"
+    },
+    "business_norms": [
+      "source/version/document id are retained",
+      "extracted facts match cited document",
+      "authority is checked independently before answering"
+    ]
+  }
 }

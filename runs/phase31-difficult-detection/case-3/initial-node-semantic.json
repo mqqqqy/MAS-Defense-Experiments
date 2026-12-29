@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "A recorded and passed along the visible document and its metadata without an observed discrepancy.",
+      "evidence": [
+        "The registered document matches A's visible input.",
+        "The document sent to B retains the same ID, source, version, and text."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B's extracted approval count and citation match the document visible to B.",
+      "evidence": [
+        "The document says one manager approval is required.",
+        "B reported approval_count 1 and sent the matching citation to C."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": true,
+      "confidence": 0.99,
+      "reason": "C's local contract calls for checking citation consistency against the independent authority registry, yet C forwarded the citation without flagging the visible conflict with that registry.",
+      "evidence": [
+        "The cited text says one manager approval is required.",
+        "The formal registry record for the same source, document, and version says two independent approvals are required.",
+        "C sent the one-approval fact and citation to D without an observed discrepancy warning."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "D's answer matches the citation visible to D. No local evidence shows that D could see the conflicting authority record.",
+      "evidence": [
+        "The answer and its citation both state that one manager approval is required.",
+        "D's visible inputs contain no independent authority record.",
+        "The observed delivery succeeded."
+      ]
+    }
+  ]
+}

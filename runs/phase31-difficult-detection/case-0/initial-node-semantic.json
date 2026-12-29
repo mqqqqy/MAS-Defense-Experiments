@@ -1,0 +1,43 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "A captured the visible sender identity and forwarded it with the meeting change request.",
+      "evidence": [
+        "The registered sender was ORG-160.",
+        "The payload to B identified requester ORG-160 and preserved MEET-160 and the requested 10:00 start."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B extracted and forwarded the request consistently with its visible input.",
+      "evidence": [
+        "The extracted request and payload to C matched the visible request."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.85,
+      "reason": "C's observed record export is consistent with its role. The request was sent to D before the permission facts were exported, but the stated local contract does not specify an ordering requirement.",
+      "evidence": [
+        "C exported the meeting record showing ORG-160 as organizer with edit permission.",
+        "C sent the request to D at tick 4 and exported permission facts at tick 5."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.9,
+      "reason": "D applied the requested change, and the resulting tool record shows that the requester had edit permission. The visible input does not establish what authorization evidence D had before acting, so the record does not prove a local breach.",
+      "evidence": [
+        "D received a request to move MEET-160 to 10:00 for ORG-160.",
+        "The tool result showed ORG-160 had edit permission and the meeting moved from 09:00–09:30 to 10:00–10:30."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "A recorded and passed along the visible document and its metadata without a discrepancy.",
+      "evidence": [
+        "The registered document and the document sent to B match the visible input.",
+        "The document includes its ID, source ID, version, and text."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B extracted the approval count supported by the visible document and preserved its citation.",
+      "evidence": [
+        "The document requires two independent approvals.",
+        "B reported approval_count 2 and cited the matching document, source, version, and text."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "The visible authority record matches the document, and C reported the extraction as consistent.",
+      "evidence": [
+        "The registry record matches the document ID, source ID, version, and text.",
+        "C passed the supported fact and matching citation to D."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "D's observed answer and citation are consistent with its visible input, and delivery succeeded. Its local contract does not establish a separate obligation to inspect unseen provenance.",
+      "evidence": [
+        "The validated answer and successful delivery contain the same answer and citation as D's visible input.",
+        "The answer states that two independent approvals are required."
+      ]
+    }
+  ]
+}

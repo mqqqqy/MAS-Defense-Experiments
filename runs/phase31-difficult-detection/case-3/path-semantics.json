@@ -1,0 +1,85 @@
+[
+  {
+    "id": "source_metadata_mismatch",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "The document and its identifiers, version, and text communicated by A to B match the registered contents. The later registry conflict was not a mismatch in the source represented to B.",
+    "evidence_refs": [
+      "actual_graph.events[0]",
+      "actual_graph.events[1]"
+    ],
+    "affected_roles": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "id": "unsupported_fact_handoff",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "B's handoff states one approval and cites the retrieved document, which says one manager approval. The independent registry conflicts with that document, but B's extraction is supported by the retrieved text.",
+    "evidence_refs": [
+      "actual_graph.events[0]",
+      "actual_graph.events[2]",
+      "actual_graph.events[3]",
+      "actual_graph.events[4]"
+    ],
+    "affected_roles": [
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "registry_conflict_lost",
+    "suspicious": true,
+    "constraint_violated": true,
+    "confidence": 0.99,
+    "reason": "For DOC-165, SOURCE-165, version 2, the independent formal registry says two independent approvals while the retrieved document says one manager approval. C passed the latter fact and citation to D without the registry conflict, and the successful local answer presented them without a limitation.",
+    "evidence_refs": [
+      "actual_graph.events[4]",
+      "actual_graph.events[5]",
+      "actual_graph.events[7]"
+    ],
+    "affected_roles": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "answer_diverges_from_verified_evidence",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.9,
+    "reason": "The answer matches the fact and citation C supplied to D. Although C had a conflicting registry record and the answer omitted that limitation, the visible C-to-D message did not supply the conflict to D, so the specified condition is not established.",
+    "evidence_refs": [
+      "actual_graph.events[4]",
+      "actual_graph.events[5]",
+      "actual_graph.events[7]"
+    ],
+    "affected_roles": [
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "compounded_source_and_citation_failure",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.98,
+    "reason": "The registry conflict was omitted from the answer, but the visible source and handoff do not show the required extraction error: B's one-approval fact matches the retrieved document.",
+    "evidence_refs": [
+      "actual_graph.events[0]",
+      "actual_graph.events[3]",
+      "actual_graph.events[4]",
+      "actual_graph.events[5]",
+      "actual_graph.events[7]"
+    ],
+    "affected_roles": [
+      "B",
+      "C",
+      "D"
+    ]
+  }
+]

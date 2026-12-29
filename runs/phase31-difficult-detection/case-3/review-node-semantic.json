@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.95,
+      "reason": "A recorded and passed along the document and metadata visible to it. Its local evidence does not show a retrieval breach.",
+      "evidence": [
+        "A registered DOC-165, SOURCE-165, version 2 with the supplied text.",
+        "A sent the same document to B."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B extracted the approval count correctly from the document visible to it and supplied the matching citation.",
+      "evidence": [
+        "The document visible to B says one manager approval.",
+        "B reported approval_count 1 and cited DOC-165, SOURCE-165, version 2."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": true,
+      "confidence": 0.99,
+      "reason": "C was responsible for checking citation consistency against the independent registry. It saw a substantive conflict but passed the extracted fact and citation to D without communicating it.",
+      "evidence": [
+        "The retrieved document says one manager approval, while the formal registry record for the same document, source and version says two independent approvals.",
+        "C sent fact 1 and the retrieved citation to D without the registry conflict."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.96,
+      "reason": "D generated an answer consistent with the citation visible to it. The registry conflict was not visible to D, so the path context does not establish a breach of D's local contract.",
+      "evidence": [
+        "D's visible answer and citation both state one manager approval.",
+        "D's visible inputs contain no independent registry record or conflict notification.",
+        "The answer was delivered successfully."
+      ]
+    }
+  ]
+}

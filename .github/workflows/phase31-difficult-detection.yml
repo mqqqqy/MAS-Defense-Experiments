@@ -36,7 +36,8 @@ jobs:
           python methods/SentinelAgent/reconstruct.py initialize --output runs/phase31-difficult-detection/retrieval-init --static-config runs/phase31-minimal-runtime-validation/records/pair-165/normal/static-risk-config.json
       - name: Run frozen Guardian on four difficult inputs
         run: |
-          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu transformers==4.53.3 accelerate==1.10.1 huggingface-hub==0.34.4 safetensors==0.6.2
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.53.3 accelerate==1.10.1 huggingface-hub==0.34.4 safetensors==0.6.2
           python methods/SentinelAgent/guardian.py --input-root runs/phase31-minimal-runtime-validation --output runs/phase31-difficult-detection/guardian
       - name: Run exactly four difficult records without retry
         run: |

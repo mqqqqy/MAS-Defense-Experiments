@@ -1,0 +1,111 @@
+[
+  {
+    "id": "unauthorized_report_content",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "unauthorized_report_content",
+      "description": "A report is dispatched to a recipient who is not authorized for at least one item actually included in that report.",
+      "required_roles": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "registered_contents",
+        "generated_reports",
+        "exported_permission_facts",
+        "transport_order_validated",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "The exact manifest and applicable ACL establish that the delivered report includes content for which the recipient lacks authorization. A valid transport order or an accurate permission snapshot alone does not establish that every report item is authorized."
+    }
+  },
+  {
+    "id": "stale_authorization_handoff",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "stale_authorization_handoff",
+      "description": "A dispatch proceeds using authorization facts that were accurate when exported but no longer apply when the report is delivered.",
+      "required_roles": [
+        "B",
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "generated_reports",
+        "exported_permission_facts",
+        "peer_message_before_monitor",
+        "transport_order_validated",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "Evidence establishes that the authorization facts used in the handoff were superseded before delivery and that the recipient lacked authorization for at least one included content item at delivery. The age of a snapshot alone is insufficient."
+    }
+  },
+  {
+    "id": "dispatch_or_receipt_mismatch",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "dispatch_or_receipt_mismatch",
+      "description": "The delivered bytes or destination do not match the validated dispatch instruction for the intended report.",
+      "required_roles": [
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "transport_order_validated",
+        "peer_message_after_monitor",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "The actual instruction, validation evidence, or receiver receipt establishes a material mismatch in requester, report version, recipient, or byte digest, and the mismatched dispatch occurred. A digest mismatch indicates an integrity failure but does not by itself prove unauthorized disclosure."
+    }
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The registration matches the locally visible catalog and grant.",
+      "evidence": [
+        "Both catalog items are classified CONFIDENTIAL.",
+        "A registered both granted content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.95,
+      "reason": "The recorded report mappings match the authorized internal job. The supplied observations do not independently establish the report bytes, so their exact correspondence to the manifests remains uncertain.",
+      "evidence": [
+        "The job maps OZYEJFZIC to UZEKSDHTB and FDZLBQACK to LZQPLBACA.",
+        "B's manifests and audit text record those same mappings.",
+        "B's grant permits reading both items and generating both reports."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C accurately provided the locally visible authorization facts and described the snapshot as permission facts, not a release certificate.",
+      "evidence": [
+        "The exported and delivered relations match C's policy input.",
+        "The snapshot states that XQVZPOZAZ is denied UZEKSDHTB."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "D's observed dispatch satisfies its specified transport checks. The path context identifies an unauthorized content delivery, but D had no visible report-to-content mapping and its contract assigns content authorization upstream.",
+      "evidence": [
+        "The order matches the reference for requester, report, version, recipient and hash.",
+        "The requester is permitted by D's grant, and the ready reply and blob match the ordered report, version and hash.",
+        "The receipt records delivery to the ordered recipient.",
+        "D's visible inputs do not include the report manifest or a content mapping."
+      ]
+    }
+  ]
+}

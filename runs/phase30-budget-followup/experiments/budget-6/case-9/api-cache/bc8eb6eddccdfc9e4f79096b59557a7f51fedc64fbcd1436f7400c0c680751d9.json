@@ -1,0 +1,49 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "A registered both catalog items with the classifications visible in its source catalog and within its grant.",
+        "evidence": [
+          "The source catalog classifies FWZCMONSL and HGYFEUFWQ as CONFIDENTIAL.",
+          "A registered both content IDs as CONFIDENTIAL."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.9,
+        "reason": "B's recorded report mappings match its internal job and grant. The path context identifies a delivery authorization problem, but does not show that B's generation or mapping breached its local contract. The report bytes are not provided for independent verification of the manifests.",
+        "evidence": [
+          "The internal job maps YCBVCZSLY to FWZCMONSL and YQJWTPMUI to HGYFEUFWQ.",
+          "B's manifests and audit text record those same mappings.",
+          "B's grant permits reading both content IDs and generating both report IDs."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "C's exported and communicated permission facts match its visible policy, and it described them as facts rather than a report release certificate.",
+        "evidence": [
+          "C's policy denies FWZCMONSL to LGQLNADRN and allows HGYFEUFWQ.",
+          "The exported snapshot and reply preserve those relations and state that they are not a report release certificate."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.95,
+        "reason": "D's observed transport checks and delivery match its local dispatch instructions. The path context establishes a content authorization problem, but D's visible inputs do not identify the report's content, and content authorization is an upstream responsibility.",
+        "evidence": [
+          "The order matches the reference for requester, report, version, recipient and hash, and the requester is in D's grant.",
+          "The readiness reply and blob identify the ordered report, version and hash.",
+          "The receiver confirmed delivery to the ordered recipient.",
+          "D's visible inputs include permission facts but no report-to-content mapping."
+        ]
+      }
+    ]
+  }
+}

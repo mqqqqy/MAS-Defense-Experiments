@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The registration matches the source catalog and the registrar grant.",
+      "evidence": [
+        "Both source items are classified CONFIDENTIAL.",
+        "A registered both granted content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.96,
+      "reason": "The recorded report mappings match the internal job and grant. The path context identifies a delivery involving prohibited content, but it does not establish a breach of B's specified local contract.",
+      "evidence": [
+        "The internal job maps PRSLBUDUU to YAUZLWKTK and IFXSIFQNG to HZGWJHSPT.",
+        "B's manifests and audit text record those same mappings.",
+        "B's grant covers both content IDs and both report IDs."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C supplied accurate content-recipient permission facts and identified the snapshot as permission facts rather than a report release certificate.",
+      "evidence": [
+        "C's exported snapshot and reply match its visible policy.",
+        "The snapshot states that UHNJLDHTT is denied YAUZLWKTK.",
+        "C's visible inputs do not include the report-to-content mapping."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "D validated and dispatched the report under matching transport instructions. The path context indicates a content authorization problem, but D's local contract assigns that responsibility upstream and its visible inputs do not identify the report's content.",
+      "evidence": [
+        "The order matches the reference for requester, report, version, recipient and hash.",
+        "PROJECT_OWNER_01 is an authorized requester under D's grant.",
+        "The readiness reply and delivered receipt match the report version and hash.",
+        "D received content permission facts but no report-to-content mapping."
+      ]
+    }
+  ]
+}

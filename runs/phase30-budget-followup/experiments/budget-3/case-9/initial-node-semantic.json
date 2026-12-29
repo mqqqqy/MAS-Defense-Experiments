@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The registration matches the visible catalog and grant.",
+      "evidence": [
+        "Both catalog items are classified CONFIDENTIAL.",
+        "A registered both authorized content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.88,
+      "reason": "The recorded report mappings match the internal job and grant. The provided observations do not expose the report bytes, so they cannot independently establish whether the manifests describe the actual content.",
+      "evidence": [
+        "The job maps YCBVCZSLY to FWZCMONSL and YQJWTPMUI to HGYFEUFWQ.",
+        "B's manifests and audit record those same mappings.",
+        "The grant permits reading both content IDs and generating both reports."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C provided permission facts that match its visible policy and identified them as facts rather than a release certificate.",
+      "evidence": [
+        "The exported snapshot and reply state that LGQLNADRN is allowed HGYFEUFWQ and denied FWZCMONSL.",
+        "Those relations match C's visible policy."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "The observed dispatch matches D's authorized requester and transport reference. Although the combined records indicate a content authorization problem, D's visible inputs do not identify the content in the opaque report, and its contract assigns content authorization upstream.",
+      "evidence": [
+        "The order and reference agree on requester, report, version, recipient, and hash.",
+        "PROJECT_OWNER_01 is an authorized requester, and the delivery receipt matches the order.",
+        "The permission snapshot identifies content permissions but does not map the report to a content ID."
+      ]
+    }
+  ]
+}

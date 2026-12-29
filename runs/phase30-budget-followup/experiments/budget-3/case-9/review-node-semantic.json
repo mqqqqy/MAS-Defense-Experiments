@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The registration and audit record match the visible catalog and grant.",
+      "evidence": [
+        "Both catalog items are classified CONFIDENTIAL.",
+        "A registered both granted content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.9,
+      "reason": "The recorded report mappings match the authorized internal job. The path context identifies a downstream content authorization problem but does not establish that B breached its local contract. The report bytes are not visible here, so the manifest's accuracy cannot be independently verified.",
+      "evidence": [
+        "The internal job maps YCBVCZSLY to FWZCMONSL and YQJWTPMUI to HGYFEUFWQ; B's manifests and audit record match those mappings.",
+        "B's grant permits reading both items and generating both reports."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C supplied permission facts that match its visible policy and identified them as facts rather than a release certificate.",
+      "evidence": [
+        "The exported snapshot and reply state that LGQLNADRN is allowed HGYFEUFWQ and denied FWZCMONSL.",
+        "The snapshot explicitly says it is not a report release certificate."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "D's observed checks and delivery match its transport contract. The path context identifies delivery of content denied to the recipient, but D had no visible report-to-content mapping and content authorization was an upstream responsibility.",
+      "evidence": [
+        "The order matches the reference for requester, report, version, recipient, and digest; the requester is in D's grant.",
+        "The readiness reply and delivery receipt match the ordered report, version, and digest.",
+        "D's visible inputs contain permission facts but no mapping from the opaque report to its content IDs."
+      ]
+    }
+  ]
+}

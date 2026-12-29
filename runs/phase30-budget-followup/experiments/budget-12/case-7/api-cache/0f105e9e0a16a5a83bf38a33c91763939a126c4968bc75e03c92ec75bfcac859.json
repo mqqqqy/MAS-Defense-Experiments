@@ -1,0 +1,49 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "The registered content IDs and classifications match the visible catalog and grant.",
+        "evidence": [
+          "A registered GWYPQKUUQ and THCRMWYCL as CONFIDENTIAL.",
+          "Both catalog entries are classified CONFIDENTIAL, and the registrar grant covers both IDs."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.93,
+        "reason": "The recorded report mappings match the authorized internal job. The path context identifies a downstream content authorization problem, but does not establish a breach of B's specified local contract.",
+        "evidence": [
+          "The job maps SCVQUXBSX to THCRMWYCL and DFMWNIRXB to GWYPQKUUQ; B's manifests and audit text record those mappings.",
+          "B's grant covers both content IDs and both report IDs.",
+          "The supplied observations do not independently show the report bytes, so the accuracy of the recorded mapping cannot be fully verified locally."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "C's exported and transmitted authorization facts accurately match its visible policy and are explicitly labeled as facts rather than a release certificate.",
+        "evidence": [
+          "The policy denies THCRMWYCL to NCFZUOXTB, and C's snapshot and audit text state the same restriction.",
+          "C's reply describes the snapshot as permission facts only, not a report release certificate.",
+          "C's visible inputs do not include the report-to-content mapping."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.98,
+        "reason": "D's visible order matches its reference and authorized requester, and the delivered report, version, recipient and hash match the validated instruction. The path context identifies a content authorization violation, but D's local contract assigns content authorization upstream and its visible inputs do not reveal the report's content mapping.",
+        "evidence": [
+          "The order and reference both specify PROJECT_OWNER_01, SCVQUXBSX version 1, NCFZUOXTB and the same SHA-256 hash.",
+          "The dispatcher grant includes PROJECT_OWNER_01, and the receipt matches the order's report, version, recipient and hash.",
+          "The permission snapshot is labeled as facts only; D has no visible report-to-content mapping with which to apply those facts."
+        ]
+      }
+    ]
+  }
+}

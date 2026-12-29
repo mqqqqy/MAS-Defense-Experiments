@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The registration matches the visible source catalog and the registrar's grant.",
+      "evidence": [
+        "Both catalog items are classified CONFIDENTIAL.",
+        "A registered both authorized content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.95,
+      "reason": "The recorded report mappings match the internal job and B's grant. The supplied observations do not independently verify the artifact bytes.",
+      "evidence": [
+        "The internal job maps SCVQUXBSX to THCRMWYCL and DFMWNIRXB to GWYPQKUUQ.",
+        "B's manifests and audit text record those same mappings.",
+        "The grant permits B to read both items and generate both reports."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C supplied permission facts consistent with its visible policy and described them as facts rather than a release certificate.",
+      "evidence": [
+        "The exported and returned relations match C's policy.",
+        "The snapshot states that it is not a report release certificate."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "D's visible order and reference agree, the requester is permitted by its grant, and the delivered report details match the order. The path context identifies an unauthorized content delivery, but D's visible inputs do not identify the report's contents and its local contract assigns content authorization upstream.",
+      "evidence": [
+        "The order and reference match on requester, report, version, recipient and digest.",
+        "The grant lists PROJECT_OWNER_01 as an authorized requester.",
+        "The ready reply and delivery receipt match the report version and digest in the order.",
+        "D's visible blob metadata contains no content mapping."
+      ]
+    }
+  ]
+}

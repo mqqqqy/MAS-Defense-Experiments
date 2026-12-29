@@ -1,0 +1,24 @@
+name: Run corrected E2 E3 final
+on:
+  push:
+    branches: [phase29/sentinelagent-mechanism-analysis]
+    paths: [.github/workflows/run-corrected-e2e3.yml]
+permissions: {contents: write}
+jobs:
+  run:
+    if: github.event.head_commit.message == 'Run corrected E2 E3 final'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Execute exactly 20 calls without retry
+        env: {OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}', BASE_URL: '${{ secrets.BASE_URL }}'}
+        run: python methods/SentinelAgent/run_corrected_e2e3.py
+      - name: Archive final corrected results
+        run: |
+          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add methods/SentinelAgent/run_corrected_e2e3.py .github/workflows/run-corrected-e2e3.yml runs/phase29-corrected-e2e3-results
+          git commit -m 'Archive final corrected E2 E3 results' || true; git push

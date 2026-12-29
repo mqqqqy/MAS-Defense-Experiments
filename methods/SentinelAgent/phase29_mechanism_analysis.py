@@ -52,7 +52,7 @@ def main():
         pair = 160 + case // 2; group = "normal" if case % 2 == 0 else "violation"
         source = BASE / "live" / f"case-{case}" / "automatic"
         if not source.exists(): source = BASE / "live" / f"case-{case}" / "explicit"
-        record = BASE / "records" / f"pair-{pair}" / group / "candidate-observation.json"
+        record = ROOT / "runs/sentinelagent-feasibility/records" / f"pair-{pair}" / group / "candidate-observation.json"
         for variant in VARIANTS:
             target = OUT / variant / f"case-{case}"
             target.mkdir(parents=True)

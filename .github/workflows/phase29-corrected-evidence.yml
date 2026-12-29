@@ -1,0 +1,24 @@
+name: Phase 29 corrected E2 E3
+on:
+  push:
+    branches: [phase29/sentinelagent-mechanism-analysis]
+    paths: [.github/workflows/phase29-corrected-evidence.yml]
+permissions: {contents: write}
+jobs:
+  run:
+    if: github.event.head_commit.message == 'Run corrected Phase 29 E2 E3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Run exactly 20 corrected calls
+        env: {OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}', BASE_URL: '${{ secrets.BASE_URL }}'}
+        run: python methods/SentinelAgent/phase29_corrected_evidence.py
+      - name: Archive corrected results without touching first run
+        run: |
+          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add methods/SentinelAgent/phase29_corrected_evidence.py .github/workflows/phase29-corrected-evidence.yml runs/phase29-corrected-evidence
+          git commit -m 'Archive corrected Phase 29 E2 E3 results' || true; git push

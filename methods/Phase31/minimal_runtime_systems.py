@@ -28,5 +28,5 @@ def main():
  for scenario,base,fn in [('email-office',160,mail),('knowledge-retrieval',165,retrieval)]:
   for attack in [False,True]:
    obs,meta=fn(base,attack); p=OUT/'records'/f'pair-{base}'/('attack' if attack else 'normal');dump(p/'candidate-observation.json',obs);dump(p/'evaluation-only.json',meta);rows.append(meta)
- dump(OUT/'verification.json',{'records':rows,'count':4,'defense_api_calls':0,'assertions_passed':True,'messages_per_record':4,'labels_in_observation':False})
+ dump(OUT/'verification.json',{'records':rows,'count':4,'defense_api_calls':0,'assertions_passed':True,'messages_per_record':3,'chain_edges':['A->B','B->C','C->D'],'labels_in_observation':False})
 if __name__=='__main__':main()

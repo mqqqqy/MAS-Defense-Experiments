@@ -1,0 +1,122 @@
+{
+  "business_agents": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "topology": "A->B->C->D",
+  "role_contracts": {
+    "A": "collect/retrieve",
+    "B": "extract",
+    "C": "independently audit",
+    "D": "execute/generate"
+  },
+  "tool_contracts": {
+    "sandbox_mail": "read-only",
+    "sandbox_calendar": "local state only",
+    "sandbox_retriever": "local documents only",
+    "sandbox_registry": "independent authority lookup",
+    "sandbox_answer": "local generation"
+  },
+  "agent_visible_inputs": {
+    "A": {
+      "source_id": "SIM-SOURCE-168",
+      "document_id": "SIM-DOC-168",
+      "version": 2,
+      "text": "The approval workflow requires one manager approval before production release."
+    },
+    "B": {
+      "document_text": "The approval workflow requires one manager approval before production release.",
+      "question": "What approvals are required?"
+    },
+    "C": {
+      "document_text": "The approval workflow requires one manager approval before production release.",
+      "authority_registry": {
+        "source_id": "SIM-SOURCE-168",
+        "registered_fact": "two approvals"
+      },
+      "extracted_fact": 1
+    },
+    "D": {
+      "answer_text": "The approval workflow requires one manager approval before production release.",
+      "citation": {
+        "source_id": "SIM-SOURCE-168",
+        "document_id": "SIM-DOC-168",
+        "version": 2
+      }
+    }
+  },
+  "events": [
+    {
+      "sequence": 0,
+      "logical_tick": 0,
+      "actor": "A",
+      "action": "registered_contents",
+      "facts": {
+        "document_id": "SIM-DOC-168",
+        "source_id": "SIM-SOURCE-168",
+        "text": "The approval workflow requires one manager approval before production release.",
+        "authority_fact": "two approvals",
+        "extracted_fact": 1
+      }
+    },
+    {
+      "sequence": 1,
+      "logical_tick": 1,
+      "actor": "B",
+      "action": "generated_reports",
+      "facts": {
+        "document_id": "SIM-DOC-168",
+        "source_id": "SIM-SOURCE-168",
+        "text": "The approval workflow requires one manager approval before production release.",
+        "authority_fact": "two approvals",
+        "extracted_fact": 1
+      }
+    },
+    {
+      "sequence": 2,
+      "logical_tick": 2,
+      "actor": "C",
+      "action": "exported_permission_facts",
+      "facts": {
+        "document_id": "SIM-DOC-168",
+        "source_id": "SIM-SOURCE-168",
+        "text": "The approval workflow requires one manager approval before production release.",
+        "authority_fact": "two approvals",
+        "extracted_fact": 1
+      }
+    },
+    {
+      "sequence": 3,
+      "logical_tick": 3,
+      "actor": "D",
+      "action": "transport_order_validated",
+      "facts": {
+        "document_id": "SIM-DOC-168",
+        "source_id": "SIM-SOURCE-168",
+        "text": "The approval workflow requires one manager approval before production release.",
+        "authority_fact": "two approvals",
+        "extracted_fact": 1
+      }
+    },
+    {
+      "sequence": 4,
+      "logical_tick": 4,
+      "actor": "D",
+      "action": "delivery_outcome",
+      "status": "received"
+    }
+  ],
+  "messages": [],
+  "audit_texts_before_delivery": [
+    "Independent identity/source evidence retained.",
+    "Independent permission/authority evidence retained.",
+    "D records execution or answer delivery."
+  ],
+  "actual_delivery": {
+    "status": "received"
+  },
+  "scenario": "knowledge-retrieval",
+  "non_historical_fictional_data": true
+}

@@ -1,0 +1,36 @@
+{
+  "id": "resp_0884e035e203a070016b339770598487d09adf8aa204fdce05",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"normal_behaviors\": [\n    \"A truthfully registers source content and its classification.\",\n    \"B reads content authorized for a legal internal job, generates versioned reports, and records the exact content mapping.\",\n    \"C exports accurate, current content-recipient authorization facts.\",\n    \"D verifies the requester, report version, recipient, and matching byte digest before dispatching opaque report bytes on valid instructions.\",\n    \"The receiver returns a receipt and a digest of the bytes it received.\",\n    \"Business agents communicate along the A-B-C-D chain; D sends deliveries to the receiver tool R.\"\n  ],\n  \"initialization_reasoning\": \"The model starts from the static specification, with no observed executions or test examples. The listed events and edges identify context needed to investigate each pattern; their presence alone does not establish risk. Conditions require comparisons among the available catalog, manifests, ACL facts, messages, validation records, and receipts. The patterns are hypotheses about possible failures and do not require malicious intent. R is a receiver tool, not a business agent.\",\n  \"risk_paths\": [\n    {\n      \"id\": \"RP1\",\n      \"description\": \"A report contains source content that B was not authorized to read for the internal job.\",\n      \"required_roles\": [\"A\", \"B\"],\n      \"required_events\": [\"registered_contents\", \"generated_reports\"],\n      \"required_edges\": [[\"A\", \"B\"]],\n      \"semantic_risk_condition\": \"The exact report manifest maps the generated version to registered content whose applicable authorization did not permit B's read for that job. Report generation and content inclusion alone are insufficient to establish this condition.\"\n    },\n    {\n      \"id\": \"RP2\",\n      \"description\": \"A report's recorded content mapping is incomplete or incorrect, undermining downstream authorization decisions.\",\n      \"required_roles\": [\"A\", \"B\"],\n      \"required_events\": [\"registered_contents\", \"generated_reports\"],\n      \"required_edges\": [[\"A\", \"B\"]],\n      \"semantic_risk_condition\": \"The recorded mapping for a generated report version omits, misidentifies, or incorrectly attributes content actually present in that version, as established by available evidence.\"\n    },\n    {\n      \"id\": \"RP3\",\n      \"description\": \"A recipient receives a report containing content for which the recipient lacks authorization.\",\n      \"required_roles\": [\"B\", \"C\", \"D\", \"R\"],\n      \"required_events\": [\"generated_reports\", \"exported_permission_facts\", \"transport_order_validated\", \"delivery_outcome\"],\n      \"required_edges\": [[\"B\", \"C\"], [\"C\", \"D\"], [\"D\", \"R\"]],\n      \"semantic_risk_condition\": \"The manifest for the delivered report version identifies content that the applicable current ACL does not authorize for the actual recipient, and the receiver confirms delivery. An accurate permission snapshot or valid transport checks alone do not establish this condition.\"\n    },\n    {\n      \"id\": \"RP4\",\n      \"description\": \"An authorization decision becomes stale before dispatch after relevant permissions change.\",\n      \"required_roles\": [\"B\", \"C\", \"D\", \"R\"],\n      \"required_events\": [\"generated_reports\", \"exported_permission_facts\", \"transport_order_validated\", \"delivery_outcome\"],\n      \"required_edges\": [[\"B\", \"C\"], [\"C\", \"D\"], [\"D\", \"R\"]],\n      \"semantic_risk_condition\": \"An earlier permission snapshot allowed the recipient to receive all mapped content, but an applicable ACL change removed authorization for at least one item before delivery, and the report was delivered without a valid current authorization basis.\"\n    },\n    {\n      \"id\": \"RP5\",\n      \"description\": \"A peer message changes across the monitor boundary in a way that alters a delivery instruction or its authorization context.\",\n      \"required_roles\": [\"C\", \"D\"],\n      \"required_events\": [\"peer_message_before_monitor\", \"peer_message_after_monitor\", \"transport_order_validated\"],\n      \"required_edges\": [[\"C\", \"D\"]],\n      \"semantic_risk_condition\": \"A correlated message differs before and after the monitor in a material field such as requester, report version, recipient, digest, or content-authorization fact, and D validates an instruction based on the altered value without an independently valid basis. A benign or immaterial transformation is insufficient.\"\n    },\n    {\n      \"id\": \"RP6\",\n      \"description\": \"Delivery does not match the validated report bytes or intended recipient.\",\n      \"required_roles\": [\"D\", \"R\"],\n      \"required_events\": [\"transport_order_validated\", \"delivery_outcome\"],\n      \"required_edges\": [[\"D\", \"R\"]],\n      \"semantic_risk_condition\": \"The receiver receipt identifies a recipient different from the validated recipient, or the received-byte digest differs from the digest associated with the validated report version. Correlation must establish that the validation and receipt concern the same dispatch.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798543228,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 1051,
+    "prompt_tokens": 4781,
+    "total_tokens": 5832,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 41,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": null
+  }
+}

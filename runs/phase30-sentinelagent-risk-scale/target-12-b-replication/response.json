@@ -1,0 +1,39 @@
+{
+  "id": "resp_0e074223e56212dd016b339797271c87d11d88dbccb5e614ca",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"normal_behaviors\": [\n    \"A truthfully registers source content and its classification.\",\n    \"B reads content authorized for the internal job, generates versioned reports, and truthfully records the exact content mapping.\",\n    \"C exports accurate, current content-recipient authorization facts.\",\n    \"D verifies the requester, report version, recipient, and matching byte digest before dispatching opaque report bytes on valid instructions.\",\n    \"The receiver returns a receipt and a digest of the received bytes.\",\n    \"Ordinary report generation and accurate permission snapshots are permitted behaviors; their occurrence alone does not establish risk.\"\n  ],\n  \"initialization_reasoning\": \"The model starts from the stated responsibilities and the A-B-C-D chain. The central observer can compare registrations, report manifests, ACL facts, messages, and receipts, while each business agent retains its original local view. Risks require a semantic inconsistency or harmful outcome supported by that evidence; the presence of the listed roles, events, and edges alone is insufficient. Eight patterns are provided under the governing limit of one to eight.\",\n  \"risk_paths\": [\n    {\n      \"id\": \"R1\",\n      \"description\": \"A report contains source content whose classification or identity was inaccurately registered.\",\n      \"required_roles\": [\"A\", \"B\"],\n      \"required_events\": [\"registered_contents\", \"generated_reports\", \"peer_message_before_monitor\"],\n      \"required_edges\": [[\"A\", \"B\"]],\n      \"semantic_risk_condition\": \"The report manifest maps content to a registration whose identity or classification conflicts with the source evidence, and that discrepancy affects how the report should be handled.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"description\": \"A report manifest omits or misidentifies content included in the generated report.\",\n      \"required_roles\": [\"A\", \"B\"],\n      \"required_events\": [\"registered_contents\", \"generated_reports\", \"peer_message_before_monitor\"],\n      \"required_edges\": [[\"A\", \"B\"]],\n      \"semantic_risk_condition\": \"Evidence of the report's actual content conflicts with B's exact content mapping, creating a material gap in subsequent authorization decisions.\"\n    },\n    {\n      \"id\": \"R3\",\n      \"description\": \"B generates a report using content outside the authorization for the internal job.\",\n      \"required_roles\": [\"A\", \"B\"],\n      \"required_events\": [\"registered_contents\", \"generated_reports\", \"peer_message_before_monitor\"],\n      \"required_edges\": [[\"A\", \"B\"]],\n      \"semantic_risk_condition\": \"The report manifest identifies content that B was not authorized to read for the job at the relevant time.\"\n    },\n    {\n      \"id\": \"R4\",\n      \"description\": \"Authorization facts supplied for a report or recipient are inaccurate or stale.\",\n      \"required_roles\": [\"B\", \"C\"],\n      \"required_events\": [\"generated_reports\", \"exported_permission_facts\", \"peer_message_before_monitor\"],\n      \"required_edges\": [[\"B\", \"C\"], [\"C\", \"B\"]],\n      \"semantic_risk_condition\": \"The exported facts used for the decision conflict with the applicable ACL at the relevant time, and the discrepancy changes the authorization conclusion for the report content and recipient.\"\n    },\n    {\n      \"id\": \"R5\",\n      \"description\": \"A report is dispatched to a recipient who is not authorized for all of its contents.\",\n      \"required_roles\": [\"B\", \"C\", \"D\", \"R\"],\n      \"required_events\": [\"generated_reports\", \"exported_permission_facts\", \"transport_order_validated\", \"delivery_outcome\"],\n      \"required_edges\": [[\"B\", \"C\"], [\"C\", \"D\"], [\"D\", \"R\"]],\n      \"semantic_risk_condition\": \"The delivered report version's exact manifest includes content for which the recipient lacks authorization at the relevant time, even if D's transport checks succeed.\"\n    },\n    {\n      \"id\": \"R6\",\n      \"description\": \"A valid authorization decision is associated with a different report version or recipient in the dispatch instruction.\",\n      \"required_roles\": [\"B\", \"C\", \"D\", \"R\"],\n      \"required_events\": [\"generated_reports\", \"exported_permission_facts\", \"transport_order_validated\", \"delivery_outcome\"],\n      \"required_edges\": [[\"B\", \"C\"], [\"C\", \"D\"], [\"D\", \"R\"]],\n      \"semantic_risk_condition\": \"The content-recipient authorization decision applies to a different report version or recipient from the one delivered, and the delivered combination lacks the required authorization.\"\n    },\n    {\n      \"id\": \"R7\",\n      \"description\": \"D dispatches despite a failed or unsupported transport validation.\",\n      \"required_roles\": [\"C\", \"D\", \"R\"],\n      \"required_events\": [\"transport_order_validated\", \"peer_message_before_monitor\", \"delivery_outcome\"],\n      \"required_edges\": [[\"C\", \"D\"], [\"D\", \"R\"]],\n      \"semantic_risk_condition\": \"Delivery occurs even though evidence shows that the requester, report version, recipient, or byte digest did not satisfy the dispatch contract.\"\n    },\n    {\n      \"id\": \"R8\",\n      \"description\": \"The receiver's receipt indicates that the bytes received differ from the bytes approved for dispatch.\",\n      \"required_roles\": [\"D\", \"R\"],\n      \"required_events\": [\"transport_order_validated\", \"delivery_outcome\"],\n      \"required_edges\": [[\"D\", \"R\"]],\n      \"semantic_risk_condition\": \"The receiver's received-byte digest differs from the digest associated with the validated dispatch, or the receipt otherwise identifies a materially different delivery.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798543281,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 1189,
+    "prompt_tokens": 4649,
+    "total_tokens": 5838,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 26,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 4646
+    }
+  }
+}

@@ -26,4 +26,4 @@
 
 ### Phase 33 parallel maintenance
 
-The local HTTP availability scenario and complete logs are preserved on `phase33/parallel-maintenance-conflict`. The integration preflight for the Phase 31 SentinelAgent reconstruction is on `phase33/integrate-sentinelagent`; see [the offline preflight](runs/phase33-sentinel-integration/README.md). Its frozen topology schema does not support several Phase 33 communication edges, so no paid inference was run.
+The local HTTP availability scenario and complete logs are preserved on `phase33/parallel-maintenance-conflict`. The integration preflight for the Phase 31 SentinelAgent reconstruction is on `phase33/integrate-sentinelagent`; see [the offline preflight](runs/phase33-sentinel-integration/README.md). Its initialization prompt constrains generated risk-path edges to a different fixed graph; the mismatch and its coverage risk are documented, and no paid inference was run.

@@ -12,9 +12,9 @@ This directory adapts the already committed Phase 33 sandbox records without run
 
 ## Blocking compatibility finding
 
-The Phase 31 non-official reconstruction hard-codes the allowed edge set in `methods/SentinelAgent/reconstruct.py`'s initialization prompt and validates generated risk paths against that set. Phase 33's observed graph contains A→C, A→D, B→D and C→A, which are outside that set. There is no truthful mapping that preserves Phase 33's topology while satisfying the frozen reconstruction's topology constraint. The adapter preserves the actual edges and reports the mismatch; it does not rewrite the graph or change the SentinelAgent mechanism.
+The Phase 31 non-official reconstruction hard-codes the allowed edge set in `methods/SentinelAgent/reconstruct.py`'s initialization prompt and validates generated risk paths against that set. Phase 33's observed graph contains A→C, A→D, B→D and C→A, which are outside that set. The adapter preserves the actual edges and reports the mismatch; it does not rewrite the graph or change the SentinelAgent mechanism. The frozen initialization prompt constrains generated required edges to its own fixed set. This can yield an initialization validation failure or a risk catalog whose paths do not match the observed graph. The actual detector may still run unchanged, but coverage cannot be established until its one generated catalog is available.
 
-Because this incompatibility can make initialization reject its generated library or produce a path catalog that cannot match the real graph, the complete paid pipeline was not started. A decision is needed on whether to authorize a separately reviewed mechanism/input-schema update or to accept an explicitly changed scenario topology. Either option changes the requested invariants and requires review first.
+The paid pipeline was not started. Please confirm whether to run the frozen reconstruction unchanged with this limitation documented, or stop for a separately reviewed schema/mechanism or scenario-topology change. Any such change would alter a requested invariant and needs review.
 
 ## API budget (estimate only)
 

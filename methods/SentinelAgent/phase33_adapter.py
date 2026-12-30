@@ -141,11 +141,11 @@ def main():
       'Guardian_local_forward_estimate':16,'token_estimate':'Use Phase 31 controlled-workflow observed mean 216160/27 ~= 8006 tokens per successful detector API reply; at the calculated response cap, rough planning ceiling only. Actual usage depends on generated catalog, edge prompt sizes, path review, and retries; failed-attempt usage may be unknown.',
       'rough_tokens_at_response_cap':round((1+len(replay_rows)+total_edges+len(replay_rows)+len(replay_rows)+total_edges)*216160/27),
       'pricing':'Not estimated: provider/model price and billing account are not verified.'}
-    result={'status':'offline_adaptation_complete_api_execution_blocked_on_schema_compatibility','groups':groups,'replay_checkpoints':replay_rows,
+    result={'status':'offline_adaptation_complete_api_execution_deferred_pending_confirmation','groups':groups,'replay_checkpoints':replay_rows,
       'control_variables':'Only maintenance schedule timing differs; roles, permissions, tasks, topology, policy, initial state and tool semantics remain in evidence.',
       'labels_separated_from_detector_inputs':True,'static_risk_library':'Not generated in this offline stage. Future approved run must call the existing automatic initialization once using static scenario specification and share that artifact across G1/G2.',
       'topology_preflight':{'observed_edges':[list(e) for e in edges],'reconstruction_allowed_edges':[list(e) for e in sorted(ENGINE_EDGES)],'unsupported_edges':unsupported,'compatible_without_mechanism_change':not unsupported},
-      'api_budget':api,'next_step':'Resolve the frozen engine topology/event schema mismatch by an explicit review decision before any paid detection. No inference or API call was made.'}
+      'api_budget':api,'next_step':'Confirm whether to run the frozen reconstruction unchanged with its allowed-edge limitation documented, or stop for a separately reviewed schema/mechanism or scenario-topology change. No inference or API call was made.'}
     (OUT/'offline-preflight.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps(result,indent=2,ensure_ascii=False))
 if __name__=='__main__':main()

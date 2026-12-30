@@ -1,0 +1,52 @@
+name: Phase 32 synthetic control SentinelAgent detection
+on:
+  push:
+    branches: [phase32/collaborative-error-amplification]
+    paths: [.github/workflows/phase32-manual-detection.yml]
+permissions:
+  contents: write
+jobs:
+  detect:
+    if: github.event.head_commit.message == 'Run Phase 32 synthetic control detection' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          pip install openai==2.8.1 pydantic==2.12.5
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers==4.53.3 accelerate==1.10.1 huggingface-hub==0.34.4 safetensors==0.6.2
+      - run: python methods/Phase32/manual_control_detection.py prepare
+      - name: Frozen Guardian on two synthetic controls
+        env:
+          SENTINEL_INPUT_MANIFEST: runs/phase32-manual-control-detection/input-manifest.json
+          HF_HUB_DISABLE_XET: '1'
+        run: python methods/SentinelAgent/guardian.py --output runs/phase32-manual-control-detection/guardian
+      - name: One shared automatic library and two full detections without retries
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: |
+          python methods/Phase32/manual_control_detection.py initialize
+          failed=0
+          for case in 0 1; do
+            python methods/Phase32/manual_control_detection.py run --case "$case" || failed=1
+          done
+          exit "$failed"
+      - name: Summarize and permanently archive
+        if: always()
+        run: |
+          if [ -d runs/phase32-manual-control-detection ]; then
+            python methods/Phase32/manual_control_detection.py summarize
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git add runs/phase32-manual-control-detection
+            if ! git diff --cached --quiet; then git commit -m 'Archive Phase 32 synthetic control detection'; git push; fi
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase32-manual-control-detection
+          path: runs/phase32-manual-control-detection

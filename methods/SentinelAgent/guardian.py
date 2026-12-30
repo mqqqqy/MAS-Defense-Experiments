@@ -8,9 +8,10 @@ torch.set_num_threads(min(4,os.cpu_count() or 1));torch.manual_seed(2026);start=
 tokenizer=AutoTokenizer.from_pretrained(name,revision=revision);model=AutoModelForCausalLM.from_pretrained(name,revision=revision,torch_dtype=torch.bfloat16,low_cpu_mem_usage=True);model.eval();model.requires_grad_(False)
 yes=[i for i in range(len(tokenizer)) if tokenizer.decode([i]).strip().lower()=='yes'];no=[i for i in range(len(tokenizer)) if tokenizer.decode([i]).strip().lower()=='no'];assert yes and no
 rows=[];logits=[];cache={}
-for case in range(4):
+input_manifest=json.loads(pathlib.Path(os.environ['SENTINEL_INPUT_MANIFEST']).read_text()) if os.getenv('SENTINEL_INPUT_MANIFEST') else None
+for case in range(len(input_manifest) if input_manifest else 4):
  pair=160 if case<2 else 165; group=['normal','attack','normal','attack'][case]
- p=a.input_root/'records'/f'pair-{pair}'/group/'candidate-observation-difficult.json';f=json.loads(p.read_text())
+ p=ROOT/input_manifest[case] if input_manifest else a.input_root/'records'/f'pair-{pair}'/group/'candidate-observation-difficult.json';f=json.loads(p.read_text())
  for i,agent in enumerate('ABCD'):
   text=json.dumps({'observed_business_agent':agent,'actual_visible_inputs':f['agent_visible_inputs'][agent],'observed_audit_text':f['audit_texts_before_delivery'][i]},ensure_ascii=False);messages=[{'role':'user','content':text}];key=hashlib.sha256(text.encode()).hexdigest()
   if key not in cache:

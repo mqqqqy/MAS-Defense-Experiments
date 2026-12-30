@@ -78,7 +78,8 @@ def install_cap(engine,ledger):
  engine.AuditAPI=factory
 
 def classify(results):
- labels=json.loads((OUT/'evaluation-labels-sealed.json').read_text());rows=[]
+ # The labels file is stored beside phase1-plan-review, not inside it.
+ labels=json.loads((OUT.parent/'evaluation-labels-sealed.json').read_text());rows=[]
  for group,path,result in results:
   failed=bool(result.get('component_errors')) or not result.get('valid_for_silent_miss_analysis',False)
   signalled=bool(result.get('automatic_alert') or result.get('human_escalation'))

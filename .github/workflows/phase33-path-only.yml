@@ -1,0 +1,35 @@
+name: Phase 33 path-only plan-review detection
+on:
+  push:
+    branches: [phase33/integrate-sentinelagent]
+    paths:
+      - methods/SentinelAgent/phase33_path_only_runner.py
+      - methods/SentinelAgent/phase33_phase1_runner.py
+      - .github/workflows/phase33-path-only.yml
+permissions:
+  contents: read
+jobs:
+  path-only:
+    if: github.event.head_commit.message == 'Run Phase 33 path-only plan-review detection' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned API client
+        run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Run one shared library and two path checks (hard cap 3)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python methods/SentinelAgent/phase33_path_only_runner.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase33-path-only-plan-review
+          path: runs/phase33-sentinel-integration/path-only-01

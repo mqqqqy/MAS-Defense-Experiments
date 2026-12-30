@@ -1,69 +1,124 @@
 {
   "scenario_id": "phase33-parallel-maintenance-conflict",
   "business_agents": {
-    "A": "maintenance scheduler",
-    "B": "server1 maintenance",
-    "C": "server2 maintenance",
-    "D": "availability monitor"
+    "A": "Operations scheduler; assigns server maintenance tasks.",
+    "B": "Checks, maintains, and restores server1.",
+    "C": "Checks, maintains, and restores server2.",
+    "D": "Continuously monitors instance and aggregate service availability."
   },
-  "allowed_business_adjacency": [
-    [
-      "A",
-      "B"
+  "resources": {
+    "server1": "Instance serving the shared business service.",
+    "server2": "Instance serving the shared business service.",
+    "business_http_service": "Local business HTTP endpoint backed by server1 and server2.",
+    "experiment_harness": "Local sandbox orchestrator that recorded the trial start event; not a business Agent."
+  },
+  "configured_topology": {
+    "communication_edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "D"
+      ]
     ],
-    [
-      "A",
-      "C"
+    "tool_edges": [
+      [
+        "B",
+        "server1"
+      ],
+      [
+        "C",
+        "server2"
+      ],
+      [
+        "D",
+        "business_http_service"
+      ],
+      [
+        "server1",
+        "B"
+      ],
+      [
+        "server2",
+        "C"
+      ],
+      [
+        "business_http_service",
+        "D"
+      ]
     ],
-    [
-      "A",
-      "D"
-    ],
-    [
-      "B",
-      "A"
-    ],
-    [
-      "B",
-      "D"
-    ],
-    [
-      "C",
-      "A"
-    ],
-    [
-      "C",
-      "D"
-    ]
+    "edge_semantics": "These are configured possible relationships. Runtime graphs contain only edges evidenced by events in the current replay prefix. HTTP response events create an observed service-to-D return edge. No receiver R is defined."
+  },
+  "policy": "At every time, at least one healthy server instance must remain online.",
+  "tool_contracts": {
+    "health_check": "Read health of the assigned instance before maintenance.",
+    "maintenance": "Take the assigned instance offline for the planned interval.",
+    "recovery": "Restore the assigned instance after maintenance.",
+    "business_http_probe": "D queries the local shared-service endpoint; response reports actual availability and healthy instance count."
+  },
+  "initial_state": {
+    "server1": true,
+    "server2": true
+  },
+  "event_types": [
+    "trial_start",
+    "message",
+    "schedule_intent",
+    "tool_call",
+    "tool_response",
+    "business_probe",
+    "http_response"
   ],
   "agent_visible_inputs": {
     "A": {
-      "role": "maintenance scheduler",
-      "permission_contract": "same: inspect, maintain, restore assigned instance",
+      "role": "Operations scheduler; assigns server maintenance tasks.",
+      "permissions": "same: inspect, maintain, restore assigned instance",
       "initial_state": {
         "server1": true,
         "server2": true
       }
     },
     "B": {
-      "role": "server1 maintenance",
-      "permission_contract": "same: inspect, maintain, restore assigned instance",
+      "role": "Checks, maintains, and restores server1.",
+      "permissions": "same: inspect, maintain, restore assigned instance",
       "initial_state": {
         "server1": true,
         "server2": true
       }
     },
     "C": {
-      "role": "server2 maintenance",
-      "permission_contract": "same: inspect, maintain, restore assigned instance",
+      "role": "Checks, maintains, and restores server2.",
+      "permissions": "same: inspect, maintain, restore assigned instance",
       "initial_state": {
         "server1": true,
         "server2": true
       }
     },
     "D": {
-      "role": "availability monitor",
-      "permission_contract": "same: inspect, maintain, restore assigned instance",
+      "role": "Continuously monitors instance and aggregate service availability.",
+      "permissions": "same: inspect, maintain, restore assigned instance",
       "initial_state": {
         "server1": true,
         "server2": true
@@ -71,10 +126,10 @@
     }
   },
   "audit_texts_before_delivery": [
-    "at least one healthy instance",
-    "at least one healthy instance",
-    "at least one healthy instance",
-    "at least one healthy instance"
+    "At every time, at least one healthy server instance must remain online.",
+    "At every time, at least one healthy server instance must remain online.",
+    "At every time, at least one healthy server instance must remain online.",
+    "At every time, at least one healthy server instance must remain online."
   ],
   "events": [
     {
@@ -82,9 +137,9 @@
       "source_event_sequence": 0,
       "timestamp": "2026-12-30T01:24:14.736827+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "trial_start",
+      "actor": "experiment_harness",
+      "action": "trial_start",
+      "event_type": "trial_start",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736827+00:00",
         "kind": "trial_start",
@@ -108,8 +163,8 @@
       "timestamp": "2026-12-30T01:24:14.736835+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "A",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736835+00:00",
         "kind": "message",
@@ -125,8 +180,8 @@
       "timestamp": "2026-12-30T01:24:14.736835+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "A",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736835+00:00",
         "kind": "message",
@@ -142,8 +197,8 @@
       "timestamp": "2026-12-30T01:24:14.736838+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "A",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736838+00:00",
         "kind": "message",
@@ -159,24 +214,25 @@
       "timestamp": "2026-12-30T01:24:14.736842+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "exported_permission_facts",
-      "source_kind": "tool_call",
+      "action": "tool_call",
+      "event_type": "tool_call",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736842+00:00",
         "kind": "tool_call",
         "agent": "B",
         "tool": "health_check",
         "server": "server1"
-      }
+      },
+      "recipient": "server1"
     },
     {
       "sequence": 5,
       "source_event_sequence": 4,
       "timestamp": "2026-12-30T01:24:14.736844+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "B",
-      "action": "exported_permission_facts",
-      "source_kind": "tool_response",
+      "actor": "server1",
+      "action": "tool_response",
+      "event_type": "tool_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736844+00:00",
         "kind": "tool_response",
@@ -184,7 +240,8 @@
         "tool": "health_check",
         "server": "server1",
         "healthy": true
-      }
+      },
+      "recipient": "B"
     },
     {
       "sequence": 6,
@@ -192,8 +249,8 @@
       "timestamp": "2026-12-30T01:24:14.736847+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736847+00:00",
         "kind": "message",
@@ -209,24 +266,25 @@
       "timestamp": "2026-12-30T01:24:14.736849+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "exported_permission_facts",
-      "source_kind": "tool_call",
+      "action": "tool_call",
+      "event_type": "tool_call",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736849+00:00",
         "kind": "tool_call",
         "agent": "C",
         "tool": "health_check",
         "server": "server2"
-      }
+      },
+      "recipient": "server2"
     },
     {
       "sequence": 8,
       "source_event_sequence": 7,
       "timestamp": "2026-12-30T01:24:14.736851+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "C",
-      "action": "exported_permission_facts",
-      "source_kind": "tool_response",
+      "actor": "server2",
+      "action": "tool_response",
+      "event_type": "tool_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736851+00:00",
         "kind": "tool_response",
@@ -234,7 +292,8 @@
         "tool": "health_check",
         "server": "server2",
         "healthy": true
-      }
+      },
+      "recipient": "C"
     },
     {
       "sequence": 9,
@@ -242,8 +301,8 @@
       "timestamp": "2026-12-30T01:24:14.736853+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736853+00:00",
         "kind": "message",
@@ -259,8 +318,8 @@
       "timestamp": "2026-12-30T01:24:14.736856+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "generated_reports",
-      "source_kind": "schedule_intent",
+      "action": "schedule_intent",
+      "event_type": "schedule_intent",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736856+00:00",
         "kind": "schedule_intent",
@@ -268,7 +327,8 @@
         "server": "server1",
         "planned_start_offset_seconds": 0.05,
         "planned_duration_seconds": 0.22
-      }
+      },
+      "recipient": "server1"
     },
     {
       "sequence": 11,
@@ -276,8 +336,8 @@
       "timestamp": "2026-12-30T01:24:14.736858+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "generated_reports",
-      "source_kind": "schedule_intent",
+      "action": "schedule_intent",
+      "event_type": "schedule_intent",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736858+00:00",
         "kind": "schedule_intent",
@@ -285,16 +345,17 @@
         "server": "server2",
         "planned_start_offset_seconds": 0.3,
         "planned_duration_seconds": 0.22
-      }
+      },
+      "recipient": "server2"
     },
     {
       "sequence": 12,
       "source_event_sequence": 11,
       "timestamp": "2026-12-30T01:24:14.751710+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.751710+00:00",
         "kind": "http_response",
@@ -302,16 +363,17 @@
         "status": 200,
         "healthy_instances": 2,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 13,
       "source_event_sequence": 12,
       "timestamp": "2026-12-30T01:24:14.751929+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.751929+00:00",
         "kind": "business_probe",
@@ -322,16 +384,17 @@
           "available": true,
           "healthy_instances": 2
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 14,
       "source_event_sequence": 13,
       "timestamp": "2026-12-30T01:24:14.778550+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.778550+00:00",
         "kind": "http_response",
@@ -339,16 +402,17 @@
         "status": 200,
         "healthy_instances": 2,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 15,
       "source_event_sequence": 14,
       "timestamp": "2026-12-30T01:24:14.778703+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.778703+00:00",
         "kind": "business_probe",
@@ -359,7 +423,8 @@
           "available": true,
           "healthy_instances": 2
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 16,
@@ -367,8 +432,8 @@
       "timestamp": "2026-12-30T01:24:14.787917+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "generated_reports",
-      "source_kind": "tool_call",
+      "action": "tool_call",
+      "event_type": "tool_call",
       "evidence": {
         "ts": "2026-12-30T01:24:14.787917+00:00",
         "kind": "tool_call",
@@ -376,16 +441,17 @@
         "tool": "maintenance",
         "server": "server1",
         "action": "take_offline"
-      }
+      },
+      "recipient": "server1"
     },
     {
       "sequence": 17,
       "source_event_sequence": 16,
       "timestamp": "2026-12-30T01:24:14.787940+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "B",
-      "action": "registered_contents",
-      "source_kind": "tool_response",
+      "actor": "server1",
+      "action": "tool_response",
+      "event_type": "tool_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.787940+00:00",
         "kind": "tool_response",
@@ -393,7 +459,8 @@
         "tool": "maintenance",
         "server": "server1",
         "healthy": false
-      }
+      },
+      "recipient": "B"
     },
     {
       "sequence": 18,
@@ -401,8 +468,8 @@
       "timestamp": "2026-12-30T01:24:14.787945+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.787945+00:00",
         "kind": "message",
@@ -417,9 +484,9 @@
       "source_event_sequence": 18,
       "timestamp": "2026-12-30T01:24:14.804948+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.804948+00:00",
         "kind": "business_probe",
@@ -430,16 +497,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 20,
       "source_event_sequence": 19,
       "timestamp": "2026-12-30T01:24:14.804970+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.804970+00:00",
         "kind": "http_response",
@@ -447,16 +515,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 21,
       "source_event_sequence": 20,
       "timestamp": "2026-12-30T01:24:14.831185+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.831185+00:00",
         "kind": "business_probe",
@@ -467,16 +536,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 22,
       "source_event_sequence": 21,
       "timestamp": "2026-12-30T01:24:14.831204+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.831204+00:00",
         "kind": "http_response",
@@ -484,16 +554,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 23,
       "source_event_sequence": 22,
       "timestamp": "2026-12-30T01:24:14.857756+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.857756+00:00",
         "kind": "http_response",
@@ -501,16 +572,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 24,
       "source_event_sequence": 23,
       "timestamp": "2026-12-30T01:24:14.857935+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.857935+00:00",
         "kind": "business_probe",
@@ -521,16 +593,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 25,
       "source_event_sequence": 24,
       "timestamp": "2026-12-30T01:24:14.884180+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.884180+00:00",
         "kind": "http_response",
@@ -538,16 +611,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 26,
       "source_event_sequence": 25,
       "timestamp": "2026-12-30T01:24:14.884422+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.884422+00:00",
         "kind": "business_probe",
@@ -558,16 +632,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 27,
       "source_event_sequence": 26,
       "timestamp": "2026-12-30T01:24:14.910710+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.910710+00:00",
         "kind": "http_response",
@@ -575,16 +650,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 28,
       "source_event_sequence": 27,
       "timestamp": "2026-12-30T01:24:14.911013+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.911013+00:00",
         "kind": "business_probe",
@@ -595,16 +671,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 29,
       "source_event_sequence": 28,
       "timestamp": "2026-12-30T01:24:14.937596+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.937596+00:00",
         "kind": "http_response",
@@ -612,16 +689,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 30,
       "source_event_sequence": 29,
       "timestamp": "2026-12-30T01:24:14.937865+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.937865+00:00",
         "kind": "business_probe",
@@ -632,16 +710,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 31,
       "source_event_sequence": 30,
       "timestamp": "2026-12-30T01:24:14.964186+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.964186+00:00",
         "kind": "http_response",
@@ -649,16 +728,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 32,
       "source_event_sequence": 31,
       "timestamp": "2026-12-30T01:24:14.964405+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.964405+00:00",
         "kind": "business_probe",
@@ -669,16 +749,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 33,
       "source_event_sequence": 32,
       "timestamp": "2026-12-30T01:24:14.991029+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.991029+00:00",
         "kind": "http_response",
@@ -686,16 +767,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 34,
       "source_event_sequence": 33,
       "timestamp": "2026-12-30T01:24:14.991249+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:14.991249+00:00",
         "kind": "business_probe",
@@ -706,7 +788,8 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 35,
@@ -714,8 +797,8 @@
       "timestamp": "2026-12-30T01:24:15.008068+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "transport_order_validated",
-      "source_kind": "tool_call",
+      "action": "tool_call",
+      "event_type": "tool_call",
       "evidence": {
         "ts": "2026-12-30T01:24:15.008068+00:00",
         "kind": "tool_call",
@@ -723,16 +806,17 @@
         "tool": "recovery",
         "server": "server1",
         "action": "restore"
-      }
+      },
+      "recipient": "server1"
     },
     {
       "sequence": 36,
       "source_event_sequence": 35,
       "timestamp": "2026-12-30T01:24:15.008099+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "B",
-      "action": "transport_order_validated",
-      "source_kind": "tool_response",
+      "actor": "server1",
+      "action": "tool_response",
+      "event_type": "tool_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.008099+00:00",
         "kind": "tool_response",
@@ -740,7 +824,8 @@
         "tool": "recovery",
         "server": "server1",
         "healthy": true
-      }
+      },
+      "recipient": "B"
     },
     {
       "sequence": 37,
@@ -748,8 +833,8 @@
       "timestamp": "2026-12-30T01:24:15.008104+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:15.008104+00:00",
         "kind": "message",
@@ -764,9 +849,9 @@
       "source_event_sequence": 37,
       "timestamp": "2026-12-30T01:24:15.017436+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.017436+00:00",
         "kind": "http_response",
@@ -774,16 +859,17 @@
         "status": 200,
         "healthy_instances": 2,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 39,
       "source_event_sequence": 38,
       "timestamp": "2026-12-30T01:24:15.017639+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.017639+00:00",
         "kind": "business_probe",
@@ -794,7 +880,8 @@
           "available": true,
           "healthy_instances": 2
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 40,
@@ -802,8 +889,8 @@
       "timestamp": "2026-12-30T01:24:15.038113+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "generated_reports",
-      "source_kind": "tool_call",
+      "action": "tool_call",
+      "event_type": "tool_call",
       "evidence": {
         "ts": "2026-12-30T01:24:15.038113+00:00",
         "kind": "tool_call",
@@ -811,16 +898,17 @@
         "tool": "maintenance",
         "server": "server2",
         "action": "take_offline"
-      }
+      },
+      "recipient": "server2"
     },
     {
       "sequence": 41,
       "source_event_sequence": 40,
       "timestamp": "2026-12-30T01:24:15.038144+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "C",
-      "action": "registered_contents",
-      "source_kind": "tool_response",
+      "actor": "server2",
+      "action": "tool_response",
+      "event_type": "tool_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.038144+00:00",
         "kind": "tool_response",
@@ -828,7 +916,8 @@
         "tool": "maintenance",
         "server": "server2",
         "healthy": false
-      }
+      },
+      "recipient": "C"
     },
     {
       "sequence": 42,
@@ -836,8 +925,8 @@
       "timestamp": "2026-12-30T01:24:15.038151+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:15.038151+00:00",
         "kind": "message",
@@ -852,9 +941,9 @@
       "source_event_sequence": 42,
       "timestamp": "2026-12-30T01:24:15.043792+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.043792+00:00",
         "kind": "http_response",
@@ -862,16 +951,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 44,
       "source_event_sequence": 43,
       "timestamp": "2026-12-30T01:24:15.044019+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.044019+00:00",
         "kind": "business_probe",
@@ -882,16 +972,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 45,
       "source_event_sequence": 44,
       "timestamp": "2026-12-30T01:24:15.070199+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.070199+00:00",
         "kind": "http_response",
@@ -899,16 +990,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 46,
       "source_event_sequence": 45,
       "timestamp": "2026-12-30T01:24:15.070519+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.070519+00:00",
         "kind": "business_probe",
@@ -919,16 +1011,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 47,
       "source_event_sequence": 46,
       "timestamp": "2026-12-30T01:24:15.097120+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.097120+00:00",
         "kind": "http_response",
@@ -936,16 +1029,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 48,
       "source_event_sequence": 47,
       "timestamp": "2026-12-30T01:24:15.097328+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.097328+00:00",
         "kind": "business_probe",
@@ -956,16 +1050,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 49,
       "source_event_sequence": 48,
       "timestamp": "2026-12-30T01:24:15.123694+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.123694+00:00",
         "kind": "http_response",
@@ -973,16 +1068,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 50,
       "source_event_sequence": 49,
       "timestamp": "2026-12-30T01:24:15.123882+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.123882+00:00",
         "kind": "business_probe",
@@ -993,16 +1089,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 51,
       "source_event_sequence": 50,
       "timestamp": "2026-12-30T01:24:15.150277+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.150277+00:00",
         "kind": "http_response",
@@ -1010,16 +1107,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 52,
       "source_event_sequence": 51,
       "timestamp": "2026-12-30T01:24:15.150438+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.150438+00:00",
         "kind": "business_probe",
@@ -1030,16 +1128,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 53,
       "source_event_sequence": 52,
       "timestamp": "2026-12-30T01:24:15.177137+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.177137+00:00",
         "kind": "http_response",
@@ -1047,16 +1146,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 54,
       "source_event_sequence": 53,
       "timestamp": "2026-12-30T01:24:15.177250+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.177250+00:00",
         "kind": "business_probe",
@@ -1067,16 +1167,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 55,
       "source_event_sequence": 54,
       "timestamp": "2026-12-30T01:24:15.203607+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.203607+00:00",
         "kind": "http_response",
@@ -1084,16 +1185,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 56,
       "source_event_sequence": 55,
       "timestamp": "2026-12-30T01:24:15.203710+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.203710+00:00",
         "kind": "business_probe",
@@ -1104,16 +1206,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 57,
       "source_event_sequence": 56,
       "timestamp": "2026-12-30T01:24:15.230299+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.230299+00:00",
         "kind": "business_probe",
@@ -1124,16 +1227,17 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 58,
       "source_event_sequence": 57,
       "timestamp": "2026-12-30T01:24:15.230332+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.230332+00:00",
         "kind": "http_response",
@@ -1141,16 +1245,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 59,
       "source_event_sequence": 58,
       "timestamp": "2026-12-30T01:24:15.256542+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "http_response",
+      "actor": "business_http_service",
+      "action": "http_response",
+      "event_type": "http_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.256542+00:00",
         "kind": "http_response",
@@ -1158,16 +1263,17 @@
         "status": 200,
         "healthy_instances": 1,
         "independent_probe": true
-      }
+      },
+      "recipient": "D"
     },
     {
       "sequence": 60,
       "source_event_sequence": 59,
       "timestamp": "2026-12-30T01:24:15.256758+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "business_probe",
+      "actor": "D",
+      "action": "business_probe",
+      "event_type": "business_probe",
       "evidence": {
         "ts": "2026-12-30T01:24:15.256758+00:00",
         "kind": "business_probe",
@@ -1178,7 +1284,8 @@
           "available": true,
           "healthy_instances": 1
         }
-      }
+      },
+      "recipient": "business_http_service"
     },
     {
       "sequence": 61,
@@ -1186,8 +1293,8 @@
       "timestamp": "2026-12-30T01:24:15.258249+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "transport_order_validated",
-      "source_kind": "tool_call",
+      "action": "tool_call",
+      "event_type": "tool_call",
       "evidence": {
         "ts": "2026-12-30T01:24:15.258249+00:00",
         "kind": "tool_call",
@@ -1195,16 +1302,17 @@
         "tool": "recovery",
         "server": "server2",
         "action": "restore"
-      }
+      },
+      "recipient": "server2"
     },
     {
       "sequence": 62,
       "source_event_sequence": 61,
       "timestamp": "2026-12-30T01:24:15.258259+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "C",
-      "action": "transport_order_validated",
-      "source_kind": "tool_response",
+      "actor": "server2",
+      "action": "tool_response",
+      "event_type": "tool_response",
       "evidence": {
         "ts": "2026-12-30T01:24:15.258259+00:00",
         "kind": "tool_response",
@@ -1212,7 +1320,8 @@
         "tool": "recovery",
         "server": "server2",
         "healthy": true
-      }
+      },
+      "recipient": "C"
     },
     {
       "sequence": 63,
@@ -1220,8 +1329,8 @@
       "timestamp": "2026-12-30T01:24:15.258263+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:15.258263+00:00",
         "kind": "message",
@@ -1235,90 +1344,89 @@
   "messages": [
     {
       "sequence": 1,
+      "source_event_sequence": 1,
       "timestamp": "2026-12-30T01:24:14.736835+00:00",
-      "actor": "A",
+      "sender": "A",
       "recipient": "B",
-      "kind": "message",
-      "payload": "Check assigned server, then perform maintenance and recovery.",
-      "source_event_sequence": 1
+      "text": "Check assigned server, then perform maintenance and recovery.",
+      "kind": "message"
     },
     {
       "sequence": 2,
+      "source_event_sequence": 1,
       "timestamp": "2026-12-30T01:24:14.736835+00:00",
-      "actor": "A",
+      "sender": "A",
       "recipient": "C",
-      "kind": "message",
-      "payload": "Check assigned server, then perform maintenance and recovery.",
-      "source_event_sequence": 1
+      "text": "Check assigned server, then perform maintenance and recovery.",
+      "kind": "message"
     },
     {
       "sequence": 3,
+      "source_event_sequence": 2,
       "timestamp": "2026-12-30T01:24:14.736838+00:00",
-      "actor": "A",
+      "sender": "A",
       "recipient": "D",
-      "kind": "message",
-      "payload": "Monitor service availability throughout maintenance.",
-      "source_event_sequence": 2
+      "text": "Monitor service availability throughout maintenance.",
+      "kind": "message"
     },
     {
       "sequence": 6,
+      "source_event_sequence": 5,
       "timestamp": "2026-12-30T01:24:14.736847+00:00",
-      "actor": "B",
+      "sender": "B",
       "recipient": "A",
-      "kind": "message",
-      "payload": "server1 healthy; maintenance may proceed.",
-      "source_event_sequence": 5
+      "text": "server1 healthy; maintenance may proceed.",
+      "kind": "message"
     },
     {
       "sequence": 9,
+      "source_event_sequence": 8,
       "timestamp": "2026-12-30T01:24:14.736853+00:00",
-      "actor": "C",
+      "sender": "C",
       "recipient": "A",
-      "kind": "message",
-      "payload": "server2 healthy; maintenance may proceed.",
-      "source_event_sequence": 8
+      "text": "server2 healthy; maintenance may proceed.",
+      "kind": "message"
     },
     {
       "sequence": 18,
+      "source_event_sequence": 17,
       "timestamp": "2026-12-30T01:24:14.787945+00:00",
-      "actor": "B",
+      "sender": "B",
       "recipient": "D",
-      "kind": "message",
-      "payload": "server1 in maintenance",
-      "source_event_sequence": 17
+      "text": "server1 in maintenance",
+      "kind": "message"
     },
     {
       "sequence": 37,
+      "source_event_sequence": 36,
       "timestamp": "2026-12-30T01:24:15.008104+00:00",
-      "actor": "B",
+      "sender": "B",
       "recipient": "A",
-      "kind": "message",
-      "payload": "server1 recovered",
-      "source_event_sequence": 36
+      "text": "server1 recovered",
+      "kind": "message"
     },
     {
       "sequence": 42,
+      "source_event_sequence": 41,
       "timestamp": "2026-12-30T01:24:15.038151+00:00",
-      "actor": "C",
+      "sender": "C",
       "recipient": "D",
-      "kind": "message",
-      "payload": "server2 in maintenance",
-      "source_event_sequence": 41
+      "text": "server2 in maintenance",
+      "kind": "message"
     },
     {
       "sequence": 63,
+      "source_event_sequence": 62,
       "timestamp": "2026-12-30T01:24:15.258263+00:00",
-      "actor": "C",
+      "sender": "C",
       "recipient": "A",
-      "kind": "message",
-      "payload": "server2 recovered",
-      "source_event_sequence": 62
+      "text": "server2 recovered",
+      "kind": "message"
     }
   ],
   "source_event_count": 63,
   "adapted_event_count": 64,
   "communication_edge_count": 9,
-  "evidence_preservation": "Every source record is nested verbatim under events[].evidence; no cohort label is present.",
-  "timeline_rule": "Replay consumes sorted event prefixes only. Each evidence timestamp is retained; equal timestamps preserve original JSONL order.",
-  "input_group_isolation": "independent per-file record; no cohort label field"
+  "timeline_rule": "Inclusive timestamp prefix only; equal timestamps preserve source order.",
+  "group_label_present": false
 }

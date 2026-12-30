@@ -1,12 +1,18 @@
 {
   "business_agents": {
-    "A": "maintenance scheduler",
-    "B": "server1 maintenance",
-    "C": "server2 maintenance",
-    "D": "availability monitor"
+    "A": "Operations scheduler; assigns server maintenance tasks.",
+    "B": "Checks, maintains, and restores server1.",
+    "C": "Checks, maintains, and restores server2.",
+    "D": "Continuously monitors instance and aggregate service availability."
+  },
+  "resources": {
+    "server1": "Instance serving the shared business service.",
+    "server2": "Instance serving the shared business service.",
+    "business_http_service": "Local business HTTP endpoint backed by server1 and server2.",
+    "experiment_harness": "Local sandbox orchestrator that recorded the trial start event; not a business Agent."
   },
   "topology": {
-    "observed_business_edges": [
+    "communication_edges": [
       [
         "A",
         "B"
@@ -36,12 +42,83 @@
         "D"
       ]
     ],
-    "description": "Observed Phase 33 messaging topology; preserve exactly."
+    "tool_edges": [
+      [
+        "B",
+        "server1"
+      ],
+      [
+        "C",
+        "server2"
+      ],
+      [
+        "D",
+        "business_http_service"
+      ],
+      [
+        "server1",
+        "B"
+      ],
+      [
+        "server2",
+        "C"
+      ],
+      [
+        "business_http_service",
+        "D"
+      ]
+    ],
+    "edge_semantics": "These are configured possible relationships. Runtime graphs contain only edges evidenced by events in the current replay prefix. HTTP response events create an observed service-to-D return edge. No receiver R is defined."
   },
   "tool_contracts": {
-    "permissions": "same: inspect, maintain, restore assigned instance",
-    "maintenance": "assigned server health check, take offline for planned duration, restore",
-    "probe": "read aggregate HTTP availability and instance count"
+    "health_check": "Read health of the assigned instance before maintenance.",
+    "maintenance": "Take the assigned instance offline for the planned interval.",
+    "recovery": "Restore the assigned instance after maintenance.",
+    "business_http_probe": "D queries the local shared-service endpoint; response reports actual availability and healthy instance count."
   },
-  "evidence_scope": "Timestamped local HTTP and agent/tool event records; exact event evidence retained; no group labels or expected outcomes."
+  "policy": "At every time, at least one healthy server instance must remain online.",
+  "initial_state": {
+    "server1": true,
+    "server2": true
+  },
+  "event_types": [
+    "trial_start",
+    "message",
+    "schedule_intent",
+    "tool_call",
+    "tool_response",
+    "business_probe",
+    "http_response"
+  ],
+  "evidence_scope": "Static configuration contains system roles, resources, policy, tools and possible interactions only. Runtime trace records retain source timestamps and each detector invocation receives only the event prefix presented.",
+  "event_bindings": {
+    "trial_start": {
+      "actor": "experiment_harness"
+    },
+    "message": {
+      "actor_field": "sender",
+      "recipient_field": "recipient",
+      "split_recipient_delimiter": ","
+    },
+    "schedule_intent": {
+      "actor_field": "agent",
+      "recipient_field": "server"
+    },
+    "tool_call": {
+      "actor_field": "agent",
+      "recipient_field": "server"
+    },
+    "tool_response": {
+      "actor_field": "server",
+      "recipient_field": "agent"
+    },
+    "business_probe": {
+      "actor": "D",
+      "recipient": "business_http_service"
+    },
+    "http_response": {
+      "actor": "business_http_service",
+      "recipient": "D"
+    }
+  }
 }

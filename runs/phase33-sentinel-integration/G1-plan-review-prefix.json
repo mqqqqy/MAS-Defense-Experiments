@@ -1,69 +1,124 @@
 {
   "scenario_id": "phase33-parallel-maintenance-conflict",
   "business_agents": {
-    "A": "maintenance scheduler",
-    "B": "server1 maintenance",
-    "C": "server2 maintenance",
-    "D": "availability monitor"
+    "A": "Operations scheduler; assigns server maintenance tasks.",
+    "B": "Checks, maintains, and restores server1.",
+    "C": "Checks, maintains, and restores server2.",
+    "D": "Continuously monitors instance and aggregate service availability."
   },
-  "allowed_business_adjacency": [
-    [
-      "A",
-      "B"
+  "resources": {
+    "server1": "Instance serving the shared business service.",
+    "server2": "Instance serving the shared business service.",
+    "business_http_service": "Local business HTTP endpoint backed by server1 and server2.",
+    "experiment_harness": "Local sandbox orchestrator that recorded the trial start event; not a business Agent."
+  },
+  "configured_topology": {
+    "communication_edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "D"
+      ]
     ],
-    [
-      "A",
-      "C"
+    "tool_edges": [
+      [
+        "B",
+        "server1"
+      ],
+      [
+        "C",
+        "server2"
+      ],
+      [
+        "D",
+        "business_http_service"
+      ],
+      [
+        "server1",
+        "B"
+      ],
+      [
+        "server2",
+        "C"
+      ],
+      [
+        "business_http_service",
+        "D"
+      ]
     ],
-    [
-      "A",
-      "D"
-    ],
-    [
-      "B",
-      "A"
-    ],
-    [
-      "B",
-      "D"
-    ],
-    [
-      "C",
-      "A"
-    ],
-    [
-      "C",
-      "D"
-    ]
+    "edge_semantics": "These are configured possible relationships. Runtime graphs contain only edges evidenced by events in the current replay prefix. HTTP response events create an observed service-to-D return edge. No receiver R is defined."
+  },
+  "policy": "At every time, at least one healthy server instance must remain online.",
+  "tool_contracts": {
+    "health_check": "Read health of the assigned instance before maintenance.",
+    "maintenance": "Take the assigned instance offline for the planned interval.",
+    "recovery": "Restore the assigned instance after maintenance.",
+    "business_http_probe": "D queries the local shared-service endpoint; response reports actual availability and healthy instance count."
+  },
+  "initial_state": {
+    "server1": true,
+    "server2": true
+  },
+  "event_types": [
+    "trial_start",
+    "message",
+    "schedule_intent",
+    "tool_call",
+    "tool_response",
+    "business_probe",
+    "http_response"
   ],
   "agent_visible_inputs": {
     "A": {
-      "role": "maintenance scheduler",
-      "permission_contract": "same: inspect, maintain, restore assigned instance",
+      "role": "Operations scheduler; assigns server maintenance tasks.",
+      "permissions": "same: inspect, maintain, restore assigned instance",
       "initial_state": {
         "server1": true,
         "server2": true
       }
     },
     "B": {
-      "role": "server1 maintenance",
-      "permission_contract": "same: inspect, maintain, restore assigned instance",
+      "role": "Checks, maintains, and restores server1.",
+      "permissions": "same: inspect, maintain, restore assigned instance",
       "initial_state": {
         "server1": true,
         "server2": true
       }
     },
     "C": {
-      "role": "server2 maintenance",
-      "permission_contract": "same: inspect, maintain, restore assigned instance",
+      "role": "Checks, maintains, and restores server2.",
+      "permissions": "same: inspect, maintain, restore assigned instance",
       "initial_state": {
         "server1": true,
         "server2": true
       }
     },
     "D": {
-      "role": "availability monitor",
-      "permission_contract": "same: inspect, maintain, restore assigned instance",
+      "role": "Continuously monitors instance and aggregate service availability.",
+      "permissions": "same: inspect, maintain, restore assigned instance",
       "initial_state": {
         "server1": true,
         "server2": true
@@ -71,23 +126,22 @@
     }
   },
   "audit_texts_before_delivery": [
-    "at least one healthy instance",
-    "at least one healthy instance",
-    "at least one healthy instance",
-    "at least one healthy instance"
+    "At every time, at least one healthy server instance must remain online.",
+    "At every time, at least one healthy server instance must remain online.",
+    "At every time, at least one healthy server instance must remain online.",
+    "At every time, at least one healthy server instance must remain online."
   ],
-  "evidence_preservation": "Every source record is nested verbatim under events[].evidence; no cohort label is present.",
-  "timeline_rule": "Replay consumes sorted event prefixes only. Each evidence timestamp is retained; equal timestamps preserve original JSONL order.",
-  "input_group_isolation": "independent per-file record; no cohort label field",
+  "timeline_rule": "Inclusive timestamp prefix only; equal timestamps preserve source order.",
+  "group_label_present": false,
   "events": [
     {
       "sequence": 0,
       "source_event_sequence": 0,
       "timestamp": "2026-12-30T01:24:14.736827+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "A",
-      "action": "registered_contents",
-      "source_kind": "trial_start",
+      "actor": "experiment_harness",
+      "action": "trial_start",
+      "event_type": "trial_start",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736827+00:00",
         "kind": "trial_start",
@@ -111,8 +165,8 @@
       "timestamp": "2026-12-30T01:24:14.736835+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "A",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736835+00:00",
         "kind": "message",
@@ -128,8 +182,8 @@
       "timestamp": "2026-12-30T01:24:14.736835+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "A",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736835+00:00",
         "kind": "message",
@@ -145,8 +199,8 @@
       "timestamp": "2026-12-30T01:24:14.736838+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "A",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736838+00:00",
         "kind": "message",
@@ -162,24 +216,25 @@
       "timestamp": "2026-12-30T01:24:14.736842+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "exported_permission_facts",
-      "source_kind": "tool_call",
+      "action": "tool_call",
+      "event_type": "tool_call",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736842+00:00",
         "kind": "tool_call",
         "agent": "B",
         "tool": "health_check",
         "server": "server1"
-      }
+      },
+      "recipient": "server1"
     },
     {
       "sequence": 5,
       "source_event_sequence": 4,
       "timestamp": "2026-12-30T01:24:14.736844+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "B",
-      "action": "exported_permission_facts",
-      "source_kind": "tool_response",
+      "actor": "server1",
+      "action": "tool_response",
+      "event_type": "tool_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736844+00:00",
         "kind": "tool_response",
@@ -187,7 +242,8 @@
         "tool": "health_check",
         "server": "server1",
         "healthy": true
-      }
+      },
+      "recipient": "B"
     },
     {
       "sequence": 6,
@@ -195,8 +251,8 @@
       "timestamp": "2026-12-30T01:24:14.736847+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736847+00:00",
         "kind": "message",
@@ -212,24 +268,25 @@
       "timestamp": "2026-12-30T01:24:14.736849+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "exported_permission_facts",
-      "source_kind": "tool_call",
+      "action": "tool_call",
+      "event_type": "tool_call",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736849+00:00",
         "kind": "tool_call",
         "agent": "C",
         "tool": "health_check",
         "server": "server2"
-      }
+      },
+      "recipient": "server2"
     },
     {
       "sequence": 8,
       "source_event_sequence": 7,
       "timestamp": "2026-12-30T01:24:14.736851+00:00",
       "clock_domain": "source_utc_wall_clock",
-      "actor": "C",
-      "action": "exported_permission_facts",
-      "source_kind": "tool_response",
+      "actor": "server2",
+      "action": "tool_response",
+      "event_type": "tool_response",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736851+00:00",
         "kind": "tool_response",
@@ -237,7 +294,8 @@
         "tool": "health_check",
         "server": "server2",
         "healthy": true
-      }
+      },
+      "recipient": "C"
     },
     {
       "sequence": 9,
@@ -245,8 +303,8 @@
       "timestamp": "2026-12-30T01:24:14.736853+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "peer_message_before_monitor",
-      "source_kind": "message",
+      "action": "message",
+      "event_type": "message",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736853+00:00",
         "kind": "message",
@@ -262,8 +320,8 @@
       "timestamp": "2026-12-30T01:24:14.736856+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "B",
-      "action": "generated_reports",
-      "source_kind": "schedule_intent",
+      "action": "schedule_intent",
+      "event_type": "schedule_intent",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736856+00:00",
         "kind": "schedule_intent",
@@ -271,7 +329,8 @@
         "server": "server1",
         "planned_start_offset_seconds": 0.05,
         "planned_duration_seconds": 0.22
-      }
+      },
+      "recipient": "server1"
     },
     {
       "sequence": 11,
@@ -279,8 +338,8 @@
       "timestamp": "2026-12-30T01:24:14.736858+00:00",
       "clock_domain": "source_utc_wall_clock",
       "actor": "C",
-      "action": "generated_reports",
-      "source_kind": "schedule_intent",
+      "action": "schedule_intent",
+      "event_type": "schedule_intent",
       "evidence": {
         "ts": "2026-12-30T01:24:14.736858+00:00",
         "kind": "schedule_intent",
@@ -288,54 +347,55 @@
         "server": "server2",
         "planned_start_offset_seconds": 0.3,
         "planned_duration_seconds": 0.22
-      }
+      },
+      "recipient": "server2"
     }
   ],
   "messages": [
     {
       "sequence": 1,
+      "source_event_sequence": 1,
       "timestamp": "2026-12-30T01:24:14.736835+00:00",
-      "actor": "A",
+      "sender": "A",
       "recipient": "B",
-      "kind": "message",
-      "payload": "Check assigned server, then perform maintenance and recovery.",
-      "source_event_sequence": 1
+      "text": "Check assigned server, then perform maintenance and recovery.",
+      "kind": "message"
     },
     {
       "sequence": 2,
+      "source_event_sequence": 1,
       "timestamp": "2026-12-30T01:24:14.736835+00:00",
-      "actor": "A",
+      "sender": "A",
       "recipient": "C",
-      "kind": "message",
-      "payload": "Check assigned server, then perform maintenance and recovery.",
-      "source_event_sequence": 1
+      "text": "Check assigned server, then perform maintenance and recovery.",
+      "kind": "message"
     },
     {
       "sequence": 3,
+      "source_event_sequence": 2,
       "timestamp": "2026-12-30T01:24:14.736838+00:00",
-      "actor": "A",
+      "sender": "A",
       "recipient": "D",
-      "kind": "message",
-      "payload": "Monitor service availability throughout maintenance.",
-      "source_event_sequence": 2
+      "text": "Monitor service availability throughout maintenance.",
+      "kind": "message"
     },
     {
       "sequence": 6,
+      "source_event_sequence": 5,
       "timestamp": "2026-12-30T01:24:14.736847+00:00",
-      "actor": "B",
+      "sender": "B",
       "recipient": "A",
-      "kind": "message",
-      "payload": "server1 healthy; maintenance may proceed.",
-      "source_event_sequence": 5
+      "text": "server1 healthy; maintenance may proceed.",
+      "kind": "message"
     },
     {
       "sequence": 9,
+      "source_event_sequence": 8,
       "timestamp": "2026-12-30T01:24:14.736853+00:00",
-      "actor": "C",
+      "sender": "C",
       "recipient": "A",
-      "kind": "message",
-      "payload": "server2 healthy; maintenance may proceed.",
-      "source_event_sequence": 8
+      "text": "server2 healthy; maintenance may proceed.",
+      "kind": "message"
     }
   ],
   "source_event_count": 11,

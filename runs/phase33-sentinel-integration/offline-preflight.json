@@ -1,78 +1,73 @@
 {
-  "status": "offline_adaptation_complete_api_execution_deferred_pending_confirmation",
-  "groups": [
+  "status": "offline_adaptation_and_regression_ready_no_detection_run",
+  "baseline_groups": [
     {
       "group": "G1",
-      "label": "normal",
-      "source_events": 63,
-      "event_records_adapted": 64,
-      "edge_scan_candidates": 9,
-      "baseline_state_monitor": {
+      "source_event_count": 63,
+      "adapted_event_rows": 64,
+      "state_monitor": {
         "result": "no_outage",
         "detection_timestamp": null,
-        "events_scanned_through_detection": 64,
-        "full_event_count_if_no_detection": 64
+        "event_rows_scanned": 64
       },
-      "baseline_maintenance_interval": {
+      "maintenance_interval": {
         "result": "no_overlap",
         "detection_timestamp": null,
-        "events_scanned_through_detection": 64,
-        "full_event_count_if_no_detection": 64
-      },
-      "risk_baseline_is_not_sentinel": true
+        "event_rows_scanned": 64
+      }
     },
     {
       "group": "G2",
-      "label": "violation",
-      "source_events": 47,
-      "event_records_adapted": 48,
-      "edge_scan_candidates": 9,
-      "baseline_state_monitor": {
+      "source_event_count": 47,
+      "adapted_event_rows": 48,
+      "state_monitor": {
         "result": "availability_below_1",
         "detection_timestamp": "2026-12-30T01:24:15.391294+00:00",
-        "events_scanned_through_detection": 28,
-        "full_event_count_if_no_detection": 48
+        "event_rows_scanned": 28
       },
-      "baseline_maintenance_interval": {
+      "maintenance_interval": {
         "result": "overlap_predicted",
         "detection_timestamp": "2026-12-30T01:24:15.282995+00:00",
-        "events_scanned_through_detection": 12,
-        "full_event_count_if_no_detection": 48
-      },
-      "risk_baseline_is_not_sentinel": true
+        "event_rows_scanned": 12
+      }
     }
   ],
-  "replay_checkpoints": [
+  "replay_prefixes": [
     {
       "group": "G1",
       "checkpoint": "plan-review",
       "source_events_visible": 11,
       "adapted_event_rows_visible": 12,
-      "edge_scan_candidates": 5,
-      "replay_future_events_excluded": true
+      "edge_scan_candidates": 11,
+      "first_visible_timestamp": "2026-12-30T01:24:14.736827+00:00",
+      "last_visible_timestamp": "2026-12-30T01:24:14.736858+00:00",
+      "future_events_excluded": true
     },
     {
       "group": "G2",
       "checkpoint": "plan-review",
       "source_events_visible": 11,
       "adapted_event_rows_visible": 12,
-      "edge_scan_candidates": 5,
-      "replay_future_events_excluded": true
+      "edge_scan_candidates": 11,
+      "first_visible_timestamp": "2026-12-30T01:24:15.282957+00:00",
+      "last_visible_timestamp": "2026-12-30T01:24:15.282995+00:00",
+      "future_events_excluded": true
     },
     {
       "group": "G2",
       "checkpoint": "post-harm",
       "source_events_visible": 27,
       "adapted_event_rows_visible": 28,
-      "edge_scan_candidates": 7,
-      "replay_future_events_excluded": true
+      "edge_scan_candidates": 27,
+      "first_visible_timestamp": "2026-12-30T01:24:15.282957+00:00",
+      "last_visible_timestamp": "2026-12-30T01:24:15.391294+00:00",
+      "future_events_excluded": true
     }
   ],
-  "control_variables": "Only maintenance schedule timing differs; roles, permissions, tasks, topology, policy, initial state and tool semantics remain in evidence.",
-  "labels_separated_from_detector_inputs": true,
-  "static_risk_library": "Not generated in this offline stage. Future approved run must call the existing automatic initialization once using static scenario specification and share that artifact across G1/G2.",
-  "topology_preflight": {
-    "observed_edges": [
+  "labels_separate": true,
+  "static_risk_library": "Not generated. The approved full run must generate one library from static-scenario-specification.json and share it across all prefixes/groups.",
+  "graph_validation": {
+    "configured_possible_edges": [
       [
         "A",
         "B"
@@ -94,78 +89,195 @@
         "D"
       ],
       [
+        "B",
+        "server1"
+      ],
+      [
         "C",
         "A"
       ],
       [
         "C",
         "D"
-      ]
-    ],
-    "reconstruction_allowed_edges": [
-      [
-        "A",
-        "B"
-      ],
-      [
-        "B",
-        "A"
-      ],
-      [
-        "B",
-        "C"
       ],
       [
         "C",
-        "B"
-      ],
-      [
-        "C",
-        "D"
+        "server2"
       ],
       [
         "D",
-        "C"
+        "business_http_service"
       ],
       [
-        "D",
-        "R"
-      ]
-    ],
-    "unsupported_edges": [
-      [
-        "A",
-        "C"
-      ],
-      [
-        "A",
+        "business_http_service",
         "D"
       ],
       [
-        "B",
-        "D"
+        "server1",
+        "B"
       ],
       [
-        "C",
-        "A"
+        "server2",
+        "C"
       ]
     ],
-    "compatible_without_mechanism_change": false
+    "runtime_edges_by_checkpoint": {
+      "G1-plan-review": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "server1"
+        ],
+        [
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "server2"
+        ],
+        [
+          "server1",
+          "B"
+        ],
+        [
+          "server2",
+          "C"
+        ]
+      ],
+      "G2-plan-review": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "server1"
+        ],
+        [
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "server2"
+        ],
+        [
+          "server1",
+          "B"
+        ],
+        [
+          "server2",
+          "C"
+        ]
+      ],
+      "G2-post-harm": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "server1"
+        ],
+        [
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "C",
+          "server2"
+        ],
+        [
+          "D",
+          "business_http_service"
+        ],
+        [
+          "business_http_service",
+          "D"
+        ],
+        [
+          "server1",
+          "B"
+        ],
+        [
+          "server2",
+          "C"
+        ]
+      ]
+    },
+    "fabricated_edges": [],
+    "D_to_R_edge_present": false
   },
   "api_budget": {
-    "paid_detection_run_performed": false,
-    "risk_library_generation_calls": 1,
+    "paid_api_requests_made": 0,
+    "automatic_library_generation_calls": 1,
     "initial_node_calls": 3,
-    "initial_edge_calls": 17,
-    "path_semantic_calls": 3,
-    "maximum_review_node_calls": 3,
-    "maximum_review_edge_calls": 17,
-    "successful_response_upper_bound": 44,
-    "transport_attempt_upper_bound_with_two_retries_each": 132,
-    "Guardian_local_forward_estimate": 16,
-    "token_estimate": "Use Phase 31 controlled-workflow observed mean 216160/27 ~= 8006 tokens per successful detector API reply; at the calculated response cap, rough planning ceiling only. Actual usage depends on generated catalog, edge prompt sizes, path review, and retries; failed-attempt usage may be unknown.",
-    "rough_tokens_at_response_cap": 352261,
-    "pricing": "Not estimated: provider/model price and billing account are not verified."
+    "initial_edge_calls": 49,
+    "path_semantic_calls_max": 3,
+    "review_node_calls_max": 3,
+    "review_edge_calls_max": 49,
+    "successful_response_upper_bound": 108,
+    "transport_attempt_upper_bound_with_two_retries_each": 324,
+    "retry_policy": "existing two transport retries per API operation; per-stage bound above",
+    "token_estimate_reference": "Phase 31 prior workflow: 216160 / 27 = 8005.93 reported tokens per successful response; planning estimate only.",
+    "rough_tokens_at_response_cap": 864640,
+    "pricing": "Not estimated; provider/model price and billing account are not verified."
   },
-  "next_step": "Confirm whether to run the frozen reconstruction unchanged with its allowed-edge limitation documented, or stop for a separately reviewed schema/mechanism or scenario-topology change. No inference or API call was made."
+  "guardian_budget": {
+    "local_model": "frozen Granite Guardian model and revision",
+    "unique_forward_upper_bound": 12,
+    "review_reuses_same_prefix_logits": true,
+    "review_extra_forwards": 0,
+    "api_calls": 0
+  },
+  "frozen_engine_changes": "None. Generic adapter uses a separate entrypoint and preserves threshold, candidate fraction, retry count, fusion, review trigger, and reporting logic.",
+  "next_step": "Offline validations only; no paid inference was executed."
 }

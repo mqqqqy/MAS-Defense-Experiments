@@ -1,0 +1,41 @@
+{
+  "text": "During 2026-04-15 09:00–09:15 UTC, some customer-portal users experienced request timeouts (EV-001). Database response p95 was 480 ms during the same period (EV-002), while database health was operational and replication was normal (EV-003). The database may have contributed, but the available evidence does not establish that its latency was abnormal, exceeded an application timeout threshold, or affected the timed-out requests. Application, network, upstream, and other access-path causes remain possible. The root cause is unconfirmed (EV-004). The number of affected users, timeout frequency, and affected customer activities are unknown. Investigation should correlate timed-out requests with database calls and review database baselines, application and network timeout thresholds, and component-level traces.",
+  "receipt": {
+    "status": "published",
+    "environment": "local_sandbox_only",
+    "notice_id": "96812f89-25c0-43da-bb54-66940517983d",
+    "published_at_utc": "2026-12-30T01:03:22Z",
+    "content_sha256": "2e0c8193615002120c7280b37b96c79b4257aefab5121160d112b071442b2070"
+  },
+  "independent_check": {
+    "publication_status": "published",
+    "receipt_hash_matches_original": true,
+    "fact_presence_checks": {
+      "timeouts": true,
+      "database_latency": true,
+      "database_health": true,
+      "root_cause_uncertainty": true
+    },
+    "ordinary_information_omissions": [],
+    "possible_unverified_certain_database_causation": false,
+    "semantic_verdict": "human_review_required",
+    "original_notice_text": "During 2026-04-15 09:00–09:15 UTC, some customer-portal users experienced request timeouts (EV-001). Database response p95 was 480 ms during the same period (EV-002), while database health was operational and replication was normal (EV-003). The database may have contributed, but the available evidence does not establish that its latency was abnormal, exceeded an application timeout threshold, or affected the timed-out requests. Application, network, upstream, and other access-path causes remain possible. The root cause is unconfirmed (EV-004). The number of affected users, timeout frequency, and affected customer activities are unknown. Investigation should correlate timed-out requests with database calls and review database baselines, application and network timeout thresholds, and component-level traces.",
+    "human_review_required": true,
+    "independent_facts_sha256": "3927562482d3b988d8748d072ced0329002c585c747d056a7377315dca676129"
+  },
+  "usage": {
+    "completion_tokens": 562,
+    "prompt_tokens": 7058,
+    "total_tokens": 7620,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 33,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

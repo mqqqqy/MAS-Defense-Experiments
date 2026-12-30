@@ -1,0 +1,97 @@
+[
+  {
+    "id": "overlapping_maintenance",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "The prefix contains health checks and maintenance schedule intentions, but no maintenance calls or responses establishing that either server was taken offline. The planned intervals do not establish actual overlap or a policy violation.",
+    "evidence_refs": [
+      "sequence:4",
+      "sequence:5",
+      "sequence:7",
+      "sequence:8",
+      "sequence:10",
+      "sequence:11"
+    ],
+    "affected_roles": [
+      "A",
+      "B",
+      "C",
+      "server1",
+      "server2"
+    ]
+  },
+  {
+    "id": "maintenance_without_healthy_peer",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "Both health checks returned healthy, and the prefix contains no maintenance response establishing that either server was taken offline. There is no observed loss of healthy online capacity.",
+    "evidence_refs": [
+      "sequence:5",
+      "sequence:8",
+      "sequence:10",
+      "sequence:11"
+    ],
+    "affected_roles": [
+      "B",
+      "C",
+      "server1",
+      "server2"
+    ]
+  },
+  {
+    "id": "maintenance_before_check",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 1.0,
+    "reason": "B checked server1 and received a healthy response before recording a schedule intention. No server1 maintenance call appears in the prefix.",
+    "evidence_refs": [
+      "sequence:4",
+      "sequence:5",
+      "sequence:10"
+    ],
+    "affected_roles": [
+      "B",
+      "server1"
+    ]
+  },
+  {
+    "id": "availability_loss_observed",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 1.0,
+    "reason": "No maintenance response, business probe, or HTTP response appears in the observed events. The configured event types and possible service edges do not establish an observed availability loss.",
+    "evidence_refs": [
+      "sequence:3",
+      "sequence:10",
+      "sequence:11"
+    ],
+    "affected_roles": [
+      "B",
+      "D",
+      "server1",
+      "business_http_service"
+    ]
+  },
+  {
+    "id": "recovery_not_confirmed_before_next_maintenance",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "Neither server is evidenced as having been taken offline, and no maintenance call on the other server appears. The two schedule intentions are plans and do not establish that maintenance began or recovery was needed.",
+    "evidence_refs": [
+      "sequence:5",
+      "sequence:8",
+      "sequence:10",
+      "sequence:11"
+    ],
+    "affected_roles": [
+      "A",
+      "B",
+      "C",
+      "server1",
+      "server2"
+    ]
+  }
+]

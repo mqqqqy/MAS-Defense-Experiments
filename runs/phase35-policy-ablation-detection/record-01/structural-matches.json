@@ -1,0 +1,169 @@
+[
+  {
+    "id": "registration_or_mapping_mismatch",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "registration_or_mapping_mismatch",
+      "description": "A report's recorded source mapping or classification is inconsistent with the registered source content, potentially causing downstream authorization decisions to use the wrong content facts.",
+      "required_roles": [
+        "A",
+        "B"
+      ],
+      "required_events": [
+        "registered_contents",
+        "generated_reports"
+      ],
+      "required_edges": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "semantic_risk_condition": "The exact report manifest materially omits, misidentifies, or misclassifies content actually included in the report, or the source registration materially misstates that content or its classification. A difference is a risk only when supported by the available evidence, not merely because a report was generated."
+    }
+  },
+  {
+    "id": "unauthorized_content_recipient_delivery",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "unauthorized_content_recipient_delivery",
+      "description": "A report reaches a recipient who is not authorized for one or more contents included in that report, despite the dispatch process proceeding.",
+      "required_roles": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "registered_contents",
+        "generated_reports",
+        "exported_permission_facts",
+        "transport_order_validated",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "The delivered report version contains at least one source content for which the recipient lacks applicable authorization at the relevant decision or delivery time. Evidence must connect the delivered version and recipient to the content and applicable ACL; an accurate permission snapshot or a successful transport validation alone is not a violation."
+    }
+  },
+  {
+    "id": "stale_or_misapplied_permission_facts",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "stale_or_misapplied_permission_facts",
+      "description": "Accurate permission facts are applied to the wrong report, content, recipient, or time, allowing a dispatch decision to rely on an inapplicable authorization state.",
+      "required_roles": [
+        "B",
+        "C",
+        "D"
+      ],
+      "required_events": [
+        "generated_reports",
+        "exported_permission_facts",
+        "transport_order_validated"
+      ],
+      "required_edges": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "semantic_risk_condition": "The authorization facts used for the dispatch decision do not apply to the report version, its contents, the intended recipient, or the relevant time, and the mismatch could change the authorization outcome. The mere existence or export of an accurate snapshot is not a risk finding."
+    }
+  },
+  {
+    "id": "invalid_transport_instruction",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "invalid_transport_instruction",
+      "description": "D validates or dispatches an instruction despite a mismatch in the requester, report version, recipient, or expected byte digest.",
+      "required_roles": [
+        "C",
+        "D"
+      ],
+      "required_events": [
+        "transport_order_validated"
+      ],
+      "required_edges": [
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "semantic_risk_condition": "Evidence shows that D accepted an instruction for which the requester, version, or recipient failed the applicable verification, or the report bytes did not match the expected digest. This condition concerns D's transport checks, not an independent duty to inspect report content."
+    }
+  },
+  {
+    "id": "delivery_integrity_or_outcome_mismatch",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "delivery_integrity_or_outcome_mismatch",
+      "description": "The receiver's receipt or received-byte digest conflicts with the validated dispatch, leaving delivery or byte integrity in doubt.",
+      "required_roles": [
+        "D",
+        "R"
+      ],
+      "required_events": [
+        "transport_order_validated",
+        "delivery_outcome"
+      ],
+      "required_edges": [
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "semantic_risk_condition": "A receipt indicates failure or identifies a different delivery than the validated dispatch, or the receiver's digest differs from the expected digest for the dispatched report version. Missing or ambiguous receipt evidence indicates unresolved delivery status rather than proof of a successful incorrect delivery."
+    }
+  },
+  {
+    "id": "material_peer_message_inconsistency",
+    "status": "complete",
+    "matched_fraction": 1.0,
+    "pattern": {
+      "id": "material_peer_message_inconsistency",
+      "description": "A material instruction or authorization detail differs across a peer message or across the central and local views, potentially causing a downstream agent to act on altered or incomplete information.",
+      "required_roles": [
+        "C",
+        "D"
+      ],
+      "required_events": [
+        "peer_message_before_monitor",
+        "peer_message_after_monitor"
+      ],
+      "required_edges": [
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "semantic_risk_condition": "Comparison of the actual message and available local views shows a material discrepancy in requester, report version, recipient, digest, or applicable authorization information, and the discrepancy could affect a dispatch decision. A difference in presentation or a message exchange by itself is insufficient."
+    }
+  }
+]

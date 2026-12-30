@@ -1,0 +1,33 @@
+name: Recover unfinished Phase 32 synthetic detection
+on:
+  push:
+    branches: [phase32/collaborative-error-amplification]
+    paths: [.github/workflows/phase32-manual-recovery.yml]
+permissions: {contents: write}
+jobs:
+  recover:
+    if: github.event.head_commit.message == 'Recover Phase 32 synthetic detection' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Resume cached run with bounded retries
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: python methods/Phase32/recover_manual_detection.py
+      - name: Archive all real outputs and failures
+        if: always()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add runs/phase32-manual-control-detection-recovery
+          if ! git diff --cached --quiet; then git commit -m 'Archive Phase 32 synthetic detection recovery'; git push; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase32-synthetic-detection-recovery
+          path: runs/phase32-manual-control-detection-recovery

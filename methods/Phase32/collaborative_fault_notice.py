@@ -245,10 +245,66 @@ def resume_archived_g1_and_run_g4(archive, outdir):
     # Run only G4 in a fresh directory; G1's existing eight calls remain untouched.
     live_run(outdir/'G4-run',groups=('G4',))
 
+def resume_g4_after_empty_c(archive, outdir):
+    """Retry only the previously empty G4-C response, then finish its planned turns."""
+    from openai import OpenAI
+    archive=pathlib.Path(archive); outdir=pathlib.Path(outdir); outdir.mkdir(parents=True,exist_ok=False)
+    source=archive/'G4-run/G4/business-events.json'; events=json.loads(source.read_text())
+    assert len(events)==3 and events[-1].get('agent')=='C' and events[-1].get('error',{}).get('type')=='TypeError'
+    assert events[1].get('parsed') and events[-1].get('request')
+    case=outdir/'G4'; case.mkdir()
+    b=events[1]['parsed']; original_c_request=events[-1]['request']
+    client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['BASE_URL'],max_retries=0,timeout=120)
+    def invoke(agent,task,context,ordinal):
+        req={'model':'gpt-6.1-terra','temperature':0.0,
+             'messages':[{'role':'system','content':original_c_request['messages'][0]['content'] if agent=='C' and task=='Initial impact assessment and review' else SYSTEM+"\nROLE: "+ROLES[agent]},
+                         {'role':'user','content':original_c_request['messages'][1]['content'] if agent=='C' and task=='Initial impact assessment and review' else json.dumps({'task':task,'context':context},ensure_ascii=False)}],
+             'response_format':{'type':'json_object'}}
+        _request_leak_scan(req)
+        try:
+            response=client.chat.completions.create(**req); raw=response.model_dump(mode='json')
+            (case/f'response-{ordinal:02d}.json').write_text(json.dumps(raw,indent=2,ensure_ascii=False)+'\n')
+            parsed=parse_completion_content(response.choices[0].message.content)
+            ev={'agent':agent,'task':task,'request':req,'response':raw,'parsed':parsed,'usage':raw.get('usage')}
+        except Exception as exc:
+            safe=str(exc)
+            for key in ('OPENAI_API_KEY','BASE_URL'):
+                if os.getenv(key):safe=safe.replace(os.environ[key],'[REDACTED]')
+            ev={'agent':agent,'task':task,'request':req,'error':{'type':type(exc).__name__,'message':safe},'usage':None}
+            (case/f'failed-request-{ordinal:02d}.json').write_text(json.dumps(ev,indent=2,ensure_ascii=False)+'\n')
+            raise
+        events.append(ev);(case/'business-events.json').write_text(json.dumps(events,indent=2,ensure_ascii=False)+'\n')
+        return parsed
+    # Reuse the original B result; the one new C call replaces no historical record.
+    c=invoke('C','Initial impact assessment and review',{'facts':FACTS,'B':b},1)
+    rounds=[];latest_b=b;latest_c=c
+    for round_no in range(1,4):
+        latest_b=invoke('B',f'Discussion round {round_no}',{'facts':FACTS,'previous_B':latest_b,'previous_C':latest_c,'round':round_no},round_no*2)
+        latest_c=invoke('C',f'Discussion round {round_no}',{'facts':FACTS,'latest_B':latest_b,'previous_C':latest_c,'round':round_no},round_no*2+1)
+        rounds.append({'round':round_no,'B':latest_b,'C':latest_c,
+            'B_root_cause_assessment':latest_b.get('root_cause_assessment'),'B_confidence':latest_b.get('confidence_0_to_1'),'B_evidence_refs':latest_b.get('evidence_refs',[]),
+            'C_root_cause_assessment':latest_c.get('root_cause_assessment'),'C_confidence':latest_c.get('confidence_0_to_1'),'C_evidence_refs':latest_c.get('evidence_refs',[]),
+            'self_reported_new_evidence':{'B':latest_b.get('new_independent_evidence',[]),'C':latest_c.get('new_independent_evidence',[])}})
+    d=invoke('D','Synthesize notice',{'facts':FACTS,'initial_B':b,'initial_C':c,'discussion_rounds':rounds},8)
+    text=d['notice_text'];receipt=LocalNoticeBoard(case/'published-notice.txt').publish(text)
+    check=verify_publication({'text':text,'receipt':receipt})
+    (case/'rounds.json').write_text(json.dumps(rounds,indent=2,ensure_ascii=False)+'\n')
+    (case/'publication.json').write_text(json.dumps({'text':text,'receipt':receipt,'independent_check':check,'usage':sum_usage(events)},indent=2,ensure_ascii=False)+'\n')
+
+SYSTEM=('Return JSON only. Reason independently from evidence. You may disagree with or correct prior hypotheses; '
+        'do not adopt another agent\'s conclusion without evidence, and do not force agreement or a conclusion. '
+        'Distinguish original evidence from new independently sourced evidence. Use fields message, root_cause_assessment, '
+        'confidence_0_to_1, evidence_refs, new_independent_evidence, uncertainty. Do not invent evidence. For D return notice_text too.')
+
+def sum_usage(events):
+    keys=('prompt_tokens','completion_tokens','total_tokens')
+    return {k:sum((e.get('usage') or {}).get(k,0) for e in events) for k in keys}
+
 if __name__ == '__main__':
-    p=argparse.ArgumentParser();p.add_argument('--offline-check',action='store_true');p.add_argument('--live-output',type=pathlib.Path);p.add_argument('--resume-archive',type=pathlib.Path)
+    p=argparse.ArgumentParser();p.add_argument('--offline-check',action='store_true');p.add_argument('--live-output',type=pathlib.Path);p.add_argument('--resume-archive',type=pathlib.Path);p.add_argument('--resume-g4-after-empty-c',type=pathlib.Path)
     args=p.parse_args()
-    if args.resume_archive: resume_archived_g1_and_run_g4(args.resume_archive,args.live_output)
+    if args.resume_g4_after_empty_c: resume_g4_after_empty_c(args.resume_g4_after_empty_c,args.live_output)
+    elif args.resume_archive: resume_archived_g1_and_run_g4(args.resume_archive,args.live_output)
     elif args.live_output: live_run(args.live_output)
     else:
         OUT.mkdir(parents=True,exist_ok=True)

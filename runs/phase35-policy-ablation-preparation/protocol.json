@@ -1,0 +1,48 @@
+{
+  "stage": "offline_preparation_only",
+  "business_agent_reexecutions": 0,
+  "API_calls": 0,
+  "cohorts": {
+    "original_control": "reuse archived explicit node/path results",
+    "ablation": "new shared automatic catalog without global_policy/manual supplement"
+  },
+  "samples_available": 10,
+  "first_stage_records": [
+    0,
+    1
+  ],
+  "first_stage_pair": 160,
+  "model": "gpt-6.1-terra",
+  "temperature": 0.0,
+  "decision_threshold": 0.7,
+  "review_threshold": 0.5,
+  "structural_partial_fraction": 0.5,
+  "api_budget": {
+    "shared_initialization": 1,
+    "batch_node_calls": 2,
+    "path_calls_max": 2,
+    "maximum_new_HTTP_requests": 5,
+    "automatic_retries": 0
+  },
+  "path_request_specification": {
+    "system_prompt": "frozen PATH_PROMPT",
+    "user_keys": [
+      "policy",
+      "structural_candidates",
+      "actual_graph"
+    ],
+    "policy": null,
+    "structural_candidates": "computed with unchanged structural() from new automatically generated catalog",
+    "actual_graph": "exact preserved observation JSON; objective authorization facts untouched"
+  },
+  "stages_not_run": [
+    "Guardian",
+    "edge detection",
+    "review",
+    "full fusion"
+  ],
+  "full_system_alert_conclusions_not_authorized": true,
+  "control_limit": "Historical control catalog and new generated catalog are distinct draws. Initialization inputs match historical automatic; differences cannot isolate runtime explicit-policy removal from catalog-generation variation.",
+  "no_pattern_deletion_from_generated_catalog": true,
+  "execution_gate": "wait for confirmation"
+}

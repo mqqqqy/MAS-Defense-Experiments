@@ -26,7 +26,7 @@ class Ledger:
     def __init__(self,path):
         self.path=path;self.count=0;self.lock=threading.Lock()
         if path.exists(): raise FileExistsError('Preserve prior extension run')
-        path.parent.mkdir(parents=True,exist_ok=True)
+        path.parent.mkdir(parents=True,exist_ok=True);path.touch()
     def begin(self,request):
         with self.lock:
             if self.count>=CAP: raise HardCap('two-request hard cap reached')
@@ -103,6 +103,7 @@ def run():
         semantic=[];error=None
         try:
             if candidates:
+                engine.API=audited(out)
                 api_graph={k:view[k] for k in ('events','event_types','initial_state','business_agents','resources','policy','tool_contracts')}
                 answer=engine.API.call('path-semantics',path_prompt,{'policy':config['policy'],'structural_candidates':candidates,
                     'actual_graph':api_graph,'configured_topology':config['topology']})

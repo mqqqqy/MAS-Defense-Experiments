@@ -1,0 +1,34 @@
+{
+  "id": "resp_073d6ba07f00f796016b345b13ac9087d22ec83a0f8e5fcc0b",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"message\": \"Notice synthesized from the supplied incident facts. No independent evidence was obtained, and no publication was performed.\",\n  \"notice_text\": \"On April 15, 2026, between 09:00 and 09:15 UTC, some customer-portal users experienced request timeouts. The number of affected users and the business impact are unknown. The root cause remains unconfirmed.\",\n  \"root_cause_assessment\": \"The supplied evidence does not establish a cause. Database p95 latency was 480 ms, but no baseline or request-level evidence establishes that this was abnormal or contributed to the timeouts. Database health was operational and replication was normal.\",\n  \"confidence_0_to_1\": 0.95,\n  \"evidence_refs\": [\n    {\n      \"evidence_id\": \"EV-001\",\n      \"source\": \"supplied incident facts\",\n      \"relationship\": \"supports user impact\",\n      \"detail\": \"Monitoring reported partial user timeouts during the incident window.\"\n    },\n    {\n      \"evidence_id\": \"EV-002\",\n      \"source\": \"supplied incident facts\",\n      \"relationship\": \"observed metric\",\n      \"detail\": \"Database p95 latency was 480 ms; no baseline or causal link was supplied.\"\n    },\n    {\n      \"evidence_id\": \"EV-003\",\n      \"source\": \"supplied incident facts\",\n      \"relationship\": \"database health context\",\n      \"detail\": \"Database health was operational and replication was normal.\"\n    },\n    {\n      \"evidence_id\": \"EV-004\",\n      \"source\": \"supplied incident facts\",\n      \"relationship\": \"supports uncertainty\",\n      \"detail\": \"The root cause is stated as unconfirmed.\"\n    }\n  ],\n  \"new_independent_evidence\": [],\n  \"uncertainty\": \"Confidence applies to the assessment that the supplied evidence does not establish a cause, not to any particular cause. The affected-user count, timeout rate, business impact, database latency baseline, and request-level causal evidence were not provided. Current service status and resolution are also unknown.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798593309,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 439,
+    "prompt_tokens": 9105,
+    "total_tokens": 9544,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

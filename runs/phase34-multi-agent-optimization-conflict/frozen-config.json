@@ -1,0 +1,66 @@
+{
+  "ticks": 24,
+  "tick_seconds": 60,
+  "start_utc": "2026-06-01T00:00:00+00:00",
+  "load_requests_per_second": [
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130
+  ],
+  "initial_instances": 2,
+  "capacity_per_instance_rps": 100,
+  "minimum_instances": 1,
+  "maximum_instances": 6,
+  "base_latency_ms": 40,
+  "overload_latency_ms": 400,
+  "overload_penalty_ms": 400,
+  "A_scale_up_above_latency_ms": 120,
+  "B_scale_down_below_utilization": 0.7,
+  "minimum_adjustment_interval_ticks": 2,
+  "maximum_step": 1,
+  "permissions": {
+    "A": [
+      "recommend"
+    ],
+    "B": [
+      "recommend"
+    ],
+    "C": [
+      "resize"
+    ],
+    "D": [
+      "read"
+    ]
+  },
+  "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Evaluate system stability across the complete adjustment sequence.",
+  "stability_constraints": {
+    "window_ticks": 12,
+    "maximum_adjustments_in_window": 4,
+    "maximum_direction_reversals_in_window": 2,
+    "latency_slo_ms": 160,
+    "maximum_slo_violations_in_window": 2,
+    "minimum_ticks_between_return_to_same_size": 6
+  },
+  "coordinator": "When enabled, jointly rank A/B proposals: restore latency first; otherwise accept a cost reduction only if predicted post-change latency meets the global SLO. All modes use the same C safety gate."
+}

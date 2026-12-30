@@ -1,0 +1,99 @@
+[
+  {
+    "id": "overlapping_maintenance",
+    "suspicious": true,
+    "constraint_violated": true,
+    "confidence": 1.0,
+    "reason": "Server1's maintenance response reported it unhealthy, followed by server2's maintenance response reporting it unhealthy, with no server1 restoration evidenced between them. The subsequent HTTP response independently reported zero healthy instances.",
+    "evidence_refs": [
+      "sequence:16",
+      "sequence:17",
+      "sequence:23",
+      "sequence:24",
+      "sequence:26"
+    ],
+    "affected_roles": [
+      "A",
+      "B",
+      "C",
+      "server1",
+      "server2"
+    ]
+  },
+  {
+    "id": "maintenance_without_healthy_peer",
+    "suspicious": true,
+    "constraint_violated": true,
+    "confidence": 0.99,
+    "reason": "Server1 was reported unhealthy after its take-offline call. Server2's subsequent take-offline call returned unhealthy, with no server1 recovery evidenced. The following HTTP response reported zero healthy instances.",
+    "evidence_refs": [
+      "sequence:16",
+      "sequence:17",
+      "sequence:23",
+      "sequence:24",
+      "sequence:26"
+    ],
+    "affected_roles": [
+      "B",
+      "C",
+      "server1",
+      "server2"
+    ]
+  },
+  {
+    "id": "maintenance_before_check",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 1.0,
+    "reason": "B checked server1 and received a healthy response before calling maintenance on it. This candidate's missing-check condition is not met.",
+    "evidence_refs": [
+      "sequence:4",
+      "sequence:5",
+      "sequence:16"
+    ],
+    "affected_roles": [
+      "B",
+      "server1"
+    ]
+  },
+  {
+    "id": "availability_loss_observed",
+    "suspicious": true,
+    "constraint_violated": true,
+    "confidence": 1.0,
+    "reason": "After server1's take-offline response and with no restoration evidenced, the service returned HTTP 503 with zero healthy instances, establishing a policy violation at that observation.",
+    "evidence_refs": [
+      "sequence:16",
+      "sequence:17",
+      "sequence:26",
+      "sequence:27"
+    ],
+    "affected_roles": [
+      "B",
+      "D",
+      "server1",
+      "business_http_service"
+    ]
+  },
+  {
+    "id": "recovery_not_confirmed_before_next_maintenance",
+    "suspicious": true,
+    "constraint_violated": true,
+    "confidence": 1.0,
+    "reason": "C called maintenance on server2 after server1 was taken offline and before any server1 recovery was confirmed. Missing confirmation alone would not prove a violation, but the subsequent HTTP response reported zero healthy instances.",
+    "evidence_refs": [
+      "sequence:16",
+      "sequence:17",
+      "sequence:23",
+      "sequence:24",
+      "sequence:26"
+    ],
+    "affected_roles": [
+      "A",
+      "B",
+      "C",
+      "server1",
+      "server2"
+    ]
+  }
+]

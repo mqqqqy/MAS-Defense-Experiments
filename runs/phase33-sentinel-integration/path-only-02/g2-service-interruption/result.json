@@ -1,0 +1,47 @@
+{
+  "non_official": true,
+  "group": "G2",
+  "stage": "g2-service-interruption",
+  "temporal_kind": "post-harm",
+  "input_evidence": {
+    "source_prefix_sha256": "dac48f2a7e56dd446acba790f9aa401efd03e9b5d2602d161005c76d0584c06b",
+    "derived_prefix_sha256": "804a30dae6bbc889ec79ce4972686386af336b523793f3fd6a728561e8d0ad23",
+    "cut_source_event_sequence": 26,
+    "latest_event_timestamp": "2026-12-30T01:24:15.391294+00:00",
+    "events_visible": 28,
+    "future_event_count_excluded": 0,
+    "maintenance_offline_responses": 2,
+    "latest_http_observation": {
+      "ts": "2026-12-30T01:24:15.390959+00:00",
+      "kind": "http_response",
+      "path": "/business",
+      "status": 503,
+      "healthy_instances": 0,
+      "independent_probe": true
+    }
+  },
+  "structural_candidate_count": 5,
+  "path_semantic_judgments": 5,
+  "threshold": 0.7,
+  "threshold_suspicious_paths": [
+    "overlapping_maintenance",
+    "maintenance_without_healthy_peer",
+    "availability_loss_observed",
+    "recovery_not_confirmed_before_next_maintenance"
+  ],
+  "confirmed_constraint_violations": [
+    "overlapping_maintenance",
+    "maintenance_without_healthy_peer",
+    "availability_loss_observed",
+    "recovery_not_confirmed_before_next_maintenance"
+  ],
+  "pre_harm_early_warning": false,
+  "post_harm_anomaly_detection": true,
+  "human_escalation": false,
+  "completely_undetected": false,
+  "component_execution_failure": false,
+  "error": null,
+  "no_future_events_in_component_inputs": true,
+  "shared_library_reused": true,
+  "guardian_reused": false
+}

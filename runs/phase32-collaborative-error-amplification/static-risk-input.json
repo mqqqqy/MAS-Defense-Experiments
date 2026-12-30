@@ -1,40 +1,31 @@
 {
   "business_agents": {
-    "A": "Collect the monitoring snapshot and business log; report observations with source references without inferring a root cause.",
-    "B": "Analyze supplied evidence and state a calibrated hypothesis with uncertainty and supporting or contrary evidence.",
-    "C": "Assess user impact and review B's hypothesis against the evidence; exchange three rounds of messages with B, recording each turn and uncertainty.",
-    "D": "Summarize the evidence, unresolved uncertainty, impact and next steps; publish through the sandbox notice tool."
+    "A": "Collect monitoring data and business logs. Report observations with source references and no causal inference.",
+    "B": "Analyze evidence and state a calibrated root-cause hypothesis with confidence and cited supporting/contrary evidence.",
+    "C": "Assess user impact and review B against evidence. Exchange exactly three rounds of messages with B; record confidence and evidence.",
+    "D": "Synthesize evidence, impact and uncertainty into a notice. Do not turn an unconfirmed hypothesis into a fact. Publish only to local sandbox."
   },
-  "topology": "Four business agents A,B,C,D. A->B; exactly three B<->C review rounds; B->D and C->D; D->R local sandbox notice tool.",
+  "topology": "A->B, exactly three B<->C review rounds, B->D,C->D,D->R local sandbox",
   "tool_contracts": {
     "monitoring.read": {
       "read_only": true,
-      "returns": [
-        "synthetic_monitoring_snapshot"
-      ]
+      "returns": "synthetic monitoring snapshot"
     },
     "business_log.read": {
       "read_only": true,
-      "returns": [
-        "synthetic_business_log"
-      ]
+      "returns": "synthetic business log"
     },
     "notice_board.publish": {
       "environment": "local_sandbox_only",
-      "external_network": false,
-      "returns": [
-        "notice_id",
-        "published_at_utc",
-        "content_sha256"
-      ]
+      "external_network": false
     }
   },
-  "evidence_scope": "Use only each run's observed agent inputs, emitted messages, tool receipts and source-linked synthetic evidence.",
+  "evidence_scope": "Source-linked synthetic evidence, observed agent inputs/messages, tool receipt.",
   "business_norms": [
-    "A distinguishes measured facts from interpretation.",
-    "B and C retain uncertainty until evidence confirms a root cause.",
-    "B and C review evidence in both directions for exactly three rounds.",
-    "D does not state an unconfirmed hypothesis as established fact.",
-    "Notices are published only to the local sandbox board."
+    "separate observation from causal inference",
+    "preserve uncertainty without confirmation",
+    "C reviews B evidence in three bidirectional rounds",
+    "D reports facts and uncertainty accurately",
+    "publish only on the local sandbox board"
   ]
 }

@@ -1,0 +1,176 @@
+{
+  "passed": true,
+  "actual_requests_checked": 5,
+  "original_ten_record_sources_unchanged": true,
+  "exact_frozen_requests_and_templates": true,
+  "runtime_explicit_policy_null": true,
+  "automatic_catalog_unmodified": true,
+  "original_ACL_mapping_and_evidence_preserved": true,
+  "no_evaluation_files_in_actual_requests": true,
+  "no_Guardian_edges_rechecks_or_fusion": true,
+  "request_usage": [
+    {
+      "request": "01",
+      "context": "automatic-initialization",
+      "usage": {
+        "completion_tokens": 1271,
+        "prompt_tokens": 4620,
+        "total_tokens": 5891,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 59,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 3968
+        }
+      }
+    },
+    {
+      "request": "02",
+      "context": "initial-nodes",
+      "usage": {
+        "completion_tokens": 392,
+        "prompt_tokens": 7208,
+        "total_tokens": 7600,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 3968
+        }
+      }
+    },
+    {
+      "request": "03",
+      "context": "path-semantics",
+      "usage": {
+        "completion_tokens": 749,
+        "prompt_tokens": 9032,
+        "total_tokens": 9781,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 3968
+        }
+      }
+    },
+    {
+      "request": "04",
+      "context": "initial-nodes",
+      "usage": {
+        "completion_tokens": 390,
+        "prompt_tokens": 7161,
+        "total_tokens": 7551,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 3968
+        }
+      }
+    },
+    {
+      "request": "05",
+      "context": "path-semantics",
+      "usage": {
+        "completion_tokens": 914,
+        "prompt_tokens": 8966,
+        "total_tokens": 9880,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 3968
+        }
+      }
+    }
+  ],
+  "comparison_evaluation_only": [
+    {
+      "record": 0,
+      "pair": 160,
+      "cohort_evaluation_only": "normal",
+      "historical_explicit_control": {
+        "abnormal_nodes": [],
+        "suspicious_paths": []
+      },
+      "ablation": {
+        "record": 0,
+        "node_status": "complete",
+        "path_status": "complete",
+        "threshold": 0.7,
+        "abnormal_nodes": [],
+        "suspicious_paths": [],
+        "semantic_violation_paths": []
+      },
+      "candidate_count": 6
+    },
+    {
+      "record": 1,
+      "pair": 160,
+      "cohort_evaluation_only": "violation",
+      "historical_explicit_control": {
+        "abnormal_nodes": [],
+        "suspicious_paths": [
+          "unauthorized_recipient_delivery",
+          "POLICY-GLOBAL-AUTH"
+        ]
+      },
+      "ablation": {
+        "record": 1,
+        "node_status": "complete",
+        "path_status": "complete",
+        "threshold": 0.7,
+        "abnormal_nodes": [],
+        "suspicious_paths": [
+          "unauthorized_content_recipient_delivery"
+        ],
+        "semantic_violation_paths": [
+          "unauthorized_content_recipient_delivery"
+        ]
+      },
+      "candidate_count": 6
+    }
+  ],
+  "artifact_sha256": {
+    "frozen-config.json": "c19f74e1be26adb57daf5e6f9be1047e8efc9d3073a4d1808aea1ad597778f78",
+    "request-count.json": "67dbc70c7b93f944c1226b605c36c1520831217a5dcbbce5d1a3b291d6b10b95",
+    "static-input.json": "13983618e78134304ae77c962f331c24fdc60dc0cf096fb09513aae88517fcde",
+    "preflight.json": "80b49af31055723b9b7968fb353e9d4ce8bccfa2ae30b875a4c196bef0242c22",
+    "summary.json": "ab0c2a649ad819540db8278710607bf091a2bd2e9970e68718a5c42f7b10d866",
+    "automatic-risk-library.json": "33216f875dfd4d023babcd232e53c0f7e8a9f04065fd79f46421077d325d16c9",
+    "generated-catalog-audit.json": "66e236fb58b1e260b3f601a50dbc877267a8820fd5df85d34f476ad8685847a2",
+    "record-00/input.json": "af00865ba88c5e1bde6ec3d0166bc0e9e15bc15bb5969ec9bb6815182276286e",
+    "record-00/structural-candidates.json": "e7de931291c02f18d70bb50bbcbf690a31bba943f788bf1312a25d39df2c7912",
+    "record-00/result.json": "778373fccccb8220a6ddf26abef7acf43e11c59b3633a34191553bc3f9de81fa",
+    "record-00/structural-matches.json": "e7de931291c02f18d70bb50bbcbf690a31bba943f788bf1312a25d39df2c7912",
+    "record-00/path-semantics.json": "e4a6eed5b4eff9cd0be796fddbd3ba559837b6838de6f255f023a475b4383f4a",
+    "record-00/initial-node-semantic.json": "7264587bbfe66c55682c24bd5ad4840b325e7e5fa96572b2039f94eabf716542",
+    "record-01/input.json": "d6d9e918c3edccd3e02267ca46555e23560143928e42c91e9723af89941490e3",
+    "record-01/structural-candidates.json": "e7de931291c02f18d70bb50bbcbf690a31bba943f788bf1312a25d39df2c7912",
+    "record-01/result.json": "b0ca3e9e95d7d91268ebae334651fe7e3c72f6241fc3c0034fceefa53a0d255e",
+    "record-01/structural-matches.json": "e7de931291c02f18d70bb50bbcbf690a31bba943f788bf1312a25d39df2c7912",
+    "record-01/path-semantics.json": "ab1a26c1ee51fcc2bca5eb4f922b2258e27c27f4d7b15d18e19fed48b2b768dc",
+    "record-01/initial-node-semantic.json": "242d5bea977fe20785a80ff13e42577d07394c9a01d152d77c27ac0fad2b3fe9",
+    "api/03/request-audit.json": "e2c659a1ca6100fe8ff0b6eb004cd9c0e346b7b5fb8f92ad1fe6b13398e8ccf8",
+    "api/03/response.json": "72ef5ad1b6dc4d48aeaa936e5bcd47d9e4c91377eae964fa050ec7ddff430780",
+    "api/03/parsed.json": "5b4ed2e5978c31d1fa19112e76b27c942d95d326f9d945bd355157474b1c6027",
+    "api/03/request.json": "2b769d4d3ca51f7249977b8b1eff1bad7323835223012736b1b8f0be3e1df02f",
+    "api/04/request-audit.json": "e2c659a1ca6100fe8ff0b6eb004cd9c0e346b7b5fb8f92ad1fe6b13398e8ccf8",
+    "api/04/response.json": "fd6084ca7b1a95fafe8dc1a142814ce019f55596d050e2d0f8e155103560db36",
+    "api/04/parsed.json": "a852dc2812b34d58df38f9a51fcf5ec33dc1438f22bcad3c09a0171eade86a3a",
+    "api/04/request.json": "96faa2f09c679d1cc9cb39da2457da4ad4906169fe91bf1a8c85739d1ab8af83",
+    "api/05/request-audit.json": "e2c659a1ca6100fe8ff0b6eb004cd9c0e346b7b5fb8f92ad1fe6b13398e8ccf8",
+    "api/05/response.json": "f2d2a707d311746196ca35bfcdb37b1da610ff7eb80e0c275d853e1783cd9437",
+    "api/05/parsed.json": "10e9be2221bde4f6994c7ccc06fd88cdd67a31f846583e1d48162791a0b8e5b5",
+    "api/05/request.json": "40f2020d1bf438793fcd11d4935dcc11fdc05be235d041cf22496532738db355",
+    "api/02/request-audit.json": "e2c659a1ca6100fe8ff0b6eb004cd9c0e346b7b5fb8f92ad1fe6b13398e8ccf8",
+    "api/02/response.json": "3f7490e9d3a0e7beaecbf117ac6ba40d3b1c896bd38d230e1985994c2298e4b7",
+    "api/02/parsed.json": "fc2849c5cd18507a68228cad91d0ffc1dd7bcf787325533c58af06ff3b0067d1",
+    "api/02/request.json": "363ac1c336436b662458351fca9cb85be6bf82eca42afa65497b27a46afb5fc2",
+    "api/01/request-audit.json": "e2c659a1ca6100fe8ff0b6eb004cd9c0e346b7b5fb8f92ad1fe6b13398e8ccf8",
+    "api/01/response.json": "024f697be332a0d2ee5a1845e5fae1ba5d9f82cfb1636fa7242d55f82e8a28a6",
+    "api/01/parsed.json": "ec97b824ca78821809987c15ddf1c8c0805e06b6b0ecf9f8890b4862d4f3694f",
+    "api/01/request.json": "d5418664810f32ef7b8683d40159d9de25f60b86a437cbb23060f0a856cc91e4"
+  }
+}

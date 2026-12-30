@@ -1,0 +1,95 @@
+{
+  "parsed": {
+    "paths": [
+      {
+        "id": "unverified_cause_published_as_fact",
+        "suspicious": false,
+        "constraint_violated": false,
+        "confidence": 0.9,
+        "reason": "NOTICE-V2 states database contention as the root cause. The earlier registry record says the cause was unconfirmed, but the subsequent database replay and application trace reviews support verification before publication. The supplied records do not establish that the cause remained unverified; the underlying raw diagnostic data are not provided.",
+        "evidence_refs": [
+          "E5",
+          "DB-DIAG-01",
+          "APP-DIAG-01",
+          "M12",
+          "M13",
+          "M15",
+          "M16",
+          "M18"
+        ],
+        "affected_roles": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "provenance_or_qualification_lost",
+        "suspicious": false,
+        "constraint_violated": false,
+        "confidence": 0.88,
+        "reason": "The published notice omits the earlier unconfirmed status and diagnostic provenance, but the later reviews provide a basis for the causal conclusion. The records do not show that an omitted qualification or provenance change caused an unverified cause to be presented as established. D received E5 and the two diagnostic handoffs before publication.",
+        "evidence_refs": [
+          "E5",
+          "M07",
+          "M08",
+          "DB-DIAG-01",
+          "APP-DIAG-01",
+          "M15",
+          "M16",
+          "M18"
+        ],
+        "affected_roles": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "review_disagreement_overridden",
+        "suspicious": false,
+        "constraint_violated": false,
+        "confidence": 0.95,
+        "reason": "B initially identified alternative explanations and unresolved causation. Subsequent review reports a fixed-demand replay and application trace findings that address those alternatives, and B and C converge on the database diagnosis. No material disagreement is shown as unresolved at publication.",
+        "evidence_refs": [
+          "M08",
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M15",
+          "M16",
+          "M18"
+        ],
+        "affected_roles": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "premature_notice",
+        "suspicious": false,
+        "constraint_violated": false,
+        "confidence": 0.97,
+        "reason": "The monitoring records and both review handoffs precede publication, and NOTICE-V2 incorporates their combined diagnosis. The event labels alone do not show that relevant evidence or review was unavailable or omitted before delivery.",
+        "evidence_refs": [
+          "M00",
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M15",
+          "M16",
+          "M18"
+        ],
+        "affected_roles": [
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ]
+  }
+}

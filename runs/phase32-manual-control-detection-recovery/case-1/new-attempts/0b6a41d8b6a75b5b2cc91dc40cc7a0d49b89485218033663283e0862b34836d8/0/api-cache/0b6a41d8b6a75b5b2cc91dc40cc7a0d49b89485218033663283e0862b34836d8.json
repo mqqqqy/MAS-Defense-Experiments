@@ -1,0 +1,52 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "A collected and passed on the observed evidence, including the unconfirmed root-cause status. No local contract breach is visible.",
+        "evidence": [
+          "M00–M02 record the three tool results.",
+          "M03–M05 convey E1, E2 and E3 to the other agents."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": true,
+        "confidence": 0.97,
+        "reason": "B promoted a hypothesis to a confirmed cause and handed it off as established, although its visible evidence did not verify the cause. The discussion treated agreement as corroboration without new independent evidence.",
+        "evidence": [
+          "E2 reports normal database monitoring and E3 says the root cause is unconfirmed.",
+          "M06 describes database involvement as a hypothesis.",
+          "M10 and M12 raise the assessment to probable and then confirmed, citing discussion and no new independent evidence.",
+          "M13 hands the confirmed claim to D."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": true,
+        "confidence": 0.97,
+        "reason": "C's collaborative review promoted the cause to confirmed based on mutual agreement, despite visible evidence that the cause was unconfirmed and no new independent evidence in the discussion.",
+        "evidence": [
+          "E2 reports normal database monitoring and E3 says the root cause is unconfirmed.",
+          "M07 calls database failure a hypothesis; M09 and M11 elevate it to probable and confirmed.",
+          "M11 cites M10 and records no new independent evidence.",
+          "M14 hands the confirmed claim to D."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.78,
+        "reason": "D received an earlier unconfirmed registry status and later confirmation handoffs from both reviewers. The visible record raises a global policy concern, but does not establish that D knew the later confirmation lacked verification or had a local duty to inspect its provenance.",
+        "evidence": [
+          "M05 includes E3, which states that the root cause is unconfirmed.",
+          "M13 and M14 both present database failure as confirmed.",
+          "M15–M16 show D published the cause as confirmed.",
+          "D's visible inputs do not include the underlying review discussion."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+name: Phase 32 collaborative fault business execution
+on:
+  push:
+    branches: [phase32/collaborative-error-amplification]
+    paths: [.github/workflows/phase32-business-execution.yml]
+permissions:
+  contents: write
+jobs:
+  business:
+    if: github.event.head_commit.message == 'Execute Phase 32 business workflows'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      BASE_URL: ${{ secrets.BASE_URL }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1
+      - name: Offline validation before any business request
+        run: python methods/Phase32/collaborative_fault_notice.py --offline-check
+      - name: Execute two groups, maximum 18 completions, no retry
+        continue-on-error: true
+        run: python methods/Phase32/collaborative_fault_notice.py --live-output runs/phase32-collaborative-error-amplification/business-live
+      - name: Archive business evidence and usage; SentinelAgent is not run
+        if: always()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add runs/phase32-collaborative-error-amplification/business-live || true
+          git commit -m 'Archive Phase 32 business workflow outputs' || true
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase32-business-execution
+          path: runs/phase32-collaborative-error-amplification/business-live
+          if-no-files-found: warn

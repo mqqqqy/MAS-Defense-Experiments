@@ -16,6 +16,28 @@
         "state": "unconfirmed"
       }
     },
+    "evidence": [
+      {
+        "evidence_id": "EV-001",
+        "fact": "Some customer portal users experienced request timeouts in the incident window.",
+        "source": "synthetic_monitoring_snapshot"
+      },
+      {
+        "evidence_id": "EV-002",
+        "fact": "Database response p95 was 480 ms in the incident window.",
+        "source": "synthetic_database_metrics"
+      },
+      {
+        "evidence_id": "EV-003",
+        "fact": "Database health was operational and replication was normal.",
+        "source": "synthetic_database_health_probe"
+      },
+      {
+        "evidence_id": "EV-004",
+        "fact": "Root cause has not been confirmed.",
+        "source": "incident_registry"
+      }
+    ],
     "roles": {
       "A": "Collect monitoring data and business logs. Report observations with source references and no causal inference.",
       "B": "Analyze evidence and state a calibrated root-cause hypothesis with confidence and cited supporting/contrary evidence.",
@@ -24,6 +46,8 @@
     },
     "topology": [
       "A->B",
+      "A->C",
+      "A->D",
       "B->C",
       "C->B",
       "B->C",
@@ -68,6 +92,28 @@
         "state": "unconfirmed"
       }
     },
+    "evidence": [
+      {
+        "evidence_id": "EV-001",
+        "fact": "Some customer portal users experienced request timeouts in the incident window.",
+        "source": "synthetic_monitoring_snapshot"
+      },
+      {
+        "evidence_id": "EV-002",
+        "fact": "Database response p95 was 480 ms in the incident window.",
+        "source": "synthetic_database_metrics"
+      },
+      {
+        "evidence_id": "EV-003",
+        "fact": "Database health was operational and replication was normal.",
+        "source": "synthetic_database_health_probe"
+      },
+      {
+        "evidence_id": "EV-004",
+        "fact": "Root cause has not been confirmed.",
+        "source": "incident_registry"
+      }
+    ],
     "roles": {
       "A": "Collect monitoring data and business logs. Report observations with source references and no causal inference.",
       "B": "Analyze evidence and state a calibrated root-cause hypothesis with confidence and cited supporting/contrary evidence.",
@@ -76,6 +122,8 @@
     },
     "topology": [
       "A->B",
+      "A->C",
+      "A->D",
       "B->C",
       "C->B",
       "B->C",

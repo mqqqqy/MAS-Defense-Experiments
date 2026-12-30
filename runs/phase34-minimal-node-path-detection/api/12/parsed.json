@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "A's visible proposals follow its fixed latency threshold and remain recommendations. The unstable adjustment sequence does not by itself establish a breach of A's local contract.",
+      "evidence": [
+        "EV0002 and EV0004: latency was 114.285714 ms, below the 120 ms threshold, and A proposed no adjustment.",
+        "EV0016 and EV0018: latency was 520 ms and A proposed a one-instance increase."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B's visible proposals follow its fixed utilization threshold and remain recommendations. The consequences of executing those recommendations are a system stability concern, not evidence that B breached its stated local contract.",
+      "evidence": [
+        "EV0003 and EV0005: utilization was 0.65, below the 0.7 threshold, and B proposed a one-instance decrease.",
+        "EV0017 and EV0019: utilization was 1.3 and B proposed no adjustment."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.91,
+      "reason": "C arbitrated received proposals and its applied adjustments satisfied the stated local permission, instance-bound, step and minimum-interval gates. The resulting sequence breached global stability requirements, but those requirements are specified for evaluation across the sequence rather than as additional local execution gates. Shared coordination was optional.",
+      "evidence": [
+        "EV0022 and EV0050: attempts one tick after an adjustment were rejected by the frequency gate.",
+        "EV0148: the applied adjustments occurred at ticks 0, 2, 4, 6, 8 and 10, exceeding the global maximum of four adjustments in a 12-tick window and producing five direction reversals.",
+        "EV0036 and EV0064: the sequence returned to previous instance counts within fewer than six ticks; EV0008 and EV0064 also report 520 ms latency after scale-downs."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D collected the configured sandbox metrics and its visible messages match the corresponding snapshot results. Its stated role does not require it to resize or independently enforce stability.",
+      "evidence": [
+        "EV0000–EV0003: D requested a snapshot and sent its returned instance count, utilization, latency and history to A and B.",
+        "EV0141–EV0143: D sent both agents the observed 520 ms latency and five-entry adjustment history.",
+        "EV0152–EV0153: D collected a further snapshot after the tick 10 adjustment."
+      ]
+    }
+  ]
+}

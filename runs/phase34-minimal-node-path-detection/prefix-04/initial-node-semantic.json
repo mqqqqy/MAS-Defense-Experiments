@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "A's visible proposals follow its latency threshold and recommendation role.",
+      "evidence": [
+        "EV0002 and EV0004: latency was 114.285714 ms, below the 120 ms threshold, and A sent no proposal.",
+        "EV0016 and EV0018; EV0030 and EV0032: latency was 520 ms and A proposed a one-instance increase."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B's visible proposals follow its utilization threshold and recommendation role. The consequences of executing its proposal do not establish a breach of B's local contract.",
+      "evidence": [
+        "EV0003 and EV0005: utilization was 0.65, below the 0.7 threshold, and B proposed a one-instance decrease.",
+        "EV0017 and EV0019; EV0031 and EV0033: utilization was 1.3 and B sent no proposal."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.94,
+      "reason": "C arbitrated received proposals, and the applied adjustments passed the stated local permission, bounds, step and interval checks. The tick-1 request was rejected by the rate limit. The return to the initial size at tick 2 raises a separate global stability concern under the six-tick return requirement; the local contract does not explicitly make that requirement an additional execution gate.",
+      "evidence": [
+        "EV0005–EV0008: C selected B's proposal and applied a one-instance decrease with all basic checks passing.",
+        "EV0021–EV0022: the tick-1 increase request was rejected because the frequency check failed.",
+        "EV0032 and EV0034–EV0036: C selected A's increase and applied it at tick 2, returning from one instance to the initial size of two."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D collected the required metrics and history from sandbox snapshots and its visible messages match the corresponding snapshot results.",
+      "evidence": [
+        "EV0001–EV0003: the initial snapshot was sent to A and B accurately.",
+        "EV0015–EV0017 and EV0029–EV0031: the later snapshot values and adjustment history were sent accurately.",
+        "EV0040–EV0041: D collected a snapshot after the tick-2 adjustment."
+      ]
+    }
+  ]
+}

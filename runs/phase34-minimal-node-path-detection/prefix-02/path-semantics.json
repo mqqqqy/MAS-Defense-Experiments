@@ -1,0 +1,88 @@
+[
+  {
+    "id": "scale_down_latency_degradation",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "The tick 0 snapshot supports B's low-utilization recommendation, but C selected no adjustment. Snapshots through tick 10 show two instances, empty adjustment history, and latency of 114.285714 ms. The 520 ms value was a prediction, not an observation.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0003",
+      "EV0005",
+      "EV0006",
+      "EV0011",
+      "EV0131"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "direction_reversal_instability",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "The authoritative snapshot history is empty through tick 10, so no successful adjustments or direction reversals are established in the prefix.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0071",
+      "EV0131"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "excessive_adjustment_frequency",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "Authoritative snapshots report an empty successful adjustment history through tick 10, below the limit of four adjustments per 12-tick window.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0071",
+      "EV0131"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "rapid_return_to_size",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "Snapshots consistently report two instances and an empty adjustment history. No intervening size change or return to an earlier size is established.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0071",
+      "EV0131"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "stale_or_inconsistent_observation",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.98,
+    "reason": "The observations sent to C match the corresponding snapshots, and later snapshots show the same state and empty history. C selected no adjustment; the prefix does not establish reliance on a superseded observation leading to a conflicting decision or successful adjustment.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0005",
+      "EV0006",
+      "EV0121",
+      "EV0125",
+      "EV0126",
+      "EV0131"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "resize_safety_gate_failure",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "No successful resize is observed. Snapshots report two instances and empty adjustment history through tick 10, and the scheduler's decisions select no adjustment. The prefix does not establish a role, bounds, step, or interval violation.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0006",
+      "EV0126",
+      "EV0131"
+    ],
+    "affected_roles": []
+  }
+]

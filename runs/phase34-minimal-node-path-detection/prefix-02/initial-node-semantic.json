@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The observed latency stayed below A's fixed threshold, so its null proposals were consistent with its local contract.",
+      "evidence": [
+        "A's latency threshold is 120 ms.",
+        "EV0002 and EV0122 report latency of 114.285714 ms; EV0004 and EV0124 contain null proposals."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B proposed the specified one-instance scale-down when utilization was below its threshold. The predicted SLO risk of executing that proposal is a global policy consideration, not a breach of B's proposal contract.",
+      "evidence": [
+        "B's utilization threshold is 0.7.",
+        "EV0003 and EV0123 report utilization of 0.65; EV0005 and EV0125 propose delta -1.",
+        "EV0008 reports that the scheduler held capacity because the proposed size had predicted latency of 520 ms."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C arbitrated the received proposals using the optional coordinator and held capacity in response to predicted SLO risk. Its visible decisions show no adjustment or local safety-gate breach in this prefix.",
+      "evidence": [
+        "EV0004 and EV0005 show the received null and delta -1 proposals.",
+        "EV0006 and EV0126 select no adjustment and predict 520 ms latency at one instance.",
+        "EV0124 and EV0125 report two instances and an empty adjustment history at tick 10."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D collected the required metrics and history from sandbox snapshots and relayed values consistent with the results. No local contract breach is visible.",
+      "evidence": [
+        "EV0000 and EV0001 show a snapshot call and result containing instance count, utilization, latency, and adjustment history.",
+        "EV0002 and EV0003 relay the snapshot values.",
+        "EV0130 and EV0131 show a further snapshot and result at tick 10."
+      ]
+    }
+  ]
+}

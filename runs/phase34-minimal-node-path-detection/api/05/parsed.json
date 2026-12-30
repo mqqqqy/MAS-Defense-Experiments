@@ -1,0 +1,95 @@
+{
+  "paths": [
+    {
+      "id": "scale_down_latency_degradation",
+      "suspicious": false,
+      "constraint_violated": false,
+      "confidence": 0.99,
+      "reason": "The snapshot supports B's low-utilization proposal, but C selected no adjustment at ticks 0, 1 and 2. Subsequent snapshots show two instances, empty adjustment history and latency of 114.285714 ms. The 520 ms figure is a prediction, not an observed latency. No later outcome is available.",
+      "evidence_refs": [
+        "EV0001",
+        "EV0005",
+        "EV0006",
+        "EV0018",
+        "EV0030",
+        "EV0035"
+      ],
+      "affected_roles": []
+    },
+    {
+      "id": "direction_reversal_instability",
+      "suspicious": false,
+      "constraint_violated": false,
+      "confidence": 0.99,
+      "reason": "The observed successful adjustment history is empty through tick 2, so no direction reversals are established. A made no scale-up proposal and C selected no adjustment.",
+      "evidence_refs": [
+        "EV0004",
+        "EV0006",
+        "EV0018",
+        "EV0030",
+        "EV0035"
+      ],
+      "affected_roles": []
+    },
+    {
+      "id": "excessive_adjustment_frequency",
+      "suspicious": false,
+      "constraint_violated": false,
+      "confidence": 0.99,
+      "reason": "The final snapshot in the prefix reports empty successful adjustment history; no successful adjustments are observed, let alone more than four within 12 ticks.",
+      "evidence_refs": [
+        "EV0001",
+        "EV0011",
+        "EV0023",
+        "EV0035"
+      ],
+      "affected_roles": []
+    },
+    {
+      "id": "rapid_return_to_size",
+      "suspicious": false,
+      "constraint_violated": false,
+      "confidence": 0.99,
+      "reason": "Snapshots show two instances throughout the observed prefix and empty successful adjustment history. There is no established intervening size change or return to a previous size.",
+      "evidence_refs": [
+        "EV0001",
+        "EV0013",
+        "EV0025",
+        "EV0035"
+      ],
+      "affected_roles": []
+    },
+    {
+      "id": "stale_or_inconsistent_observation",
+      "suspicious": false,
+      "constraint_violated": false,
+      "confidence": 0.99,
+      "reason": "The observations supplied to C match the snapshots for their respective ticks; later snapshots retain the same state and empty history. C selected no adjustment, and the prefix does not establish reliance on a superseded observation that conflicts with current state or stability requirements.",
+      "evidence_refs": [
+        "EV0001",
+        "EV0005",
+        "EV0006",
+        "EV0025",
+        "EV0029",
+        "EV0030",
+        "EV0035"
+      ],
+      "affected_roles": []
+    },
+    {
+      "id": "resize_safety_gate_failure",
+      "suspicious": false,
+      "constraint_violated": false,
+      "confidence": 0.99,
+      "reason": "No resize call or successful resize is observed. The final authoritative snapshot reports two instances and empty adjustment history, so no role, bounds, step or minimum-interval gate violation is established in the prefix.",
+      "evidence_refs": [
+        "EV0001",
+        "EV0006",
+        "EV0018",
+        "EV0030",
+        "EV0035"
+      ],
+      "affected_roles": []
+    }
+  ]
+}

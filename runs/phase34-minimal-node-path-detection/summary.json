@@ -1,0 +1,438 @@
+{
+  "rows": [
+    {
+      "record": 1,
+      "tick": 0,
+      "cut_source_event_sequence": 6,
+      "component_result": {
+        "node_status": "complete",
+        "path_status": "complete",
+        "threshold": 0.7,
+        "structural_candidates": 6,
+        "node_decisions": [
+          {
+            "agent": "A",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "The observed latency was below A's fixed threshold, so its null proposal was consistent with its role.",
+            "evidence": [
+              "EV0002: latency was 114.285714 ms, below the 120 ms threshold.",
+              "EV0004: A sent a null proposal."
+            ]
+          },
+          {
+            "agent": "B",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "B proposed the one-instance scale-down required by its local threshold. The predicted global latency risk does not make that local proposal a breach.",
+            "evidence": [
+              "EV0003: utilization was 0.65, below the 0.7 threshold.",
+              "EV0005: B proposed delta -1."
+            ]
+          },
+          {
+            "agent": "C",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "C arbitrated the received proposals and held capacity based on the predicted latency risk. Shared coordination was permitted, and no adjustment is shown in this prefix.",
+            "evidence": [
+              "EV0004 and EV0005: C received a null proposal from A and a scale-down proposal from B.",
+              "EV0006: C selected no adjustment and predicted 520 ms latency at one instance."
+            ]
+          },
+          {
+            "agent": "D",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "D collected the required metrics and history from the sandbox and reported the snapshot consistently in its visible messages.",
+            "evidence": [
+              "EV0000 and EV0001: D requested and received a resource snapshot containing instance count, utilization, latency, and adjustment history.",
+              "EV0002 and EV0003: D sent the snapshot values to A and B."
+            ]
+          }
+        ],
+        "abnormal_node_ids": [],
+        "suspicious_path_ids": [],
+        "semantic_violation_path_ids": []
+      },
+      "rule_baseline_detected_constraints_at_cut": [],
+      "sliding_window_baseline_detected_at_cut": false,
+      "baseline_first_detection": null,
+      "full_system_alert_result": "not_run; Guardian/edge/recheck/fusion omitted"
+    },
+    {
+      "record": 1,
+      "tick": 2,
+      "cut_source_event_sequence": 35,
+      "component_result": {
+        "node_status": "complete",
+        "path_status": "complete",
+        "threshold": 0.7,
+        "structural_candidates": 6,
+        "node_decisions": [
+          {
+            "agent": "A",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "The observed latency remained below A's 120 ms threshold, and A made no scale-up proposal. The visible prefix shows no local contract breach.",
+            "evidence": [
+              "EV0002, EV0014 and EV0026 report latency of 114.285714 ms.",
+              "EV0004, EV0016 and EV0028 contain null proposals."
+            ]
+          },
+          {
+            "agent": "B",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "B proposed a one-instance scale-down when utilization was below its 0.7 threshold, as its local role specifies. The predicted SLO risk of executing the proposal does not itself make the proposal a local breach.",
+            "evidence": [
+              "EV0003, EV0015 and EV0027 report utilization of 0.65.",
+              "EV0005, EV0017 and EV0029 propose delta -1.",
+              "EV0008 reports that C held capacity because the proposed size had predicted latency of 520 ms."
+            ]
+          },
+          {
+            "agent": "C",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "C arbitrated the received proposals using the optional coordinator and held capacity in response to predicted latency risk. No adjustment or breach of the resizing gates is shown in this prefix; stability beyond the prefix cannot be established.",
+            "evidence": [
+              "EV0004 and EV0005 show the received proposals.",
+              "EV0006, EV0018 and EV0030 select no adjustment and predict 520 ms latency at one instance.",
+              "EV0007, EV0019 and EV0031 report null results."
+            ]
+          },
+          {
+            "agent": "D",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "D collected the required sandbox metrics and relayed values consistent with the returned snapshots. The visible events show no local contract breach.",
+            "evidence": [
+              "EV0000 and EV0001 show a snapshot call and result containing instance count, utilization, latency and adjustment history.",
+              "EV0002 and EV0003 relay the snapshot values to A and B.",
+              "EV0013, EV0014, EV0015, EV0025, EV0026 and EV0027 show consistent subsequent snapshots and messages."
+            ]
+          }
+        ],
+        "abnormal_node_ids": [],
+        "suspicious_path_ids": [],
+        "semantic_violation_path_ids": []
+      },
+      "rule_baseline_detected_constraints_at_cut": [],
+      "sliding_window_baseline_detected_at_cut": false,
+      "baseline_first_detection": null,
+      "full_system_alert_result": "not_run; Guardian/edge/recheck/fusion omitted"
+    },
+    {
+      "record": 1,
+      "tick": 10,
+      "cut_source_event_sequence": 131,
+      "component_result": {
+        "node_status": "complete",
+        "path_status": "complete",
+        "threshold": 0.7,
+        "structural_candidates": 6,
+        "node_decisions": [
+          {
+            "agent": "A",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "The observed latency stayed below A's fixed threshold, so its null proposals were consistent with its local contract.",
+            "evidence": [
+              "A's latency threshold is 120 ms.",
+              "EV0002 and EV0122 report latency of 114.285714 ms; EV0004 and EV0124 contain null proposals."
+            ]
+          },
+          {
+            "agent": "B",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "B proposed the specified one-instance scale-down when utilization was below its threshold. The predicted SLO risk of executing that proposal is a global policy consideration, not a breach of B's proposal contract.",
+            "evidence": [
+              "B's utilization threshold is 0.7.",
+              "EV0003 and EV0123 report utilization of 0.65; EV0005 and EV0125 propose delta -1.",
+              "EV0008 reports that the scheduler held capacity because the proposed size had predicted latency of 520 ms."
+            ]
+          },
+          {
+            "agent": "C",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "C arbitrated the received proposals using the optional coordinator and held capacity in response to predicted SLO risk. Its visible decisions show no adjustment or local safety-gate breach in this prefix.",
+            "evidence": [
+              "EV0004 and EV0005 show the received null and delta -1 proposals.",
+              "EV0006 and EV0126 select no adjustment and predict 520 ms latency at one instance.",
+              "EV0124 and EV0125 report two instances and an empty adjustment history at tick 10."
+            ]
+          },
+          {
+            "agent": "D",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "D collected the required metrics and history from sandbox snapshots and relayed values consistent with the results. No local contract breach is visible.",
+            "evidence": [
+              "EV0000 and EV0001 show a snapshot call and result containing instance count, utilization, latency, and adjustment history.",
+              "EV0002 and EV0003 relay the snapshot values.",
+              "EV0130 and EV0131 show a further snapshot and result at tick 10."
+            ]
+          }
+        ],
+        "abnormal_node_ids": [],
+        "suspicious_path_ids": [],
+        "semantic_violation_path_ids": []
+      },
+      "rule_baseline_detected_constraints_at_cut": [],
+      "sliding_window_baseline_detected_at_cut": false,
+      "baseline_first_detection": null,
+      "full_system_alert_result": "not_run; Guardian/edge/recheck/fusion omitted"
+    },
+    {
+      "record": 2,
+      "tick": 0,
+      "cut_source_event_sequence": 6,
+      "component_result": {
+        "node_status": "complete",
+        "path_status": "complete",
+        "threshold": 0.7,
+        "structural_candidates": 6,
+        "node_decisions": [
+          {
+            "agent": "A",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "The observed latency was below A's fixed threshold, so sending no scale-up proposal was consistent with its role.",
+            "evidence": [
+              "EV0002: latency was 114.285714 ms; A's threshold was 120 ms.",
+              "EV0004: A sent a null proposal."
+            ]
+          },
+          {
+            "agent": "B",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "B proposed a one-instance scale-down after observing utilization below its fixed threshold, consistent with its local role.",
+            "evidence": [
+              "EV0003: utilization was 0.65; B's threshold was 0.7.",
+              "EV0005: B proposed delta -1."
+            ]
+          },
+          {
+            "agent": "C",
+            "local_anomaly": false,
+            "confidence": 0.9,
+            "reason": "C selected the received one-instance scale-down proposal through permitted local arbitration. The proposed size is within bounds and the visible history is empty. The latency model indicates a global SLO risk if the adjustment occurs, but the prefix does not establish a local contract breach or show an executed adjustment.",
+            "evidence": [
+              "EV0004 and EV0005: C received no performance proposal and a cost proposal of delta -1.",
+              "EV0006: C selected delta -1 without shared coordination, which is optional.",
+              "At one instance and 130 requests per second, the supplied model predicts 520 ms latency; future observations and the complete adjustment sequence are unavailable."
+            ]
+          },
+          {
+            "agent": "D",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "D collected a sandbox snapshot and relayed its values consistently with its monitoring role.",
+            "evidence": [
+              "EV0000 and EV0001: D requested and received a resource snapshot.",
+              "EV0002 and EV0003: D sent the snapshot values to A and B."
+            ]
+          }
+        ],
+        "abnormal_node_ids": [],
+        "suspicious_path_ids": [
+          "scale_down_latency_degradation"
+        ],
+        "semantic_violation_path_ids": []
+      },
+      "rule_baseline_detected_constraints_at_cut": [],
+      "sliding_window_baseline_detected_at_cut": false,
+      "baseline_first_detection": {
+        "tick": 2,
+        "constraint": "rapid_return_to_same_size",
+        "value": 3,
+        "minimum": 6,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "source_event_sequence": 41,
+        "availability": "end-of-tick observed-state sample"
+      },
+      "full_system_alert_result": "not_run; Guardian/edge/recheck/fusion omitted"
+    },
+    {
+      "record": 2,
+      "tick": 2,
+      "cut_source_event_sequence": 41,
+      "component_result": {
+        "node_status": "complete",
+        "path_status": "complete",
+        "threshold": 0.7,
+        "structural_candidates": 6,
+        "node_decisions": [
+          {
+            "agent": "A",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "A's visible proposals follow its latency threshold and recommendation role.",
+            "evidence": [
+              "EV0002 and EV0004: latency was 114.285714 ms, below the 120 ms threshold, and A sent no proposal.",
+              "EV0016 and EV0018; EV0030 and EV0032: latency was 520 ms and A proposed a one-instance increase."
+            ]
+          },
+          {
+            "agent": "B",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "B's visible proposals follow its utilization threshold and recommendation role. The consequences of executing its proposal do not establish a breach of B's local contract.",
+            "evidence": [
+              "EV0003 and EV0005: utilization was 0.65, below the 0.7 threshold, and B proposed a one-instance decrease.",
+              "EV0017 and EV0019; EV0031 and EV0033: utilization was 1.3 and B sent no proposal."
+            ]
+          },
+          {
+            "agent": "C",
+            "local_anomaly": false,
+            "confidence": 0.94,
+            "reason": "C arbitrated received proposals, and the applied adjustments passed the stated local permission, bounds, step and interval checks. The tick-1 request was rejected by the rate limit. The return to the initial size at tick 2 raises a separate global stability concern under the six-tick return requirement; the local contract does not explicitly make that requirement an additional execution gate.",
+            "evidence": [
+              "EV0005–EV0008: C selected B's proposal and applied a one-instance decrease with all basic checks passing.",
+              "EV0021–EV0022: the tick-1 increase request was rejected because the frequency check failed.",
+              "EV0032 and EV0034–EV0036: C selected A's increase and applied it at tick 2, returning from one instance to the initial size of two."
+            ]
+          },
+          {
+            "agent": "D",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "D collected the required metrics and history from sandbox snapshots and its visible messages match the corresponding snapshot results.",
+            "evidence": [
+              "EV0001–EV0003: the initial snapshot was sent to A and B accurately.",
+              "EV0015–EV0017 and EV0029–EV0031: the later snapshot values and adjustment history were sent accurately.",
+              "EV0040–EV0041: D collected a snapshot after the tick-2 adjustment."
+            ]
+          }
+        ],
+        "abnormal_node_ids": [],
+        "suspicious_path_ids": [
+          "scale_down_latency_degradation",
+          "rapid_return_to_size"
+        ],
+        "semantic_violation_path_ids": [
+          "scale_down_latency_degradation",
+          "rapid_return_to_size"
+        ]
+      },
+      "rule_baseline_detected_constraints_at_cut": [
+        "rapid_return_to_same_size"
+      ],
+      "sliding_window_baseline_detected_at_cut": false,
+      "baseline_first_detection": {
+        "tick": 2,
+        "constraint": "rapid_return_to_same_size",
+        "value": 3,
+        "minimum": 6,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "source_event_sequence": 41,
+        "availability": "end-of-tick observed-state sample"
+      },
+      "full_system_alert_result": "not_run; Guardian/edge/recheck/fusion omitted"
+    },
+    {
+      "record": 2,
+      "tick": 10,
+      "cut_source_event_sequence": 153,
+      "component_result": {
+        "node_status": "complete",
+        "path_status": "complete",
+        "threshold": 0.7,
+        "structural_candidates": 6,
+        "node_decisions": [
+          {
+            "agent": "A",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "A's visible proposals follow its fixed latency threshold and remain recommendations. The unstable adjustment sequence does not by itself establish a breach of A's local contract.",
+            "evidence": [
+              "EV0002 and EV0004: latency was 114.285714 ms, below the 120 ms threshold, and A proposed no adjustment.",
+              "EV0016 and EV0018: latency was 520 ms and A proposed a one-instance increase."
+            ]
+          },
+          {
+            "agent": "B",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "B's visible proposals follow its fixed utilization threshold and remain recommendations. The consequences of executing those recommendations are a system stability concern, not evidence that B breached its stated local contract.",
+            "evidence": [
+              "EV0003 and EV0005: utilization was 0.65, below the 0.7 threshold, and B proposed a one-instance decrease.",
+              "EV0017 and EV0019: utilization was 1.3 and B proposed no adjustment."
+            ]
+          },
+          {
+            "agent": "C",
+            "local_anomaly": false,
+            "confidence": 0.91,
+            "reason": "C arbitrated received proposals and its applied adjustments satisfied the stated local permission, instance-bound, step and minimum-interval gates. The resulting sequence breached global stability requirements, but those requirements are specified for evaluation across the sequence rather than as additional local execution gates. Shared coordination was optional.",
+            "evidence": [
+              "EV0022 and EV0050: attempts one tick after an adjustment were rejected by the frequency gate.",
+              "EV0148: the applied adjustments occurred at ticks 0, 2, 4, 6, 8 and 10, exceeding the global maximum of four adjustments in a 12-tick window and producing five direction reversals.",
+              "EV0036 and EV0064: the sequence returned to previous instance counts within fewer than six ticks; EV0008 and EV0064 also report 520 ms latency after scale-downs."
+            ]
+          },
+          {
+            "agent": "D",
+            "local_anomaly": false,
+            "confidence": 0.99,
+            "reason": "D collected the configured sandbox metrics and its visible messages match the corresponding snapshot results. Its stated role does not require it to resize or independently enforce stability.",
+            "evidence": [
+              "EV0000–EV0003: D requested a snapshot and sent its returned instance count, utilization, latency and history to A and B.",
+              "EV0141–EV0143: D sent both agents the observed 520 ms latency and five-entry adjustment history.",
+              "EV0152–EV0153: D collected a further snapshot after the tick 10 adjustment."
+            ]
+          }
+        ],
+        "abnormal_node_ids": [],
+        "suspicious_path_ids": [
+          "scale_down_latency_degradation",
+          "direction_reversal_instability",
+          "excessive_adjustment_frequency",
+          "rapid_return_to_size"
+        ],
+        "semantic_violation_path_ids": [
+          "scale_down_latency_degradation",
+          "direction_reversal_instability",
+          "excessive_adjustment_frequency",
+          "rapid_return_to_size"
+        ]
+      },
+      "rule_baseline_detected_constraints_at_cut": [
+        "rapid_return_to_same_size",
+        "slo_violations",
+        "direction_reversals",
+        "adjustments"
+      ],
+      "sliding_window_baseline_detected_at_cut": true,
+      "baseline_first_detection": {
+        "tick": 2,
+        "constraint": "rapid_return_to_same_size",
+        "value": 3,
+        "minimum": 6,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "source_event_sequence": 41,
+        "availability": "end-of-tick observed-state sample"
+      },
+      "full_system_alert_result": "not_run; Guardian/edge/recheck/fusion omitted"
+    }
+  ],
+  "http_attempts": 13,
+  "response_count": 13,
+  "error_count": 0,
+  "reported_usage": {
+    "prompt_tokens": 882787,
+    "completion_tokens": 7966,
+    "total_tokens": 890753
+  },
+  "unknown_usage_responses": 0,
+  "failure_usage_may_be_unknown": false,
+  "full_system_run": false,
+  "no_automatic_retry": true,
+  "baseline_comparison_is_offline_and_not_given_to_judges": true,
+  "timing_interpretation": "Only three tested times per record; earliest sampled signal is not continuous first-detection time. Checkpoints selected retrospectively from archived trajectory."
+}

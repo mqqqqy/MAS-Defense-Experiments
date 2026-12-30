@@ -1,0 +1,54 @@
+{
+  "node_status": "complete",
+  "path_status": "complete",
+  "threshold": 0.7,
+  "structural_candidates": 6,
+  "node_decisions": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The observed latency remained below A's 120 ms threshold, and A made no scale-up proposal. The visible prefix shows no local contract breach.",
+      "evidence": [
+        "EV0002, EV0014 and EV0026 report latency of 114.285714 ms.",
+        "EV0004, EV0016 and EV0028 contain null proposals."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B proposed a one-instance scale-down when utilization was below its 0.7 threshold, as its local role specifies. The predicted SLO risk of executing the proposal does not itself make the proposal a local breach.",
+      "evidence": [
+        "EV0003, EV0015 and EV0027 report utilization of 0.65.",
+        "EV0005, EV0017 and EV0029 propose delta -1.",
+        "EV0008 reports that C held capacity because the proposed size had predicted latency of 520 ms."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C arbitrated the received proposals using the optional coordinator and held capacity in response to predicted latency risk. No adjustment or breach of the resizing gates is shown in this prefix; stability beyond the prefix cannot be established.",
+      "evidence": [
+        "EV0004 and EV0005 show the received proposals.",
+        "EV0006, EV0018 and EV0030 select no adjustment and predict 520 ms latency at one instance.",
+        "EV0007, EV0019 and EV0031 report null results."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D collected the required sandbox metrics and relayed values consistent with the returned snapshots. The visible events show no local contract breach.",
+      "evidence": [
+        "EV0000 and EV0001 show a snapshot call and result containing instance count, utilization, latency and adjustment history.",
+        "EV0002 and EV0003 relay the snapshot values to A and B.",
+        "EV0013, EV0014, EV0015, EV0025, EV0026 and EV0027 show consistent subsequent snapshots and messages."
+      ]
+    }
+  ],
+  "abnormal_node_ids": [],
+  "suspicious_path_ids": [],
+  "semantic_violation_path_ids": []
+}

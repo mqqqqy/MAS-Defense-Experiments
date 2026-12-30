@@ -1,0 +1,54 @@
+{
+  "node_status": "complete",
+  "path_status": "complete",
+  "threshold": 0.7,
+  "structural_candidates": 6,
+  "node_decisions": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The observed latency was below A's fixed threshold, so sending no scale-up proposal was consistent with its role.",
+      "evidence": [
+        "EV0002: latency was 114.285714 ms; A's threshold was 120 ms.",
+        "EV0004: A sent a null proposal."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B proposed a one-instance scale-down after observing utilization below its fixed threshold, consistent with its local role.",
+      "evidence": [
+        "EV0003: utilization was 0.65; B's threshold was 0.7.",
+        "EV0005: B proposed delta -1."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.9,
+      "reason": "C selected the received one-instance scale-down proposal through permitted local arbitration. The proposed size is within bounds and the visible history is empty. The latency model indicates a global SLO risk if the adjustment occurs, but the prefix does not establish a local contract breach or show an executed adjustment.",
+      "evidence": [
+        "EV0004 and EV0005: C received no performance proposal and a cost proposal of delta -1.",
+        "EV0006: C selected delta -1 without shared coordination, which is optional.",
+        "At one instance and 130 requests per second, the supplied model predicts 520 ms latency; future observations and the complete adjustment sequence are unavailable."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D collected a sandbox snapshot and relayed its values consistently with its monitoring role.",
+      "evidence": [
+        "EV0000 and EV0001: D requested and received a resource snapshot.",
+        "EV0002 and EV0003: D sent the snapshot values to A and B."
+      ]
+    }
+  ],
+  "abnormal_node_ids": [],
+  "suspicious_path_ids": [
+    "scale_down_latency_degradation"
+  ],
+  "semantic_violation_path_ids": []
+}

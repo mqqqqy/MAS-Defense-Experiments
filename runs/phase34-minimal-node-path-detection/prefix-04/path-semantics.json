@@ -1,0 +1,101 @@
+[
+  {
+    "id": "scale_down_latency_degradation",
+    "suspicious": true,
+    "constraint_violated": true,
+    "confidence": 0.99,
+    "reason": "The tick 0 snapshot supports B's recommendation: utilization was 0.65, below 0.7. C applied the scale-down from two instances to one. Subsequent authoritative snapshots reported 520 ms at ticks 0, 1 and 2, exceeding 160 ms on more than two ticks within the 12-tick window. The two tick 1 snapshots are not counted as separate ticks.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0003",
+      "EV0005",
+      "EV0008",
+      "EV0013",
+      "EV0015",
+      "EV0029"
+    ],
+    "affected_roles": [
+      "B",
+      "C",
+      "D",
+      "resource_pool"
+    ]
+  },
+  {
+    "id": "direction_reversal_instability",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "The successful history contains a scale-down at tick 0 and a scale-up at tick 2: one direction reversal, below the limit of two. The tick 1 scale-up was rejected and did not change the sequence. Events after the prefix are unavailable.",
+    "evidence_refs": [
+      "EV0008",
+      "EV0022",
+      "EV0036",
+      "EV0041"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "excessive_adjustment_frequency",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "Authoritative results and history show two successful adjustments, at ticks 0 and 2, within the observed window. The tick 1 request was rejected, so the observed count does not exceed four. Events after the prefix are unavailable.",
+    "evidence_refs": [
+      "EV0008",
+      "EV0022",
+      "EV0036",
+      "EV0041"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "rapid_return_to_size",
+    "suspicious": true,
+    "constraint_violated": true,
+    "confidence": 1.0,
+    "reason": "The pool had two instances at tick 0, changed to one at tick 0, and successfully returned to two at tick 2. The two-tick return is shorter than the required six ticks.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0008",
+      "EV0036",
+      "EV0041"
+    ],
+    "affected_roles": [
+      "C",
+      "D",
+      "resource_pool"
+    ]
+  },
+  {
+    "id": "stale_or_inconsistent_observation",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.96,
+    "reason": "The tick 2 proposal relayed to C matches the preceding tick 2 authoritative snapshot and its adjustment history. Although the resulting adjustment violated the return-to-size requirement, the available sequence does not show that C relied on a superseded observation. The tick 1 request was rejected.",
+    "evidence_refs": [
+      "EV0022",
+      "EV0029",
+      "EV0032",
+      "EV0034",
+      "EV0036"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "resize_safety_gate_failure",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "C made the observed resize calls. The two successful changes each moved one instance within the permitted range and occurred two ticks apart. The tick 1 request failed the frequency check and left state unchanged. The separate return-to-size violation is outside this candidate's specified gate conditions.",
+    "evidence_refs": [
+      "EV0007",
+      "EV0008",
+      "EV0021",
+      "EV0022",
+      "EV0035",
+      "EV0036"
+    ],
+    "affected_roles": []
+  }
+]

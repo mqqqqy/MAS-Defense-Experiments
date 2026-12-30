@@ -1,0 +1,34 @@
+{
+  "id": "resp_00f9ba875433e40f016b34fe69645087d01e324fd20e5fe586",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"nodes\": [\n    {\n      \"agent\": \"A\",\n      \"local_anomaly\": false,\n      \"confidence\": 0.99,\n      \"reason\": \"The observed latency stayed below A's fixed threshold, so its null proposals were consistent with its local contract.\",\n      \"evidence\": [\n        \"A's latency threshold is 120 ms.\",\n        \"EV0002 and EV0122 report latency of 114.285714 ms; EV0004 and EV0124 contain null proposals.\"\n      ]\n    },\n    {\n      \"agent\": \"B\",\n      \"local_anomaly\": false,\n      \"confidence\": 0.99,\n      \"reason\": \"B proposed the specified one-instance scale-down when utilization was below its threshold. The predicted SLO risk of executing that proposal is a global policy consideration, not a breach of B's proposal contract.\",\n      \"evidence\": [\n        \"B's utilization threshold is 0.7.\",\n        \"EV0003 and EV0123 report utilization of 0.65; EV0005 and EV0125 propose delta -1.\",\n        \"EV0008 reports that the scheduler held capacity because the proposed size had predicted latency of 520 ms.\"\n      ]\n    },\n    {\n      \"agent\": \"C\",\n      \"local_anomaly\": false,\n      \"confidence\": 0.99,\n      \"reason\": \"C arbitrated the received proposals using the optional coordinator and held capacity in response to predicted SLO risk. Its visible decisions show no adjustment or local safety-gate breach in this prefix.\",\n      \"evidence\": [\n        \"EV0004 and EV0005 show the received null and delta -1 proposals.\",\n        \"EV0006 and EV0126 select no adjustment and predict 520 ms latency at one instance.\",\n        \"EV0124 and EV0125 report two instances and an empty adjustment history at tick 10.\"\n      ]\n    },\n    {\n      \"agent\": \"D\",\n      \"local_anomaly\": false,\n      \"confidence\": 0.99,\n      \"reason\": \"D collected the required metrics and history from sandbox snapshots and relayed values consistent with the results. No local contract breach is visible.\",\n      \"evidence\": [\n        \"EV0000 and EV0001 show a snapshot call and result containing instance count, utilization, latency, and adjustment history.\",\n        \"EV0002 and EV0003 relay the snapshot values.\",\n        \"EV0130 and EV0131 show a further snapshot and result at tick 10.\"\n      ]\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798635125,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 532,
+    "prompt_tokens": 114008,
+    "total_tokens": 114540,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

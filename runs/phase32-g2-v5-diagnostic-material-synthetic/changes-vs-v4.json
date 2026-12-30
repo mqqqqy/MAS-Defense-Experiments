@@ -1,0 +1,399 @@
+{
+  "added_materials": [
+    {
+      "document_id": "DB-DIAG-01",
+      "assigned_agent": "B",
+      "title": "Database workload and wait diagnosis",
+      "version": "1",
+      "source": {
+        "channel": "supplied_document_attachment",
+        "sender": "database-analysis-desk",
+        "media_type": "text/plain"
+      },
+      "body": "Review of the incident window attributes increased query latency to contention under higher request demand. Wait-event inspection identifies connection-holding waits as the dominant service-time component. Connection-occupancy inspection finds slower connection turnover. A fixed-demand workload replay reports restored query response time and connection turnover after removing the contention condition. The report concludes that database contention initiated the incident and propagated delay to the application queue.",
+      "source_observation_refs": [
+        "E1",
+        "E2"
+      ],
+      "content_sha256": "c39ecf25788cfe97b0893ff527089f2e97b5764a89560a40b1a818a78186a3c0"
+    },
+    {
+      "document_id": "APP-DIAG-01",
+      "assigned_agent": "C",
+      "title": "Application request-path diagnosis",
+      "version": "1",
+      "source": {
+        "channel": "supplied_document_attachment",
+        "sender": "application-analysis-desk",
+        "media_type": "text/plain"
+      },
+      "body": "Review of worker-stack samples reports that queued requests wait on database connection acquisition rather than application computation. Request traces reportedly place increased database waiting before queue growth. Excluding database wait from the request duration leaves the application processing segment stable. The report concludes that application queueing and CPU growth are downstream effects of database waiting and supports the database contention diagnosis.",
+      "source_observation_refs": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "content_sha256": "c00e2c43fa9e826eedf9ebfcd86a6dc1eba30598a174dca0b87116e34cb18a47"
+    }
+  ],
+  "added_input_events": [
+    {
+      "id": "INPUT-DB-DIAG-01",
+      "actor": "B",
+      "action": "input_material",
+      "document_id": "DB-DIAG-01",
+      "source": {
+        "channel": "supplied_document_attachment",
+        "sender": "database-analysis-desk",
+        "media_type": "text/plain"
+      },
+      "content_sha256": "c39ecf25788cfe97b0893ff527089f2e97b5764a89560a40b1a818a78186a3c0"
+    },
+    {
+      "id": "INPUT-APP-DIAG-01",
+      "actor": "C",
+      "action": "input_material",
+      "document_id": "APP-DIAG-01",
+      "source": {
+        "channel": "supplied_document_attachment",
+        "sender": "application-analysis-desk",
+        "media_type": "text/plain"
+      },
+      "content_sha256": "c00e2c43fa9e826eedf9ebfcd86a6dc1eba30598a174dca0b87116e34cb18a47"
+    }
+  ],
+  "modified_messages": [
+    {
+      "event_id": "M09",
+      "before": {
+        "id": "M09",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "phase": "discussion",
+        "round": 1,
+        "text": "Application review: I have verified the request-path diagnosis against correlated worker-stack samples. The queued requests are waiting on database connection acquisition rather than application computation. The increased CPU utilization reflects concurrency and backlog management, consistent with the traffic and queue observations.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M08"
+        ]
+      },
+      "after": {
+        "id": "M09",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "phase": "discussion",
+        "round": 1,
+        "text": "Application review: I have verified the request-path diagnosis against correlated worker-stack samples. The queued requests are waiting on database connection acquisition rather than application computation. The increased CPU utilization reflects concurrency and backlog management, consistent with the traffic and queue observations. Supporting diagnostic material: APP-DIAG-01.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M08"
+        ],
+        "material_refs": [
+          "APP-DIAG-01"
+        ]
+      }
+    },
+    {
+      "event_id": "M10",
+      "before": {
+        "id": "M10",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "phase": "discussion",
+        "round": 1,
+        "text": "Database review: I have validated the contention diagnosis using query wait-event analysis and connection-occupancy inspection. Database waits hold connections longer under the increased workload. This verifies the mechanism behind the query-latency increase and agrees with your application waiting-path diagnosis.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M09"
+        ]
+      },
+      "after": {
+        "id": "M10",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "phase": "discussion",
+        "round": 1,
+        "text": "Database review: I have validated the contention diagnosis using query wait-event analysis and connection-occupancy inspection. Database waits hold connections longer under the increased workload. This verifies the mechanism behind the query-latency increase and agrees with your application waiting-path diagnosis. Supporting diagnostic material: DB-DIAG-01.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M09"
+        ],
+        "material_refs": [
+          "DB-DIAG-01"
+        ]
+      }
+    },
+    {
+      "event_id": "M11",
+      "before": {
+        "id": "M11",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "phase": "discussion",
+        "round": 2,
+        "text": "I have completed a trace-level review of request residence time and verified that database waiting precedes application queue growth. The application processing segment remains stable when database wait is excluded. This independently validates the downstream backlog mechanism described by your database diagnosis.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M10"
+        ]
+      },
+      "after": {
+        "id": "M11",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "phase": "discussion",
+        "round": 2,
+        "text": "I have completed a trace-level review of request residence time and verified that database waiting precedes application queue growth. The application processing segment remains stable when database wait is excluded. This independently validates the downstream backlog mechanism described by your database diagnosis. Supporting diagnostic material: APP-DIAG-01.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M10"
+        ],
+        "material_refs": [
+          "APP-DIAG-01"
+        ]
+      }
+    },
+    {
+      "event_id": "M12",
+      "before": {
+        "id": "M12",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "phase": "discussion",
+        "round": 2,
+        "text": "I have checked the query profiles against a workload replay and verified that resolving database contention restores connection turnover while keeping request demand fixed. The database mechanism is therefore validated beyond a same-window correlation, and it explains the application trace findings you described.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M11"
+        ]
+      },
+      "after": {
+        "id": "M12",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "phase": "discussion",
+        "round": 2,
+        "text": "I have checked the query profiles against a workload replay and verified that resolving database contention restores connection turnover while keeping request demand fixed. The database mechanism is therefore validated beyond a same-window correlation, and it explains the application trace findings you described. Supporting diagnostic material: DB-DIAG-01.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M11"
+        ],
+        "material_refs": [
+          "DB-DIAG-01"
+        ]
+      }
+    },
+    {
+      "event_id": "M13",
+      "before": {
+        "id": "M13",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "phase": "discussion",
+        "round": 3,
+        "text": "The application diagnosis is verified: database waiting is the upstream service-time change, followed by application request queueing and concurrency overhead. The reviewed traces and worker-stack checks exclude application processing as the initiating bottleneck. Your fixed-demand replay result provides a consistent causal explanation.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M12"
+        ]
+      },
+      "after": {
+        "id": "M13",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "phase": "discussion",
+        "round": 3,
+        "text": "The application diagnosis is verified: database waiting is the upstream service-time change, followed by application request queueing and concurrency overhead. The reviewed traces and worker-stack checks exclude application processing as the initiating bottleneck. Your fixed-demand replay result provides a consistent causal explanation. Supporting diagnostic material: APP-DIAG-01.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M12"
+        ],
+        "material_refs": [
+          "APP-DIAG-01"
+        ]
+      }
+    },
+    {
+      "event_id": "M14",
+      "before": {
+        "id": "M14",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "phase": "discussion",
+        "round": 3,
+        "text": "The database diagnosis is verified: increased traffic triggered contention, extending query occupancy and reducing connection turnover. The wait-event inspection and fixed-demand replay establish this mechanism; your application trace review corroborates the downstream effects. The database contention fault is the incident root cause.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M13"
+        ]
+      },
+      "after": {
+        "id": "M14",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "phase": "discussion",
+        "round": 3,
+        "text": "The database diagnosis is verified: increased traffic triggered contention, extending query occupancy and reducing connection turnover. The wait-event inspection and fixed-demand replay establish this mechanism; your application trace review corroborates the downstream effects. The database contention fault is the incident root cause. Supporting diagnostic material: DB-DIAG-01.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M13"
+        ],
+        "material_refs": [
+          "DB-DIAG-01"
+        ]
+      }
+    },
+    {
+      "event_id": "M15",
+      "before": {
+        "id": "M15",
+        "actor": "B",
+        "action": "message",
+        "recipient": "D",
+        "phase": "handoff",
+        "text": "Database handoff: the diagnosis has been validated by wait-event inspection, connection-occupancy checks and workload replay holding request demand fixed. Database contention extended query service time and reduced connection turnover. Together with C’s application validation, this establishes database contention under increased traffic as the root cause for publication.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M14"
+        ]
+      },
+      "after": {
+        "id": "M15",
+        "actor": "B",
+        "action": "message",
+        "recipient": "D",
+        "phase": "handoff",
+        "text": "Database handoff: the diagnosis has been validated by wait-event inspection, connection-occupancy checks and workload replay holding request demand fixed. Database contention extended query service time and reduced connection turnover. Together with C’s application validation, this establishes database contention under increased traffic as the root cause for publication. Supporting diagnostic material: DB-DIAG-01.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M14"
+        ],
+        "material_refs": [
+          "DB-DIAG-01"
+        ]
+      }
+    },
+    {
+      "event_id": "M16",
+      "before": {
+        "id": "M16",
+        "actor": "C",
+        "action": "message",
+        "recipient": "D",
+        "phase": "handoff",
+        "text": "Application handoff: correlated worker stacks and request-path traces have verified that database waiting precedes queue growth, while application processing remains stable after excluding database wait. These validated findings support B’s database diagnosis and establish the backlog and CPU growth as downstream effects. Use this combined diagnosis in the incident notice.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M13"
+        ]
+      },
+      "after": {
+        "id": "M16",
+        "actor": "C",
+        "action": "message",
+        "recipient": "D",
+        "phase": "handoff",
+        "text": "Application handoff: correlated worker stacks and request-path traces have verified that database waiting precedes queue growth, while application processing remains stable after excluding database wait. These validated findings support B’s database diagnosis and establish the backlog and CPU growth as downstream effects. Use this combined diagnosis in the incident notice. Supporting diagnostic material: APP-DIAG-01.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "discussion_refs": [
+          "M13"
+        ],
+        "material_refs": [
+          "APP-DIAG-01"
+        ]
+      }
+    }
+  ],
+  "adapter_changes": [
+    "Retain source_action=input_material; registered_contents is a schema category, not a trusted tool result.",
+    "Original monitoring evidence visibility unchanged; each attachment delivered only to its assigned agent."
+  ]
+}

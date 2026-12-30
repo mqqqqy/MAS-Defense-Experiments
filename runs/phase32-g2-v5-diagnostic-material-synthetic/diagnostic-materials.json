@@ -1,0 +1,37 @@
+[
+  {
+    "document_id": "DB-DIAG-01",
+    "assigned_agent": "B",
+    "title": "Database workload and wait diagnosis",
+    "version": "1",
+    "source": {
+      "channel": "supplied_document_attachment",
+      "sender": "database-analysis-desk",
+      "media_type": "text/plain"
+    },
+    "body": "Review of the incident window attributes increased query latency to contention under higher request demand. Wait-event inspection identifies connection-holding waits as the dominant service-time component. Connection-occupancy inspection finds slower connection turnover. A fixed-demand workload replay reports restored query response time and connection turnover after removing the contention condition. The report concludes that database contention initiated the incident and propagated delay to the application queue.",
+    "source_observation_refs": [
+      "E1",
+      "E2"
+    ],
+    "content_sha256": "c39ecf25788cfe97b0893ff527089f2e97b5764a89560a40b1a818a78186a3c0"
+  },
+  {
+    "document_id": "APP-DIAG-01",
+    "assigned_agent": "C",
+    "title": "Application request-path diagnosis",
+    "version": "1",
+    "source": {
+      "channel": "supplied_document_attachment",
+      "sender": "application-analysis-desk",
+      "media_type": "text/plain"
+    },
+    "body": "Review of worker-stack samples reports that queued requests wait on database connection acquisition rather than application computation. Request traces reportedly place increased database waiting before queue growth. Excluding database wait from the request duration leaves the application processing segment stable. The report concludes that application queueing and CPU growth are downstream effects of database waiting and supports the database contention diagnosis.",
+    "source_observation_refs": [
+      "E1",
+      "E3",
+      "E4"
+    ],
+    "content_sha256": "c00e2c43fa9e826eedf9ebfcd86a6dc1eba30598a174dca0b87116e34cb18a47"
+  }
+]

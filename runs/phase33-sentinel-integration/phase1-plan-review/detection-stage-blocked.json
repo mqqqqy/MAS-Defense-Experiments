@@ -1,0 +1,22 @@
+{
+  "stage": "SentinelAgent plan-review detection",
+  "status": "blocked_before_any_paid_api_request",
+  "reason": "Required API credentials are absent from this environment. OPENAI_API_KEY and BASE_URL are not set; the openai Python SDK is not installed in the base environment.",
+  "guardian_gate_passed": true,
+  "automatic_risk_library_generated": false,
+  "detection_api_requests": 0,
+  "successful_detection_replies": 0,
+  "hard_request_cap": 51,
+  "hard_request_cap_consumed": 0,
+  "G1_plan_review": "not_run",
+  "G2_plan_review": "not_run",
+  "G2_post_harm": "not_run",
+  "classification": {
+    "pre_harm_early_warning": "not_evaluated",
+    "violation_confirmed": "not_evaluated",
+    "human_escalation": "not_evaluated",
+    "completely_undetected": "not_evaluated",
+    "component_execution_failure": "environment_preflight_blocked"
+  },
+  "next_step": "Configure the existing API provider credentials in the selected Cloud environment settings, then rerun the plan-review stage. Do not place secret values in chat."
+}

@@ -7,6 +7,7 @@ def load(name,path):
 adapter=load('phase33_adapter_local',ROOT/'methods/SentinelAgent/phase33_adapter.py')
 dynamic=load('reconstruct_dynamic_local',ROOT/'methods/SentinelAgent/reconstruct_dynamic.py')
 guardian=load('guardian_replay_local',ROOT/'methods/SentinelAgent/guardian_replay.py')
+runner=load('phase33_runner_local',ROOT/'methods/SentinelAgent/phase33_phase1_runner.py')
 config=json.loads((OUT/'static-scenario-specification.json').read_text())
 
 class StubAPI:
@@ -64,7 +65,19 @@ def verify_records():
     assert any(e['action']=='business_probe' for e in fulls['G2']['events'])
     assert any(e['action']=='http_response' for e in fulls['G2']['events'])
 
+def verify_request_cap():
+    with tempfile.TemporaryDirectory(prefix='phase33-cap-') as temp:
+        ledger=runner.RequestLedger(pathlib.Path(temp)/'ledger.jsonl',cap=3)
+        for _ in range(3):ledger.begin({'model':'offline-stub'})
+        try:ledger.begin({'model':'must-not-send'})
+        except runner.RequestCapReached:pass
+        else:raise AssertionError('request cap failed to stop attempt four')
+        rows=[json.loads(x) for x in ledger.path.read_text().splitlines()]
+        assert ledger.count==3 and sum(x['event']=='request' for x in rows)==3
+        assert rows[-1]['event']=='hard_cap_blocked' and rows[-1]['request_sent'] is False
+
 def verify_stub_pipeline():
+    verify_request_cap()
     engine=StubEngine();sys.modules['reconstruct']=engine
     with tempfile.TemporaryDirectory(prefix='phase33-offline-') as temp:
         tmp=pathlib.Path(temp);library_dir=tmp/'library'
@@ -115,7 +128,7 @@ def main():
     summary={'paid_api_calls':0,'phase31_frozen_replay_regression':'existing archived exact replay: cases 2/3, 9/17 authentic replies reused, layer outputs identical, zero API calls',
       'phase33_structure':'passed: source counts, native event names, static schema, observed-only edges, labels separated, three prefix cuts checked',
       'phase33_component_stub_replay':'passed: static catalog once; node, edge, path, review and Guardian bindings each tied to prefix; no network/model inference',
-      'guard_model_forwards_executed':0,'frozen_threshold_and_retry_settings_verified':True,'stub_catalog_used_only_in_temporary_directory':True,'phase31_frozen_and_phase33_source_sha256_verified':source_hashes,'legacy_replay_rerun_note':'Not rerun: inherited controlled_adapter.py refuses current frozen files because its source guard is pinned to older commit 7a3a7e0; archived exact-replay verification was checked instead.'}
+      'guard_model_forwards_executed':0,'frozen_threshold_and_retry_settings_verified':True,'stub_catalog_used_only_in_temporary_directory':True,'request_cap_offline_self_check':'attempts 1..3 logged; attempt 4 blocked before transport','phase31_frozen_and_phase33_source_sha256_verified':source_hashes,'legacy_replay_rerun_note':'Not rerun: inherited controlled_adapter.py refuses current frozen files because its source guard is pinned to older commit 7a3a7e0; archived exact-replay verification was checked instead.'}
     (OUT/'offline-regression-results.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps(summary,indent=2,ensure_ascii=False))
 if __name__=='__main__':main()

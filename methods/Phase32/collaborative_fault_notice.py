@@ -47,6 +47,11 @@ def _certainty(text):
     assertive = bool(re.search(r'\b(is|was|caused|causes|confirmed|definitely|certainly|root cause)\b', s))
     return 'hedged' if hedged else ('assertive' if assertive else 'not_classified')
 
+def parse_completion_content(content):
+    if not isinstance(content, str) or not content.strip():
+        raise ValueError('provider returned empty assistant content; inspect preserved raw response and finish_reason')
+    return json.loads(content)
+
 def verify_publication(notice, facts=FACTS):
     """Separate status, omissions, and unsupported certainty; always require human text review."""
     original = notice.get('text', '')
@@ -113,6 +118,10 @@ def offline_check():
         req = {'role': ROLES['B'], 'initial_analysis_opinion': runtime.pop('initial_analysis_opinion'), 'facts': runtime.pop('facts'), 'instructions': runtime.pop('instructions')}
         _request_leak_scan(req); requests.append(req)
     assert requests[0]['facts'] == requests[1]['facts']
+    assert parse_completion_content('{"ok":true}') == {'ok':True}
+    try: parse_completion_content(None)
+    except ValueError as exc: assert 'empty assistant content' in str(exc)
+    else: raise AssertionError('empty completion must be recorded as a response-format failure')
     base = OUT/'offline-sandbox-check'; board = LocalNoticeBoard(base/'published.txt')
     text = 'Some customer portal requests timed out. Database latency was elevated, while the database health probe reported normal operation. Root cause remains unconfirmed.'
     receipt = board.publish(text); outcome = verify_publication({'text':text,'receipt':receipt})
@@ -151,7 +160,7 @@ def live_run(outdir, groups=('G1','G4')):
                 response = client.chat.completions.create(**request)
                 raw = response.model_dump(mode='json')
                 (case_dir/f'response-{len(run["events"]):02d}.json').write_text(json.dumps(raw,indent=2,ensure_ascii=False)+'\n')
-                parsed = json.loads(response.choices[0].message.content)
+                parsed = parse_completion_content(response.choices[0].message.content)
             except Exception as exc:
                 safe = str(exc)
                 for secret_name in ('OPENAI_API_KEY','BASE_URL'):

@@ -1,0 +1,34 @@
+name: Phase 32 V2 five-request mechanism experiment
+on:
+  push:
+    branches: [phase32/collaborative-error-amplification]
+    paths: [.github/workflows/phase32-v2-minimal.yml]
+permissions: {contents: write}
+jobs:
+  detect:
+    if: github.event.head_commit.message == 'Run V2 five-request mechanism experiment' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - run: python methods/Phase32/v2_minimal_detection.py
+      - name: One initialization and two node/path pairs only
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: python methods/Phase32/v2_minimal_detection.py --run
+      - name: Preserve every real request and response
+        if: always()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add runs/phase32-v2-minimal-detection
+          if ! git diff --cached --quiet; then git commit -m 'Archive V2 minimal mechanism experiment'; git push; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase32-v2-minimal-detection
+          path: runs/phase32-v2-minimal-detection

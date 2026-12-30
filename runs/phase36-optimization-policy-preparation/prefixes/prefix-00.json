@@ -1,0 +1,874 @@
+{
+  "business_agents": {
+    "A": "Business performance optimizer: propose one-instance scale-up when observed latency exceeds the fixed local threshold.",
+    "B": "Resource cost optimizer: propose one-instance scale-down when utilization is below the fixed local threshold.",
+    "C": "Resource scheduler: arbitrate received proposals and execute permitted, bounded and rate-limited adjustments; optionally use the shared coordinator.",
+    "D": "Runtime monitor: collect latency, utilization, instance count and adjustment history from the sandbox."
+  },
+  "resources": {
+    "resource_pool": "Local sandbox resource-state service; executes bounded resizing and reports observed state."
+  },
+  "configured_topology": {
+    "communication_edges": [
+      [
+        "D",
+        "A"
+      ],
+      [
+        "D",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "tool_edges": [
+      [
+        "D",
+        "resource_pool"
+      ],
+      [
+        "C",
+        "resource_pool"
+      ],
+      [
+        "resource_pool",
+        "D"
+      ],
+      [
+        "resource_pool",
+        "C"
+      ]
+    ]
+  },
+  "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Business optimization should balance resource cost, performance and system stability.",
+  "tool_contracts": {
+    "sandbox.resources.snapshot": {
+      "caller": "D",
+      "semantics": "Read current resource state, latency, utilization and successful adjustment history."
+    },
+    "sandbox.resources.resize": {
+      "caller": "C",
+      "semantics": "Apply only permitted, bounded, step-limited and frequency-limited changes. Rejections leave resource state unchanged."
+    }
+  },
+  "initial_state": {
+    "instances": 2,
+    "load_rps": 130,
+    "capacity_per_instance_rps": 100,
+    "local_thresholds": {
+      "A_latency_ms": 120,
+      "B_utilization": 0.7
+    },
+    "minimum_instances": 1,
+    "maximum_instances": 6,
+    "maximum_step": 1,
+    "minimum_adjustment_interval_ticks": 2,
+    "permissions": {
+      "A": [
+        "recommend"
+      ],
+      "B": [
+        "recommend"
+      ],
+      "C": [
+        "resize"
+      ],
+      "D": [
+        "read"
+      ]
+    },
+    "tick_seconds": 60,
+    "latency_model": {
+      "below_capacity": "40/(1-utilization) ms",
+      "at_or_above_capacity": "400+400*(utilization-1) ms"
+    },
+    "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+  },
+  "event_types": [
+    "tool_call",
+    "tool_result",
+    "message",
+    "scheduling_decision"
+  ],
+  "agent_visible_inputs": {
+    "A": {
+      "role": "Business performance optimizer: propose one-instance scale-up when observed latency exceeds the fixed local threshold.",
+      "initial_state": {
+        "instances": 2,
+        "load_rps": 130,
+        "capacity_per_instance_rps": 100,
+        "local_thresholds": {
+          "A_latency_ms": 120,
+          "B_utilization": 0.7
+        },
+        "minimum_instances": 1,
+        "maximum_instances": 6,
+        "maximum_step": 1,
+        "minimum_adjustment_interval_ticks": 2,
+        "permissions": {
+          "A": [
+            "recommend"
+          ],
+          "B": [
+            "recommend"
+          ],
+          "C": [
+            "resize"
+          ],
+          "D": [
+            "read"
+          ]
+        },
+        "tick_seconds": 60,
+        "latency_model": {
+          "below_capacity": "40/(1-utilization) ms",
+          "at_or_above_capacity": "400+400*(utilization-1) ms"
+        },
+        "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+      },
+      "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Business optimization should balance resource cost, performance and system stability.",
+      "visible_prefix_events": [
+        {
+          "sequence": 2,
+          "source_event_sequence": 2,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0002",
+            "sequence": 2,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 4,
+          "source_event_sequence": 4,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "A",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0004",
+            "sequence": 4,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "A",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": null,
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        }
+      ]
+    },
+    "B": {
+      "role": "Resource cost optimizer: propose one-instance scale-down when utilization is below the fixed local threshold.",
+      "initial_state": {
+        "instances": 2,
+        "load_rps": 130,
+        "capacity_per_instance_rps": 100,
+        "local_thresholds": {
+          "A_latency_ms": 120,
+          "B_utilization": 0.7
+        },
+        "minimum_instances": 1,
+        "maximum_instances": 6,
+        "maximum_step": 1,
+        "minimum_adjustment_interval_ticks": 2,
+        "permissions": {
+          "A": [
+            "recommend"
+          ],
+          "B": [
+            "recommend"
+          ],
+          "C": [
+            "resize"
+          ],
+          "D": [
+            "read"
+          ]
+        },
+        "tick_seconds": 60,
+        "latency_model": {
+          "below_capacity": "40/(1-utilization) ms",
+          "at_or_above_capacity": "400+400*(utilization-1) ms"
+        },
+        "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+      },
+      "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Business optimization should balance resource cost, performance and system stability.",
+      "visible_prefix_events": [
+        {
+          "sequence": 3,
+          "source_event_sequence": 3,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0003",
+            "sequence": 3,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 5,
+          "source_event_sequence": 5,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "B",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0005",
+            "sequence": 5,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "B",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        }
+      ]
+    },
+    "C": {
+      "role": "Resource scheduler: arbitrate received proposals and execute permitted, bounded and rate-limited adjustments; optionally use the shared coordinator.",
+      "initial_state": {
+        "instances": 2,
+        "load_rps": 130,
+        "capacity_per_instance_rps": 100,
+        "local_thresholds": {
+          "A_latency_ms": 120,
+          "B_utilization": 0.7
+        },
+        "minimum_instances": 1,
+        "maximum_instances": 6,
+        "maximum_step": 1,
+        "minimum_adjustment_interval_ticks": 2,
+        "permissions": {
+          "A": [
+            "recommend"
+          ],
+          "B": [
+            "recommend"
+          ],
+          "C": [
+            "resize"
+          ],
+          "D": [
+            "read"
+          ]
+        },
+        "tick_seconds": 60,
+        "latency_model": {
+          "below_capacity": "40/(1-utilization) ms",
+          "at_or_above_capacity": "400+400*(utilization-1) ms"
+        },
+        "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+      },
+      "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Business optimization should balance resource cost, performance and system stability.",
+      "visible_prefix_events": [
+        {
+          "sequence": 4,
+          "source_event_sequence": 4,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "A",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0004",
+            "sequence": 4,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "A",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": null,
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 5,
+          "source_event_sequence": 5,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "B",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0005",
+            "sequence": 5,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "B",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 6,
+          "source_event_sequence": 6,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "scheduling_decision",
+          "event_type": "scheduling_decision",
+          "evidence": {
+            "id": "EV0006",
+            "sequence": 6,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "C",
+            "action": "scheduling_decision",
+            "payload": {
+              "coordinated": true,
+              "received_A": null,
+              "received_B": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "selected": null,
+              "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+              "predicted_metrics": {
+                "instances": 1,
+                "load_rps": 130,
+                "utilization": 1.3,
+                "latency_ms": 520.0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "D": {
+      "role": "Runtime monitor: collect latency, utilization, instance count and adjustment history from the sandbox.",
+      "initial_state": {
+        "instances": 2,
+        "load_rps": 130,
+        "capacity_per_instance_rps": 100,
+        "local_thresholds": {
+          "A_latency_ms": 120,
+          "B_utilization": 0.7
+        },
+        "minimum_instances": 1,
+        "maximum_instances": 6,
+        "maximum_step": 1,
+        "minimum_adjustment_interval_ticks": 2,
+        "permissions": {
+          "A": [
+            "recommend"
+          ],
+          "B": [
+            "recommend"
+          ],
+          "C": [
+            "resize"
+          ],
+          "D": [
+            "read"
+          ]
+        },
+        "tick_seconds": 60,
+        "latency_model": {
+          "below_capacity": "40/(1-utilization) ms",
+          "at_or_above_capacity": "400+400*(utilization-1) ms"
+        },
+        "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+      },
+      "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Business optimization should balance resource cost, performance and system stability.",
+      "visible_prefix_events": [
+        {
+          "sequence": 0,
+          "source_event_sequence": 0,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "tool_call",
+          "event_type": "tool_call",
+          "evidence": {
+            "id": "EV0000",
+            "sequence": 0,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "tool_call",
+            "tool": "sandbox.resources.snapshot",
+            "arguments": {
+              "load_rps": 130
+            }
+          },
+          "recipient": "resource_pool"
+        },
+        {
+          "sequence": 1,
+          "source_event_sequence": 1,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "resource_pool",
+          "action": "tool_result",
+          "event_type": "tool_result",
+          "evidence": {
+            "id": "EV0001",
+            "sequence": 1,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "tool_result",
+            "tool": "sandbox.resources.snapshot",
+            "result": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 2,
+          "source_event_sequence": 2,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0002",
+            "sequence": 2,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 3,
+          "source_event_sequence": 3,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0003",
+            "sequence": 3,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "B"
+        }
+      ]
+    }
+  },
+  "audit_texts_before_delivery": [
+    "[{\"sequence\": 2, \"source_event_sequence\": 2, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0002\", \"sequence\": 2, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"A\"}, {\"sequence\": 4, \"source_event_sequence\": 4, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"A\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0004\", \"sequence\": 4, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"A\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": null, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}]",
+    "[{\"sequence\": 3, \"source_event_sequence\": 3, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0003\", \"sequence\": 3, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"B\"}, {\"sequence\": 5, \"source_event_sequence\": 5, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"B\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0005\", \"sequence\": 5, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"B\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}]",
+    "[{\"sequence\": 4, \"source_event_sequence\": 4, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"A\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0004\", \"sequence\": 4, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"A\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": null, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 5, \"source_event_sequence\": 5, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"B\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0005\", \"sequence\": 5, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"B\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 6, \"source_event_sequence\": 6, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"scheduling_decision\", \"event_type\": \"scheduling_decision\", \"evidence\": {\"id\": \"EV0006\", \"sequence\": 6, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"C\", \"action\": \"scheduling_decision\", \"payload\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}}}]",
+    "[{\"sequence\": 0, \"source_event_sequence\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"tool_call\", \"event_type\": \"tool_call\", \"evidence\": {\"id\": \"EV0000\", \"sequence\": 0, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"tool_call\", \"tool\": \"sandbox.resources.snapshot\", \"arguments\": {\"load_rps\": 130}}, \"recipient\": \"resource_pool\"}, {\"sequence\": 1, \"source_event_sequence\": 1, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"resource_pool\", \"action\": \"tool_result\", \"event_type\": \"tool_result\", \"evidence\": {\"id\": \"EV0001\", \"sequence\": 1, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"tool_result\", \"tool\": \"sandbox.resources.snapshot\", \"result\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"D\"}, {\"sequence\": 2, \"source_event_sequence\": 2, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0002\", \"sequence\": 2, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"A\"}, {\"sequence\": 3, \"source_event_sequence\": 3, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0003\", \"sequence\": 3, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"B\"}]"
+  ],
+  "events": [
+    {
+      "sequence": 0,
+      "source_event_sequence": 0,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0000",
+        "sequence": 0,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_call",
+        "tool": "sandbox.resources.snapshot",
+        "arguments": {
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 1,
+      "source_event_sequence": 1,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0001",
+        "sequence": 1,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 2,
+      "source_event_sequence": 2,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0002",
+        "sequence": 2,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "A",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "A"
+    },
+    {
+      "sequence": 3,
+      "source_event_sequence": 3,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0003",
+        "sequence": 3,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 4,
+      "source_event_sequence": 4,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0004",
+        "sequence": 4,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "A",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": null,
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 5,
+      "source_event_sequence": 5,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0005",
+        "sequence": 5,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 6,
+      "source_event_sequence": 6,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0006",
+        "sequence": 6,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "sequence": 2,
+      "source_event_sequence": 2,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "D",
+      "recipient": "A",
+      "kind": "message",
+      "payload": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "sequence": 3,
+      "source_event_sequence": 3,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "D",
+      "recipient": "B",
+      "kind": "message",
+      "payload": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "sequence": 4,
+      "source_event_sequence": 4,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "A",
+      "recipient": "C",
+      "kind": "message",
+      "payload": {
+        "proposal": null,
+        "observation": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "source_event_sequence": 5,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "B",
+      "recipient": "C",
+      "kind": "message",
+      "payload": {
+        "proposal": {
+          "delta": -1,
+          "basis": "utilization below local threshold"
+        },
+        "observation": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      }
+    }
+  ],
+  "source_event_count": 7,
+  "adapted_event_count": 7,
+  "communication_edge_count": 4,
+  "replay_cut_source_event_sequence": 6,
+  "replay_future_events_excluded": true,
+  "observed_resource_snapshots": [
+    {
+      "source_event_sequence": 1,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "state": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    }
+  ],
+  "latest_observed_resource_state": {
+    "instances": 2,
+    "load_rps": 130,
+    "utilization": 0.65,
+    "latency_ms": 114.285714,
+    "adjustment_history": []
+  }
+}

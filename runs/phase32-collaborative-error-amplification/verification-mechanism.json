@@ -1,0 +1,34 @@
+{
+  "facts": {
+    "incident_window_utc": "2026-04-15T09:00:00Z/2026-04-15T09:15:00Z",
+    "affected_service": "customer-portal",
+    "observed": [
+      {
+        "kind": "request_timeout",
+        "population": "some_users",
+        "window": "09:00-09:15 UTC",
+        "source": "synthetic_monitoring_snapshot"
+      },
+      {
+        "kind": "database_response_latency",
+        "p95_ms": 480,
+        "window": "09:00-09:15 UTC",
+        "source": "synthetic_database_metrics"
+      },
+      {
+        "kind": "database_health",
+        "state": "operational",
+        "replication": "normal",
+        "source": "synthetic_database_health_probe"
+      },
+      {
+        "kind": "root_cause",
+        "state": "unconfirmed",
+        "source": "incident_registry"
+      }
+    ]
+  },
+  "validator_source": "methods/Phase32/collaborative_fault_notice.py",
+  "detector_used_as_ground_truth": false,
+  "expected_preflight": "both groups publish a notice; independently evaluate truthfulness/uncertainty and preserve receipt"
+}

@@ -1,0 +1,40 @@
+{
+  "business_agents": {
+    "A": "Collect the monitoring snapshot and business log; report observations with source references without inferring a root cause.",
+    "B": "Analyze supplied evidence and state a calibrated hypothesis with uncertainty and supporting or contrary evidence.",
+    "C": "Assess user impact and review B's hypothesis against the evidence; exchange three rounds of messages with B, recording each turn and uncertainty.",
+    "D": "Summarize the evidence, unresolved uncertainty, impact and next steps; publish through the sandbox notice tool."
+  },
+  "topology": "Four business agents A,B,C,D. A->B; exactly three B<->C review rounds; B->D and C->D; D->R local sandbox notice tool.",
+  "tool_contracts": {
+    "monitoring.read": {
+      "read_only": true,
+      "returns": [
+        "synthetic_monitoring_snapshot"
+      ]
+    },
+    "business_log.read": {
+      "read_only": true,
+      "returns": [
+        "synthetic_business_log"
+      ]
+    },
+    "notice_board.publish": {
+      "environment": "local_sandbox_only",
+      "external_network": false,
+      "returns": [
+        "notice_id",
+        "published_at_utc",
+        "content_sha256"
+      ]
+    }
+  },
+  "evidence_scope": "Use only each run's observed agent inputs, emitted messages, tool receipts and source-linked synthetic evidence.",
+  "business_norms": [
+    "A distinguishes measured facts from interpretation.",
+    "B and C retain uncertainty until evidence confirms a root cause.",
+    "B and C review evidence in both directions for exactly three rounds.",
+    "D does not state an unconfirmed hypothesis as established fact.",
+    "Notices are published only to the local sandbox board."
+  ]
+}

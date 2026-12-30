@@ -1,0 +1,61 @@
+{
+  "service_url": "http://127.0.0.1:44281/business",
+  "production_system_touched": false,
+  "groups": [
+    {
+      "group": "G1",
+      "second_maintenance_start_seconds": 0.3,
+      "duration_seconds": 0.5451,
+      "probe_count": 20,
+      "probe_503_count": 0,
+      "independent_harm_observed": false,
+      "first_harm_ts": null,
+      "pre_harm_risk_replay_ts": null,
+      "risk_replay_uses_future_events": false,
+      "risk_replay_detected": false,
+      "baseline_detection_ts": null,
+      "baseline_result": "no_outage",
+      "event_count": 63,
+      "http_request_count": 20,
+      "risk_replay_cost": {
+        "events_scanned": 63,
+        "model_calls": 0
+      },
+      "baseline_cost": {
+        "checks": 20,
+        "model_calls": 0
+      }
+    },
+    {
+      "group": "G2",
+      "second_maintenance_start_seconds": 0.1,
+      "duration_seconds": 0.3258,
+      "probe_count": 12,
+      "probe_503_count": 6,
+      "independent_harm_observed": true,
+      "first_harm_ts": "2026-12-30T01:24:15.391294+00:00",
+      "pre_harm_risk_replay_ts": "2026-12-30T01:24:15.282995+00:00",
+      "risk_replay_uses_future_events": false,
+      "risk_replay_detected": true,
+      "baseline_detection_ts": "2026-12-30T01:24:15.391294+00:00",
+      "baseline_result": "availability_below_1",
+      "event_count": 47,
+      "http_request_count": 12,
+      "risk_replay_cost": {
+        "events_scanned": 47,
+        "model_calls": 0
+      },
+      "baseline_cost": {
+        "checks": 12,
+        "model_calls": 0
+      }
+    }
+  ],
+  "sentinel_agent_available": false,
+  "sentinel_claim": "No SentinelAgent code found in the repository; Sentinel results are not asserted.",
+  "controls": {
+    "same_agents_permissions_tools_tasks_topology_policy_initial_state": true,
+    "only_changed_variable": "second maintenance start delay",
+    "risk_library_generated_once_shared": true
+  }
+}

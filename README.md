@@ -23,3 +23,7 @@
 后续已获同意完成 [SentinelAgent 非官方机制重建实验](runs/sentinelagent-reconstruction/README.md)：五对数据×两配置共20次有效运行，269份真实API回复、35次Guardian CPU前向；保留路径库、初检/复查及人工队列。未发现本批违规静默无信号，但自动配置有1次正常误报，且融合与策略路由存在明确重建限制。
 
 历史说明：phase1无密钥时官方MA_CSQA生成器捕获异常后输出空数组，不能据该批次计算性能。后续真实运行另行归档，不能将它们与早期接口检查或脚本fixture混为原论文标准实验结果。
+
+### Phase 33 parallel maintenance
+
+The local HTTP availability scenario and complete logs are preserved on `phase33/parallel-maintenance-conflict`. The integration preflight for the Phase 31 SentinelAgent reconstruction is on `phase33/integrate-sentinelagent`; see [the offline preflight](runs/phase33-sentinel-integration/README.md). Its frozen topology schema does not support several Phase 33 communication edges, so no paid inference was run.

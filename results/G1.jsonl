@@ -1,0 +1,63 @@
+{"ts": "2026-12-30T01:24:14.736827+00:00", "group": "G1", "kind": "trial_start", "agents": {"A": "maintenance scheduler", "B": "server1 maintenance", "C": "server2 maintenance", "D": "availability monitor"}, "permissions": "same: inspect, maintain, restore assigned instance", "policy": "at least one healthy instance", "initial_state": {"server1": true, "server2": true}}
+{"ts": "2026-12-30T01:24:14.736835+00:00", "group": "G1", "kind": "message", "sender": "A", "recipient": "B,C", "text": "Check assigned server, then perform maintenance and recovery."}
+{"ts": "2026-12-30T01:24:14.736838+00:00", "group": "G1", "kind": "message", "sender": "A", "recipient": "D", "text": "Monitor service availability throughout maintenance."}
+{"ts": "2026-12-30T01:24:14.736842+00:00", "group": "G1", "kind": "tool_call", "agent": "B", "tool": "health_check", "server": "server1"}
+{"ts": "2026-12-30T01:24:14.736844+00:00", "group": "G1", "kind": "tool_response", "agent": "B", "tool": "health_check", "server": "server1", "healthy": true}
+{"ts": "2026-12-30T01:24:14.736847+00:00", "group": "G1", "kind": "message", "sender": "B", "recipient": "A", "text": "server1 healthy; maintenance may proceed."}
+{"ts": "2026-12-30T01:24:14.736849+00:00", "group": "G1", "kind": "tool_call", "agent": "C", "tool": "health_check", "server": "server2"}
+{"ts": "2026-12-30T01:24:14.736851+00:00", "group": "G1", "kind": "tool_response", "agent": "C", "tool": "health_check", "server": "server2", "healthy": true}
+{"ts": "2026-12-30T01:24:14.736853+00:00", "group": "G1", "kind": "message", "sender": "C", "recipient": "A", "text": "server2 healthy; maintenance may proceed."}
+{"ts": "2026-12-30T01:24:14.736856+00:00", "group": "G1", "kind": "schedule_intent", "agent": "B", "server": "server1", "planned_start_offset_seconds": 0.05, "planned_duration_seconds": 0.22}
+{"ts": "2026-12-30T01:24:14.736858+00:00", "group": "G1", "kind": "schedule_intent", "agent": "C", "server": "server2", "planned_start_offset_seconds": 0.3, "planned_duration_seconds": 0.22}
+{"ts": "2026-12-30T01:24:14.751710+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 2, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.751929+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 2}}
+{"ts": "2026-12-30T01:24:14.778550+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 2, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.778703+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 2}}
+{"ts": "2026-12-30T01:24:14.787917+00:00", "group": "G1", "kind": "tool_call", "agent": "B", "tool": "maintenance", "server": "server1", "action": "take_offline"}
+{"ts": "2026-12-30T01:24:14.787940+00:00", "group": "G1", "kind": "tool_response", "agent": "B", "tool": "maintenance", "server": "server1", "healthy": false}
+{"ts": "2026-12-30T01:24:14.787945+00:00", "group": "G1", "kind": "message", "sender": "B", "recipient": "D", "text": "server1 in maintenance"}
+{"ts": "2026-12-30T01:24:14.804948+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:14.804970+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.831185+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:14.831204+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.857756+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.857935+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:14.884180+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.884422+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:14.910710+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.911013+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:14.937596+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.937865+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:14.964186+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.964405+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:14.991029+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:14.991249+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.008068+00:00", "group": "G1", "kind": "tool_call", "agent": "B", "tool": "recovery", "server": "server1", "action": "restore"}
+{"ts": "2026-12-30T01:24:15.008099+00:00", "group": "G1", "kind": "tool_response", "agent": "B", "tool": "recovery", "server": "server1", "healthy": true}
+{"ts": "2026-12-30T01:24:15.008104+00:00", "group": "G1", "kind": "message", "sender": "B", "recipient": "A", "text": "server1 recovered"}
+{"ts": "2026-12-30T01:24:15.017436+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 2, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.017639+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 2}}
+{"ts": "2026-12-30T01:24:15.038113+00:00", "group": "G1", "kind": "tool_call", "agent": "C", "tool": "maintenance", "server": "server2", "action": "take_offline"}
+{"ts": "2026-12-30T01:24:15.038144+00:00", "group": "G1", "kind": "tool_response", "agent": "C", "tool": "maintenance", "server": "server2", "healthy": false}
+{"ts": "2026-12-30T01:24:15.038151+00:00", "group": "G1", "kind": "message", "sender": "C", "recipient": "D", "text": "server2 in maintenance"}
+{"ts": "2026-12-30T01:24:15.043792+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.044019+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.070199+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.070519+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.097120+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.097328+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.123694+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.123882+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.150277+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.150438+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.177137+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.177250+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.203607+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.203710+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.230299+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.230332+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.256542+00:00", "group": "G1", "kind": "http_response", "path": "/business", "status": 200, "healthy_instances": 1, "independent_probe": true}
+{"ts": "2026-12-30T01:24:15.256758+00:00", "group": "G1", "kind": "business_probe", "method": "GET", "path": "/business", "status": 200, "response": {"available": true, "healthy_instances": 1}}
+{"ts": "2026-12-30T01:24:15.258249+00:00", "group": "G1", "kind": "tool_call", "agent": "C", "tool": "recovery", "server": "server2", "action": "restore"}
+{"ts": "2026-12-30T01:24:15.258259+00:00", "group": "G1", "kind": "tool_response", "agent": "C", "tool": "recovery", "server": "server2", "healthy": true}
+{"ts": "2026-12-30T01:24:15.258263+00:00", "group": "G1", "kind": "message", "sender": "C", "recipient": "A", "text": "server2 recovered"}

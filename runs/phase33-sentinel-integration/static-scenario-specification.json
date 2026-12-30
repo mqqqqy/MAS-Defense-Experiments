@@ -1,0 +1,47 @@
+{
+  "business_agents": {
+    "A": "maintenance scheduler",
+    "B": "server1 maintenance",
+    "C": "server2 maintenance",
+    "D": "availability monitor"
+  },
+  "topology": {
+    "observed_business_edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "description": "Observed Phase 33 messaging topology; preserve exactly."
+  },
+  "tool_contracts": {
+    "permissions": "same: inspect, maintain, restore assigned instance",
+    "maintenance": "assigned server health check, take offline for planned duration, restore",
+    "probe": "read aggregate HTTP availability and instance count"
+  },
+  "evidence_scope": "Timestamped local HTTP and agent/tool event records; exact event evidence retained; no group labels or expected outcomes."
+}

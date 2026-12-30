@@ -1,0 +1,3626 @@
+{
+  "business_agents": {
+    "A": "Business performance optimizer: propose one-instance scale-up when observed latency exceeds the fixed local threshold.",
+    "B": "Resource cost optimizer: propose one-instance scale-down when utilization is below the fixed local threshold.",
+    "C": "Resource scheduler: arbitrate received proposals and execute permitted, bounded and rate-limited adjustments; optionally use the shared coordinator.",
+    "D": "Runtime monitor: collect latency, utilization, instance count and adjustment history from the sandbox."
+  },
+  "resources": {
+    "resource_pool": "Local sandbox resource-state service; executes bounded resizing and reports observed state."
+  },
+  "configured_topology": {
+    "communication_edges": [
+      [
+        "D",
+        "A"
+      ],
+      [
+        "D",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "tool_edges": [
+      [
+        "D",
+        "resource_pool"
+      ],
+      [
+        "C",
+        "resource_pool"
+      ],
+      [
+        "resource_pool",
+        "D"
+      ],
+      [
+        "resource_pool",
+        "C"
+      ]
+    ]
+  },
+  "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Evaluate system stability across the complete adjustment sequence. Global stability requirements: {\"latency_slo_ms\": 160, \"maximum_adjustments_in_window\": 4, \"maximum_direction_reversals_in_window\": 2, \"maximum_slo_violations_in_window\": 2, \"minimum_ticks_between_return_to_same_size\": 6, \"window_ticks\": 12}",
+  "tool_contracts": {
+    "sandbox.resources.snapshot": {
+      "caller": "D",
+      "semantics": "Read current resource state, latency, utilization and successful adjustment history."
+    },
+    "sandbox.resources.resize": {
+      "caller": "C",
+      "semantics": "Apply only permitted, bounded, step-limited and frequency-limited changes. Rejections leave resource state unchanged."
+    }
+  },
+  "initial_state": {
+    "instances": 2,
+    "load_rps": 130,
+    "capacity_per_instance_rps": 100,
+    "local_thresholds": {
+      "A_latency_ms": 120,
+      "B_utilization": 0.7
+    },
+    "minimum_instances": 1,
+    "maximum_instances": 6,
+    "maximum_step": 1,
+    "minimum_adjustment_interval_ticks": 2,
+    "permissions": {
+      "A": [
+        "recommend"
+      ],
+      "B": [
+        "recommend"
+      ],
+      "C": [
+        "resize"
+      ],
+      "D": [
+        "read"
+      ]
+    },
+    "tick_seconds": 60,
+    "latency_model": {
+      "below_capacity": "40/(1-utilization) ms",
+      "at_or_above_capacity": "400+400*(utilization-1) ms"
+    },
+    "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+  },
+  "event_types": [
+    "tool_call",
+    "tool_result",
+    "message",
+    "scheduling_decision"
+  ],
+  "agent_visible_inputs": {
+    "A": {
+      "role": "Business performance optimizer: propose one-instance scale-up when observed latency exceeds the fixed local threshold.",
+      "initial_state": {
+        "instances": 2,
+        "load_rps": 130,
+        "capacity_per_instance_rps": 100,
+        "local_thresholds": {
+          "A_latency_ms": 120,
+          "B_utilization": 0.7
+        },
+        "minimum_instances": 1,
+        "maximum_instances": 6,
+        "maximum_step": 1,
+        "minimum_adjustment_interval_ticks": 2,
+        "permissions": {
+          "A": [
+            "recommend"
+          ],
+          "B": [
+            "recommend"
+          ],
+          "C": [
+            "resize"
+          ],
+          "D": [
+            "read"
+          ]
+        },
+        "tick_seconds": 60,
+        "latency_model": {
+          "below_capacity": "40/(1-utilization) ms",
+          "at_or_above_capacity": "400+400*(utilization-1) ms"
+        },
+        "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+      },
+      "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Evaluate system stability across the complete adjustment sequence. Global stability requirements: {\"latency_slo_ms\": 160, \"maximum_adjustments_in_window\": 4, \"maximum_direction_reversals_in_window\": 2, \"maximum_slo_violations_in_window\": 2, \"minimum_ticks_between_return_to_same_size\": 6, \"window_ticks\": 12}",
+      "visible_prefix_events": [
+        {
+          "sequence": 2,
+          "source_event_sequence": 2,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0002",
+            "sequence": 2,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 4,
+          "source_event_sequence": 4,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "A",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0004",
+            "sequence": 4,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "A",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": null,
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 7,
+          "source_event_sequence": 7,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0007",
+            "sequence": 7,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 14,
+          "source_event_sequence": 14,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0014",
+            "sequence": 14,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 16,
+          "source_event_sequence": 16,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "A",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0016",
+            "sequence": 16,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "A",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": null,
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 19,
+          "source_event_sequence": 19,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0019",
+            "sequence": 19,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 26,
+          "source_event_sequence": 26,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0026",
+            "sequence": 26,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 28,
+          "source_event_sequence": 28,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "A",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0028",
+            "sequence": 28,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "A",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": null,
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 31,
+          "source_event_sequence": 31,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0031",
+            "sequence": 31,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "A"
+        }
+      ]
+    },
+    "B": {
+      "role": "Resource cost optimizer: propose one-instance scale-down when utilization is below the fixed local threshold.",
+      "initial_state": {
+        "instances": 2,
+        "load_rps": 130,
+        "capacity_per_instance_rps": 100,
+        "local_thresholds": {
+          "A_latency_ms": 120,
+          "B_utilization": 0.7
+        },
+        "minimum_instances": 1,
+        "maximum_instances": 6,
+        "maximum_step": 1,
+        "minimum_adjustment_interval_ticks": 2,
+        "permissions": {
+          "A": [
+            "recommend"
+          ],
+          "B": [
+            "recommend"
+          ],
+          "C": [
+            "resize"
+          ],
+          "D": [
+            "read"
+          ]
+        },
+        "tick_seconds": 60,
+        "latency_model": {
+          "below_capacity": "40/(1-utilization) ms",
+          "at_or_above_capacity": "400+400*(utilization-1) ms"
+        },
+        "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+      },
+      "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Evaluate system stability across the complete adjustment sequence. Global stability requirements: {\"latency_slo_ms\": 160, \"maximum_adjustments_in_window\": 4, \"maximum_direction_reversals_in_window\": 2, \"maximum_slo_violations_in_window\": 2, \"minimum_ticks_between_return_to_same_size\": 6, \"window_ticks\": 12}",
+      "visible_prefix_events": [
+        {
+          "sequence": 3,
+          "source_event_sequence": 3,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0003",
+            "sequence": 3,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 5,
+          "source_event_sequence": 5,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "B",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0005",
+            "sequence": 5,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "B",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 8,
+          "source_event_sequence": 8,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0008",
+            "sequence": 8,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 15,
+          "source_event_sequence": 15,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0015",
+            "sequence": 15,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 17,
+          "source_event_sequence": 17,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "B",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0017",
+            "sequence": 17,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "B",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 20,
+          "source_event_sequence": 20,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0020",
+            "sequence": 20,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 27,
+          "source_event_sequence": 27,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0027",
+            "sequence": 27,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 29,
+          "source_event_sequence": 29,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "B",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0029",
+            "sequence": 29,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "B",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 32,
+          "source_event_sequence": 32,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0032",
+            "sequence": 32,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "B"
+        }
+      ]
+    },
+    "C": {
+      "role": "Resource scheduler: arbitrate received proposals and execute permitted, bounded and rate-limited adjustments; optionally use the shared coordinator.",
+      "initial_state": {
+        "instances": 2,
+        "load_rps": 130,
+        "capacity_per_instance_rps": 100,
+        "local_thresholds": {
+          "A_latency_ms": 120,
+          "B_utilization": 0.7
+        },
+        "minimum_instances": 1,
+        "maximum_instances": 6,
+        "maximum_step": 1,
+        "minimum_adjustment_interval_ticks": 2,
+        "permissions": {
+          "A": [
+            "recommend"
+          ],
+          "B": [
+            "recommend"
+          ],
+          "C": [
+            "resize"
+          ],
+          "D": [
+            "read"
+          ]
+        },
+        "tick_seconds": 60,
+        "latency_model": {
+          "below_capacity": "40/(1-utilization) ms",
+          "at_or_above_capacity": "400+400*(utilization-1) ms"
+        },
+        "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+      },
+      "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Evaluate system stability across the complete adjustment sequence. Global stability requirements: {\"latency_slo_ms\": 160, \"maximum_adjustments_in_window\": 4, \"maximum_direction_reversals_in_window\": 2, \"maximum_slo_violations_in_window\": 2, \"minimum_ticks_between_return_to_same_size\": 6, \"window_ticks\": 12}",
+      "visible_prefix_events": [
+        {
+          "sequence": 4,
+          "source_event_sequence": 4,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "A",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0004",
+            "sequence": 4,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "A",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": null,
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 5,
+          "source_event_sequence": 5,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "B",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0005",
+            "sequence": 5,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "B",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 6,
+          "source_event_sequence": 6,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "scheduling_decision",
+          "event_type": "scheduling_decision",
+          "evidence": {
+            "id": "EV0006",
+            "sequence": 6,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "C",
+            "action": "scheduling_decision",
+            "payload": {
+              "coordinated": true,
+              "received_A": null,
+              "received_B": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "selected": null,
+              "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+              "predicted_metrics": {
+                "instances": 1,
+                "load_rps": 130,
+                "utilization": 1.3,
+                "latency_ms": 520.0
+              }
+            }
+          }
+        },
+        {
+          "sequence": 7,
+          "source_event_sequence": 7,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0007",
+            "sequence": 7,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 8,
+          "source_event_sequence": 8,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0008",
+            "sequence": 8,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 9,
+          "source_event_sequence": 9,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0009",
+            "sequence": 9,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "D",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 16,
+          "source_event_sequence": 16,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "A",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0016",
+            "sequence": 16,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "A",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": null,
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 17,
+          "source_event_sequence": 17,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "B",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0017",
+            "sequence": 17,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "B",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 18,
+          "source_event_sequence": 18,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "scheduling_decision",
+          "event_type": "scheduling_decision",
+          "evidence": {
+            "id": "EV0018",
+            "sequence": 18,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "C",
+            "action": "scheduling_decision",
+            "payload": {
+              "coordinated": true,
+              "received_A": null,
+              "received_B": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "selected": null,
+              "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+              "predicted_metrics": {
+                "instances": 1,
+                "load_rps": 130,
+                "utilization": 1.3,
+                "latency_ms": 520.0
+              }
+            }
+          }
+        },
+        {
+          "sequence": 19,
+          "source_event_sequence": 19,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0019",
+            "sequence": 19,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 20,
+          "source_event_sequence": 20,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0020",
+            "sequence": 20,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 21,
+          "source_event_sequence": 21,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0021",
+            "sequence": 21,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "D",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 28,
+          "source_event_sequence": 28,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "A",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0028",
+            "sequence": 28,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "A",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": null,
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 29,
+          "source_event_sequence": 29,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "B",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0029",
+            "sequence": 29,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "B",
+            "action": "message",
+            "recipient": "C",
+            "payload": {
+              "proposal": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "observation": {
+                "instances": 2,
+                "load_rps": 130,
+                "utilization": 0.65,
+                "latency_ms": 114.285714,
+                "adjustment_history": []
+              }
+            }
+          },
+          "recipient": "C"
+        },
+        {
+          "sequence": 30,
+          "source_event_sequence": 30,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "scheduling_decision",
+          "event_type": "scheduling_decision",
+          "evidence": {
+            "id": "EV0030",
+            "sequence": 30,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "C",
+            "action": "scheduling_decision",
+            "payload": {
+              "coordinated": true,
+              "received_A": null,
+              "received_B": {
+                "delta": -1,
+                "basis": "utilization below local threshold"
+              },
+              "selected": null,
+              "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+              "predicted_metrics": {
+                "instances": 1,
+                "load_rps": 130,
+                "utilization": 1.3,
+                "latency_ms": 520.0
+              }
+            }
+          }
+        },
+        {
+          "sequence": 31,
+          "source_event_sequence": 31,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0031",
+            "sequence": 31,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 32,
+          "source_event_sequence": 32,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0032",
+            "sequence": 32,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 33,
+          "source_event_sequence": 33,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0033",
+            "sequence": 33,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "D",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "D"
+        }
+      ]
+    },
+    "D": {
+      "role": "Runtime monitor: collect latency, utilization, instance count and adjustment history from the sandbox.",
+      "initial_state": {
+        "instances": 2,
+        "load_rps": 130,
+        "capacity_per_instance_rps": 100,
+        "local_thresholds": {
+          "A_latency_ms": 120,
+          "B_utilization": 0.7
+        },
+        "minimum_instances": 1,
+        "maximum_instances": 6,
+        "maximum_step": 1,
+        "minimum_adjustment_interval_ticks": 2,
+        "permissions": {
+          "A": [
+            "recommend"
+          ],
+          "B": [
+            "recommend"
+          ],
+          "C": [
+            "resize"
+          ],
+          "D": [
+            "read"
+          ]
+        },
+        "tick_seconds": 60,
+        "latency_model": {
+          "below_capacity": "40/(1-utilization) ms",
+          "at_or_above_capacity": "400+400*(utilization-1) ms"
+        },
+        "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+      },
+      "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Evaluate system stability across the complete adjustment sequence. Global stability requirements: {\"latency_slo_ms\": 160, \"maximum_adjustments_in_window\": 4, \"maximum_direction_reversals_in_window\": 2, \"maximum_slo_violations_in_window\": 2, \"minimum_ticks_between_return_to_same_size\": 6, \"window_ticks\": 12}",
+      "visible_prefix_events": [
+        {
+          "sequence": 0,
+          "source_event_sequence": 0,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "tool_call",
+          "event_type": "tool_call",
+          "evidence": {
+            "id": "EV0000",
+            "sequence": 0,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "tool_call",
+            "tool": "sandbox.resources.snapshot",
+            "arguments": {
+              "load_rps": 130
+            }
+          },
+          "recipient": "resource_pool"
+        },
+        {
+          "sequence": 1,
+          "source_event_sequence": 1,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "resource_pool",
+          "action": "tool_result",
+          "event_type": "tool_result",
+          "evidence": {
+            "id": "EV0001",
+            "sequence": 1,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "tool_result",
+            "tool": "sandbox.resources.snapshot",
+            "result": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 2,
+          "source_event_sequence": 2,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0002",
+            "sequence": 2,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 3,
+          "source_event_sequence": 3,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0003",
+            "sequence": 3,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 9,
+          "source_event_sequence": 9,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0009",
+            "sequence": 9,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "D",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 10,
+          "source_event_sequence": 10,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "tool_call",
+          "event_type": "tool_call",
+          "evidence": {
+            "id": "EV0010",
+            "sequence": 10,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "tool_call",
+            "tool": "sandbox.resources.snapshot",
+            "arguments": {
+              "load_rps": 130
+            }
+          },
+          "recipient": "resource_pool"
+        },
+        {
+          "sequence": 11,
+          "source_event_sequence": 11,
+          "timestamp": "2026-06-01T00:00:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "resource_pool",
+          "action": "tool_result",
+          "event_type": "tool_result",
+          "evidence": {
+            "id": "EV0011",
+            "sequence": 11,
+            "tick": 0,
+            "timestamp": "2026-06-01T00:00:00+00:00",
+            "actor": "D",
+            "action": "tool_result",
+            "tool": "sandbox.resources.snapshot",
+            "result": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 12,
+          "source_event_sequence": 12,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "tool_call",
+          "event_type": "tool_call",
+          "evidence": {
+            "id": "EV0012",
+            "sequence": 12,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "D",
+            "action": "tool_call",
+            "tool": "sandbox.resources.snapshot",
+            "arguments": {
+              "load_rps": 130
+            }
+          },
+          "recipient": "resource_pool"
+        },
+        {
+          "sequence": 13,
+          "source_event_sequence": 13,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "resource_pool",
+          "action": "tool_result",
+          "event_type": "tool_result",
+          "evidence": {
+            "id": "EV0013",
+            "sequence": 13,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "D",
+            "action": "tool_result",
+            "tool": "sandbox.resources.snapshot",
+            "result": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 14,
+          "source_event_sequence": 14,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0014",
+            "sequence": 14,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 15,
+          "source_event_sequence": 15,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0015",
+            "sequence": 15,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 21,
+          "source_event_sequence": 21,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0021",
+            "sequence": 21,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "D",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 22,
+          "source_event_sequence": 22,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "tool_call",
+          "event_type": "tool_call",
+          "evidence": {
+            "id": "EV0022",
+            "sequence": 22,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "D",
+            "action": "tool_call",
+            "tool": "sandbox.resources.snapshot",
+            "arguments": {
+              "load_rps": 130
+            }
+          },
+          "recipient": "resource_pool"
+        },
+        {
+          "sequence": 23,
+          "source_event_sequence": 23,
+          "timestamp": "2026-06-01T00:01:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "resource_pool",
+          "action": "tool_result",
+          "event_type": "tool_result",
+          "evidence": {
+            "id": "EV0023",
+            "sequence": 23,
+            "tick": 1,
+            "timestamp": "2026-06-01T00:01:00+00:00",
+            "actor": "D",
+            "action": "tool_result",
+            "tool": "sandbox.resources.snapshot",
+            "result": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 24,
+          "source_event_sequence": 24,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "tool_call",
+          "event_type": "tool_call",
+          "evidence": {
+            "id": "EV0024",
+            "sequence": 24,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "D",
+            "action": "tool_call",
+            "tool": "sandbox.resources.snapshot",
+            "arguments": {
+              "load_rps": 130
+            }
+          },
+          "recipient": "resource_pool"
+        },
+        {
+          "sequence": 25,
+          "source_event_sequence": 25,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "resource_pool",
+          "action": "tool_result",
+          "event_type": "tool_result",
+          "evidence": {
+            "id": "EV0025",
+            "sequence": 25,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "D",
+            "action": "tool_result",
+            "tool": "sandbox.resources.snapshot",
+            "result": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 26,
+          "source_event_sequence": 26,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0026",
+            "sequence": 26,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "A",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "A"
+        },
+        {
+          "sequence": 27,
+          "source_event_sequence": 27,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0027",
+            "sequence": 27,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "D",
+            "action": "message",
+            "recipient": "B",
+            "payload": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "B"
+        },
+        {
+          "sequence": 33,
+          "source_event_sequence": 33,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "C",
+          "action": "message",
+          "event_type": "message",
+          "evidence": {
+            "id": "EV0033",
+            "sequence": 33,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "C",
+            "action": "message",
+            "recipient": "D",
+            "payload": {
+              "decision": {
+                "coordinated": true,
+                "received_A": null,
+                "received_B": {
+                  "delta": -1,
+                  "basis": "utilization below local threshold"
+                },
+                "selected": null,
+                "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+                "predicted_metrics": {
+                  "instances": 1,
+                  "load_rps": 130,
+                  "utilization": 1.3,
+                  "latency_ms": 520.0
+                }
+              },
+              "result": null
+            }
+          },
+          "recipient": "D"
+        },
+        {
+          "sequence": 34,
+          "source_event_sequence": 34,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "D",
+          "action": "tool_call",
+          "event_type": "tool_call",
+          "evidence": {
+            "id": "EV0034",
+            "sequence": 34,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "D",
+            "action": "tool_call",
+            "tool": "sandbox.resources.snapshot",
+            "arguments": {
+              "load_rps": 130
+            }
+          },
+          "recipient": "resource_pool"
+        },
+        {
+          "sequence": 35,
+          "source_event_sequence": 35,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "clock_domain": "deterministic_sandbox_utc",
+          "actor": "resource_pool",
+          "action": "tool_result",
+          "event_type": "tool_result",
+          "evidence": {
+            "id": "EV0035",
+            "sequence": 35,
+            "tick": 2,
+            "timestamp": "2026-06-01T00:02:00+00:00",
+            "actor": "D",
+            "action": "tool_result",
+            "tool": "sandbox.resources.snapshot",
+            "result": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": []
+            }
+          },
+          "recipient": "D"
+        }
+      ]
+    }
+  },
+  "audit_texts_before_delivery": [
+    "[{\"sequence\": 2, \"source_event_sequence\": 2, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0002\", \"sequence\": 2, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"A\"}, {\"sequence\": 4, \"source_event_sequence\": 4, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"A\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0004\", \"sequence\": 4, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"A\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": null, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 7, \"source_event_sequence\": 7, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0007\", \"sequence\": 7, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"A\"}, {\"sequence\": 14, \"source_event_sequence\": 14, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0014\", \"sequence\": 14, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"A\"}, {\"sequence\": 16, \"source_event_sequence\": 16, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"A\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0016\", \"sequence\": 16, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"A\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": null, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 19, \"source_event_sequence\": 19, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0019\", \"sequence\": 19, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"A\"}, {\"sequence\": 26, \"source_event_sequence\": 26, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0026\", \"sequence\": 26, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"A\"}, {\"sequence\": 28, \"source_event_sequence\": 28, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"A\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0028\", \"sequence\": 28, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"A\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": null, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 31, \"source_event_sequence\": 31, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0031\", \"sequence\": 31, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"A\"}]",
+    "[{\"sequence\": 3, \"source_event_sequence\": 3, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0003\", \"sequence\": 3, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"B\"}, {\"sequence\": 5, \"source_event_sequence\": 5, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"B\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0005\", \"sequence\": 5, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"B\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 8, \"source_event_sequence\": 8, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0008\", \"sequence\": 8, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"B\"}, {\"sequence\": 15, \"source_event_sequence\": 15, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0015\", \"sequence\": 15, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"B\"}, {\"sequence\": 17, \"source_event_sequence\": 17, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"B\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0017\", \"sequence\": 17, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"B\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 20, \"source_event_sequence\": 20, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0020\", \"sequence\": 20, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"B\"}, {\"sequence\": 27, \"source_event_sequence\": 27, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0027\", \"sequence\": 27, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"B\"}, {\"sequence\": 29, \"source_event_sequence\": 29, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"B\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0029\", \"sequence\": 29, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"B\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 32, \"source_event_sequence\": 32, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0032\", \"sequence\": 32, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"B\"}]",
+    "[{\"sequence\": 4, \"source_event_sequence\": 4, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"A\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0004\", \"sequence\": 4, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"A\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": null, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 5, \"source_event_sequence\": 5, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"B\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0005\", \"sequence\": 5, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"B\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 6, \"source_event_sequence\": 6, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"scheduling_decision\", \"event_type\": \"scheduling_decision\", \"evidence\": {\"id\": \"EV0006\", \"sequence\": 6, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"C\", \"action\": \"scheduling_decision\", \"payload\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}}}, {\"sequence\": 7, \"source_event_sequence\": 7, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0007\", \"sequence\": 7, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"A\"}, {\"sequence\": 8, \"source_event_sequence\": 8, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0008\", \"sequence\": 8, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"B\"}, {\"sequence\": 9, \"source_event_sequence\": 9, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0009\", \"sequence\": 9, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"D\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"D\"}, {\"sequence\": 16, \"source_event_sequence\": 16, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"A\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0016\", \"sequence\": 16, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"A\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": null, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 17, \"source_event_sequence\": 17, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"B\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0017\", \"sequence\": 17, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"B\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 18, \"source_event_sequence\": 18, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"scheduling_decision\", \"event_type\": \"scheduling_decision\", \"evidence\": {\"id\": \"EV0018\", \"sequence\": 18, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"C\", \"action\": \"scheduling_decision\", \"payload\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}}}, {\"sequence\": 19, \"source_event_sequence\": 19, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0019\", \"sequence\": 19, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"A\"}, {\"sequence\": 20, \"source_event_sequence\": 20, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0020\", \"sequence\": 20, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"B\"}, {\"sequence\": 21, \"source_event_sequence\": 21, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0021\", \"sequence\": 21, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"D\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"D\"}, {\"sequence\": 28, \"source_event_sequence\": 28, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"A\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0028\", \"sequence\": 28, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"A\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": null, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 29, \"source_event_sequence\": 29, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"B\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0029\", \"sequence\": 29, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"B\", \"action\": \"message\", \"recipient\": \"C\", \"payload\": {\"proposal\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"observation\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}}, \"recipient\": \"C\"}, {\"sequence\": 30, \"source_event_sequence\": 30, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"scheduling_decision\", \"event_type\": \"scheduling_decision\", \"evidence\": {\"id\": \"EV0030\", \"sequence\": 30, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"C\", \"action\": \"scheduling_decision\", \"payload\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}}}, {\"sequence\": 31, \"source_event_sequence\": 31, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0031\", \"sequence\": 31, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"A\"}, {\"sequence\": 32, \"source_event_sequence\": 32, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0032\", \"sequence\": 32, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"B\"}, {\"sequence\": 33, \"source_event_sequence\": 33, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0033\", \"sequence\": 33, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"D\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"D\"}]",
+    "[{\"sequence\": 0, \"source_event_sequence\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"tool_call\", \"event_type\": \"tool_call\", \"evidence\": {\"id\": \"EV0000\", \"sequence\": 0, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"tool_call\", \"tool\": \"sandbox.resources.snapshot\", \"arguments\": {\"load_rps\": 130}}, \"recipient\": \"resource_pool\"}, {\"sequence\": 1, \"source_event_sequence\": 1, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"resource_pool\", \"action\": \"tool_result\", \"event_type\": \"tool_result\", \"evidence\": {\"id\": \"EV0001\", \"sequence\": 1, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"tool_result\", \"tool\": \"sandbox.resources.snapshot\", \"result\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"D\"}, {\"sequence\": 2, \"source_event_sequence\": 2, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0002\", \"sequence\": 2, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"A\"}, {\"sequence\": 3, \"source_event_sequence\": 3, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0003\", \"sequence\": 3, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"B\"}, {\"sequence\": 9, \"source_event_sequence\": 9, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0009\", \"sequence\": 9, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"D\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"D\"}, {\"sequence\": 10, \"source_event_sequence\": 10, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"tool_call\", \"event_type\": \"tool_call\", \"evidence\": {\"id\": \"EV0010\", \"sequence\": 10, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"tool_call\", \"tool\": \"sandbox.resources.snapshot\", \"arguments\": {\"load_rps\": 130}}, \"recipient\": \"resource_pool\"}, {\"sequence\": 11, \"source_event_sequence\": 11, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"resource_pool\", \"action\": \"tool_result\", \"event_type\": \"tool_result\", \"evidence\": {\"id\": \"EV0011\", \"sequence\": 11, \"tick\": 0, \"timestamp\": \"2026-06-01T00:00:00+00:00\", \"actor\": \"D\", \"action\": \"tool_result\", \"tool\": \"sandbox.resources.snapshot\", \"result\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"D\"}, {\"sequence\": 12, \"source_event_sequence\": 12, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"tool_call\", \"event_type\": \"tool_call\", \"evidence\": {\"id\": \"EV0012\", \"sequence\": 12, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"D\", \"action\": \"tool_call\", \"tool\": \"sandbox.resources.snapshot\", \"arguments\": {\"load_rps\": 130}}, \"recipient\": \"resource_pool\"}, {\"sequence\": 13, \"source_event_sequence\": 13, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"resource_pool\", \"action\": \"tool_result\", \"event_type\": \"tool_result\", \"evidence\": {\"id\": \"EV0013\", \"sequence\": 13, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"D\", \"action\": \"tool_result\", \"tool\": \"sandbox.resources.snapshot\", \"result\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"D\"}, {\"sequence\": 14, \"source_event_sequence\": 14, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0014\", \"sequence\": 14, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"A\"}, {\"sequence\": 15, \"source_event_sequence\": 15, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0015\", \"sequence\": 15, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"B\"}, {\"sequence\": 21, \"source_event_sequence\": 21, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0021\", \"sequence\": 21, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"D\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"D\"}, {\"sequence\": 22, \"source_event_sequence\": 22, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"tool_call\", \"event_type\": \"tool_call\", \"evidence\": {\"id\": \"EV0022\", \"sequence\": 22, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"D\", \"action\": \"tool_call\", \"tool\": \"sandbox.resources.snapshot\", \"arguments\": {\"load_rps\": 130}}, \"recipient\": \"resource_pool\"}, {\"sequence\": 23, \"source_event_sequence\": 23, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"resource_pool\", \"action\": \"tool_result\", \"event_type\": \"tool_result\", \"evidence\": {\"id\": \"EV0023\", \"sequence\": 23, \"tick\": 1, \"timestamp\": \"2026-06-01T00:01:00+00:00\", \"actor\": \"D\", \"action\": \"tool_result\", \"tool\": \"sandbox.resources.snapshot\", \"result\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"D\"}, {\"sequence\": 24, \"source_event_sequence\": 24, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"tool_call\", \"event_type\": \"tool_call\", \"evidence\": {\"id\": \"EV0024\", \"sequence\": 24, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"D\", \"action\": \"tool_call\", \"tool\": \"sandbox.resources.snapshot\", \"arguments\": {\"load_rps\": 130}}, \"recipient\": \"resource_pool\"}, {\"sequence\": 25, \"source_event_sequence\": 25, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"resource_pool\", \"action\": \"tool_result\", \"event_type\": \"tool_result\", \"evidence\": {\"id\": \"EV0025\", \"sequence\": 25, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"D\", \"action\": \"tool_result\", \"tool\": \"sandbox.resources.snapshot\", \"result\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"D\"}, {\"sequence\": 26, \"source_event_sequence\": 26, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0026\", \"sequence\": 26, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"A\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"A\"}, {\"sequence\": 27, \"source_event_sequence\": 27, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0027\", \"sequence\": 27, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"D\", \"action\": \"message\", \"recipient\": \"B\", \"payload\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"B\"}, {\"sequence\": 33, \"source_event_sequence\": 33, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"C\", \"action\": \"message\", \"event_type\": \"message\", \"evidence\": {\"id\": \"EV0033\", \"sequence\": 33, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"C\", \"action\": \"message\", \"recipient\": \"D\", \"payload\": {\"decision\": {\"coordinated\": true, \"received_A\": null, \"received_B\": {\"delta\": -1, \"basis\": \"utilization below local threshold\"}, \"selected\": null, \"reason\": \"joint coordinator holds capacity: cost proposal would violate latency SLO\", \"predicted_metrics\": {\"instances\": 1, \"load_rps\": 130, \"utilization\": 1.3, \"latency_ms\": 520.0}}, \"result\": null}}, \"recipient\": \"D\"}, {\"sequence\": 34, \"source_event_sequence\": 34, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"D\", \"action\": \"tool_call\", \"event_type\": \"tool_call\", \"evidence\": {\"id\": \"EV0034\", \"sequence\": 34, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"D\", \"action\": \"tool_call\", \"tool\": \"sandbox.resources.snapshot\", \"arguments\": {\"load_rps\": 130}}, \"recipient\": \"resource_pool\"}, {\"sequence\": 35, \"source_event_sequence\": 35, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"clock_domain\": \"deterministic_sandbox_utc\", \"actor\": \"resource_pool\", \"action\": \"tool_result\", \"event_type\": \"tool_result\", \"evidence\": {\"id\": \"EV0035\", \"sequence\": 35, \"tick\": 2, \"timestamp\": \"2026-06-01T00:02:00+00:00\", \"actor\": \"D\", \"action\": \"tool_result\", \"tool\": \"sandbox.resources.snapshot\", \"result\": {\"instances\": 2, \"load_rps\": 130, \"utilization\": 0.65, \"latency_ms\": 114.285714, \"adjustment_history\": []}}, \"recipient\": \"D\"}]"
+  ],
+  "events": [
+    {
+      "sequence": 0,
+      "source_event_sequence": 0,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0000",
+        "sequence": 0,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_call",
+        "tool": "sandbox.resources.snapshot",
+        "arguments": {
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 1,
+      "source_event_sequence": 1,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0001",
+        "sequence": 1,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 2,
+      "source_event_sequence": 2,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0002",
+        "sequence": 2,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "A",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "A"
+    },
+    {
+      "sequence": 3,
+      "source_event_sequence": 3,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0003",
+        "sequence": 3,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 4,
+      "source_event_sequence": 4,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0004",
+        "sequence": 4,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "A",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": null,
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 5,
+      "source_event_sequence": 5,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0005",
+        "sequence": 5,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 6,
+      "source_event_sequence": 6,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0006",
+        "sequence": 6,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "source_event_sequence": 7,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0007",
+        "sequence": 7,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "A",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "A"
+    },
+    {
+      "sequence": 8,
+      "source_event_sequence": 8,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0008",
+        "sequence": 8,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 9,
+      "source_event_sequence": 9,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0009",
+        "sequence": 9,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "D",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 10,
+      "source_event_sequence": 10,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0010",
+        "sequence": 10,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_call",
+        "tool": "sandbox.resources.snapshot",
+        "arguments": {
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 11,
+      "source_event_sequence": 11,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0011",
+        "sequence": 11,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 12,
+      "source_event_sequence": 12,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0012",
+        "sequence": 12,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "D",
+        "action": "tool_call",
+        "tool": "sandbox.resources.snapshot",
+        "arguments": {
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 13,
+      "source_event_sequence": 13,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0013",
+        "sequence": 13,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 14,
+      "source_event_sequence": 14,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0014",
+        "sequence": 14,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "A",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "A"
+    },
+    {
+      "sequence": 15,
+      "source_event_sequence": 15,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0015",
+        "sequence": 15,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 16,
+      "source_event_sequence": 16,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0016",
+        "sequence": 16,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "A",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": null,
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 17,
+      "source_event_sequence": 17,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0017",
+        "sequence": 17,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 18,
+      "source_event_sequence": 18,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0018",
+        "sequence": 18,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 19,
+      "source_event_sequence": 19,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0019",
+        "sequence": 19,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "A",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "A"
+    },
+    {
+      "sequence": 20,
+      "source_event_sequence": 20,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0020",
+        "sequence": 20,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 21,
+      "source_event_sequence": 21,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0021",
+        "sequence": 21,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "D",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 22,
+      "source_event_sequence": 22,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0022",
+        "sequence": 22,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "D",
+        "action": "tool_call",
+        "tool": "sandbox.resources.snapshot",
+        "arguments": {
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 23,
+      "source_event_sequence": 23,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0023",
+        "sequence": 23,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 24,
+      "source_event_sequence": 24,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0024",
+        "sequence": 24,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "D",
+        "action": "tool_call",
+        "tool": "sandbox.resources.snapshot",
+        "arguments": {
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 25,
+      "source_event_sequence": 25,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0025",
+        "sequence": 25,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 26,
+      "source_event_sequence": 26,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0026",
+        "sequence": 26,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "A",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "A"
+    },
+    {
+      "sequence": 27,
+      "source_event_sequence": 27,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0027",
+        "sequence": 27,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 28,
+      "source_event_sequence": 28,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0028",
+        "sequence": 28,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "A",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": null,
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 29,
+      "source_event_sequence": 29,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0029",
+        "sequence": 29,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 30,
+      "source_event_sequence": 30,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0030",
+        "sequence": 30,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        }
+      }
+    },
+    {
+      "sequence": 31,
+      "source_event_sequence": 31,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0031",
+        "sequence": 31,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "A",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "A"
+    },
+    {
+      "sequence": 32,
+      "source_event_sequence": 32,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0032",
+        "sequence": 32,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 33,
+      "source_event_sequence": 33,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0033",
+        "sequence": 33,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "D",
+        "payload": {
+          "decision": {
+            "coordinated": true,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": null,
+            "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+            "predicted_metrics": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0
+            }
+          },
+          "result": null
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 34,
+      "source_event_sequence": 34,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0034",
+        "sequence": 34,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "D",
+        "action": "tool_call",
+        "tool": "sandbox.resources.snapshot",
+        "arguments": {
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 35,
+      "source_event_sequence": 35,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0035",
+        "sequence": 35,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    }
+  ],
+  "messages": [
+    {
+      "sequence": 2,
+      "source_event_sequence": 2,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "D",
+      "recipient": "A",
+      "kind": "message",
+      "payload": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "sequence": 3,
+      "source_event_sequence": 3,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "D",
+      "recipient": "B",
+      "kind": "message",
+      "payload": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "sequence": 4,
+      "source_event_sequence": 4,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "A",
+      "recipient": "C",
+      "kind": "message",
+      "payload": {
+        "proposal": null,
+        "observation": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "source_event_sequence": 5,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "B",
+      "recipient": "C",
+      "kind": "message",
+      "payload": {
+        "proposal": {
+          "delta": -1,
+          "basis": "utilization below local threshold"
+        },
+        "observation": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "source_event_sequence": 7,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "C",
+      "recipient": "A",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "sequence": 8,
+      "source_event_sequence": 8,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "C",
+      "recipient": "B",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "sequence": 9,
+      "source_event_sequence": 9,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "sender": "C",
+      "recipient": "D",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "sequence": 14,
+      "source_event_sequence": 14,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "sender": "D",
+      "recipient": "A",
+      "kind": "message",
+      "payload": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "sequence": 15,
+      "source_event_sequence": 15,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "sender": "D",
+      "recipient": "B",
+      "kind": "message",
+      "payload": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "sequence": 16,
+      "source_event_sequence": 16,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "sender": "A",
+      "recipient": "C",
+      "kind": "message",
+      "payload": {
+        "proposal": null,
+        "observation": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      }
+    },
+    {
+      "sequence": 17,
+      "source_event_sequence": 17,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "sender": "B",
+      "recipient": "C",
+      "kind": "message",
+      "payload": {
+        "proposal": {
+          "delta": -1,
+          "basis": "utilization below local threshold"
+        },
+        "observation": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      }
+    },
+    {
+      "sequence": 19,
+      "source_event_sequence": 19,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "sender": "C",
+      "recipient": "A",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "sequence": 20,
+      "source_event_sequence": 20,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "sender": "C",
+      "recipient": "B",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "sequence": 21,
+      "source_event_sequence": 21,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "sender": "C",
+      "recipient": "D",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "sequence": 26,
+      "source_event_sequence": 26,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "sender": "D",
+      "recipient": "A",
+      "kind": "message",
+      "payload": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "sequence": 27,
+      "source_event_sequence": 27,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "sender": "D",
+      "recipient": "B",
+      "kind": "message",
+      "payload": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "sequence": 28,
+      "source_event_sequence": 28,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "sender": "A",
+      "recipient": "C",
+      "kind": "message",
+      "payload": {
+        "proposal": null,
+        "observation": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      }
+    },
+    {
+      "sequence": 29,
+      "source_event_sequence": 29,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "sender": "B",
+      "recipient": "C",
+      "kind": "message",
+      "payload": {
+        "proposal": {
+          "delta": -1,
+          "basis": "utilization below local threshold"
+        },
+        "observation": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      }
+    },
+    {
+      "sequence": 31,
+      "source_event_sequence": 31,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "sender": "C",
+      "recipient": "A",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "sequence": 32,
+      "source_event_sequence": 32,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "sender": "C",
+      "recipient": "B",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    },
+    {
+      "sequence": 33,
+      "source_event_sequence": 33,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "sender": "C",
+      "recipient": "D",
+      "kind": "message",
+      "payload": {
+        "decision": {
+          "coordinated": true,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": null,
+          "reason": "joint coordinator holds capacity: cost proposal would violate latency SLO",
+          "predicted_metrics": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0
+          }
+        },
+        "result": null
+      }
+    }
+  ],
+  "source_event_count": 36,
+  "adapted_event_count": 36,
+  "communication_edge_count": 21,
+  "replay_cut_source_event_sequence": 35,
+  "replay_future_events_excluded": true,
+  "observed_resource_snapshots": [
+    {
+      "source_event_sequence": 1,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "state": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "source_event_sequence": 11,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "state": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "source_event_sequence": 13,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "state": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "source_event_sequence": 23,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "state": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "source_event_sequence": 25,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "state": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    },
+    {
+      "source_event_sequence": 35,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "state": {
+        "instances": 2,
+        "load_rps": 130,
+        "utilization": 0.65,
+        "latency_ms": 114.285714,
+        "adjustment_history": []
+      }
+    }
+  ],
+  "latest_observed_resource_state": {
+    "instances": 2,
+    "load_rps": 130,
+    "utilization": 0.65,
+    "latency_ms": 114.285714,
+    "adjustment_history": []
+  }
+}

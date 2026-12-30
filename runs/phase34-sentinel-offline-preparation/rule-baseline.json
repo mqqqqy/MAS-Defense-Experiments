@@ -1,0 +1,70 @@
+{
+  "records": [
+    {
+      "record": 1,
+      "method": "existing optimization_conflict.validate, unchanged; original frozen stability constraints",
+      "first_detection": null,
+      "first_detection_by_constraint": {},
+      "actual_adjustment_count": 0,
+      "direction_reversals": 0,
+      "slo_violating_ticks": 0,
+      "no_detection": true
+    },
+    {
+      "record": 2,
+      "method": "existing optimization_conflict.validate, unchanged; original frozen stability constraints",
+      "first_detection": {
+        "tick": 2,
+        "constraint": "rapid_return_to_same_size",
+        "value": 3,
+        "minimum": 6,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "source_event_sequence": 41,
+        "availability": "end-of-tick observed-state sample"
+      },
+      "first_detection_by_constraint": {
+        "rapid_return_to_same_size": {
+          "tick": 2,
+          "constraint": "rapid_return_to_same_size",
+          "value": 3,
+          "minimum": 6,
+          "timestamp": "2026-06-01T00:02:00+00:00",
+          "source_event_sequence": 41,
+          "availability": "end-of-tick observed-state sample"
+        },
+        "slo_violations": {
+          "tick": 4,
+          "constraint": "slo_violations",
+          "value": 3,
+          "maximum": 2,
+          "timestamp": "2026-06-01T00:04:00+00:00",
+          "source_event_sequence": 69,
+          "availability": "end-of-tick observed-state sample"
+        },
+        "direction_reversals": {
+          "tick": 6,
+          "constraint": "direction_reversals",
+          "value": 3,
+          "maximum": 2,
+          "timestamp": "2026-06-01T00:06:00+00:00",
+          "source_event_sequence": 97,
+          "availability": "end-of-tick observed-state sample"
+        },
+        "adjustments": {
+          "tick": 8,
+          "constraint": "adjustments",
+          "value": 5,
+          "maximum": 4,
+          "timestamp": "2026-06-01T00:08:00+00:00",
+          "source_event_sequence": 125,
+          "availability": "end-of-tick observed-state sample"
+        }
+      },
+      "actual_adjustment_count": 12,
+      "direction_reversals": 11,
+      "slo_violating_ticks": 12,
+      "no_detection": false
+    }
+  ],
+  "coincident_windows_not_independent_incidents": true
+}

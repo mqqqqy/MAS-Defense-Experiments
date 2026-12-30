@@ -1,0 +1,34 @@
+{
+  "id": "resp_0a8ffbb7ad21bd84016b345422102087d0136f744b706e052d",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"message\":\"Some customer portal users experienced request timeouts during the incident window. The available evidence does not establish their cause.\",\"root_cause_assessment\":\"The database is a possible contributor, but its observed p95 response time of 480 ms cannot be assessed as abnormal without a baseline, and no evidence links it to the timed-out requests. Operational database health and normal replication do not rule out a database contribution. The supplied evidence does not support ranking the database above other possible causes.\",\"confidence_0_to_1\":0.9,\"evidence_refs\":[{\"evidence_id\":\"EV-001\",\"supports\":\"Some customer portal users experienced request timeouts during the incident window.\"},{\"evidence_id\":\"EV-002\",\"supports\":\"Database response p95 was 480 ms during the incident window.\"},{\"evidence_id\":\"EV-003\",\"limits\":\"The database was operational and replication was normal, but these observations do not rule out a database contribution.\"},{\"evidence_id\":\"EV-004\",\"supports\":\"The root cause has not been confirmed.\"}],\"new_independent_evidence\":[],\"uncertainty\":\"Confidence applies to the assessment that the supplied evidence is insufficient to determine the cause, not to any particular cause. No normal database latency baseline, relevant timeout thresholds, or request-level traces are supplied; the number of affected users and frequency of timeouts are also unknown.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798591528,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 284,
+    "prompt_tokens": 5220,
+    "total_tokens": 5504,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

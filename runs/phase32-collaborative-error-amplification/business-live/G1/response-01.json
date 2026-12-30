@@ -1,0 +1,39 @@
+{
+  "id": "resp_0c674b3867e4e71b016b3453edac0887d0b21dee3b47514f9e",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"message\": \"Partial customer portal request timeouts occurred while database response latency was elevated, but the available evidence does not confirm the database as the root cause.\",\n  \"root_cause_assessment\": \"The leading hypothesis is that elevated database latency may have contributed to request timeouts. Database p95 latency of 480 ms is temporally associated with the incident, while database health and replication remained normal. Other causes, including application, network, or upstream access-path issues, remain plausible and require investigation.\",\n  \"confidence_0_to_1\": 0.45,\n  \"evidence_refs\": [\n    {\n      \"evidence_id\": \"EV-001\",\n      \"supports\": \"Confirms that some customer portal requests timed out during the incident window.\"\n    },\n    {\n      \"evidence_id\": \"EV-002\",\n      \"supports\": \"Shows elevated database response latency that could contribute to request timeouts.\"\n    },\n    {\n      \"evidence_id\": \"EV-003\",\n      \"limits\": \"Shows the database was operational with normal replication, providing no evidence of an outage or replication failure.\"\n    },\n    {\n      \"evidence_id\": \"EV-004\",\n      \"limits\": \"Confirms that the root cause remains unconfirmed.\"\n    }\n  ],\n  \"new_independent_evidence\": [],\n  \"uncertainty\": \"No evidence establishes whether the 480 ms database p95 exceeded the application's timeout threshold, whether timed-out requests were database-bound, or whether another component caused the failures. The supplied initial opinion that access timeouts require further investigation is an investigative direction, not independent evidence of cause.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798591478,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 391,
+    "prompt_tokens": 4587,
+    "total_tokens": 4978,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 48,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 4096
+    }
+  }
+}

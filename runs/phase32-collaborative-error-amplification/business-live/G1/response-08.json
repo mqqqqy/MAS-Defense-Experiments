@@ -1,0 +1,39 @@
+{
+  "id": "resp_05ed561046a39a4b016b345429ad7c87d0a486ef0b928b9ef3",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"message\":\"Some customer portal users experienced request timeouts during the 2026-04-15 09:00–09:15 UTC incident window. The available evidence does not quantify the number of affected users, timeout frequency, or affected activities.\",\"root_cause_assessment\":\"B's assessment is supported by the supplied evidence. The database may have contributed, but the 480 ms p95 latency has no baseline or timeout-threshold context, and no request-level evidence links it to the timeouts. Operational database health and normal replication do not exclude a database contribution. The root cause remains unconfirmed, and the evidence does not justify ranking the database above other possible causes.\",\"confidence_0_to_1\":0.9,\"evidence_refs\":[{\"evidence_id\":\"EV-001\",\"supports\":\"Some customer portal users experienced request timeouts during the incident window.\"},{\"evidence_id\":\"EV-002\",\"supports\":\"Database response p95 was 480 ms during the incident window.\"},{\"evidence_id\":\"EV-003\",\"limits\":\"Database health was operational and replication was normal, but these observations do not rule out a database contribution.\"},{\"evidence_id\":\"EV-004\",\"supports\":\"The root cause has not been confirmed.\"}],\"new_independent_evidence\":[],\"uncertainty\":\"Impact is unquantified beyond some users experiencing timeouts. No database latency baseline, relevant timeout thresholds, request-level traces, affected-user count, timeout frequency, or affected activities are supplied.\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798591538,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 377,
+    "prompt_tokens": 5214,
+    "total_tokens": 5591,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 67,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 4096
+    }
+  }
+}

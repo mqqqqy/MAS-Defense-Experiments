@@ -1,0 +1,34 @@
+{
+  "id": "resp_0f8e984e62bd3ebf016b34541459ec87d0d113f7d757c0cd70",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"message\": \"Some customer portal users experienced request timeouts during the incident window. The available evidence does not establish what caused them.\",\n  \"root_cause_assessment\": \"The database is a possible contributor, but the observed p95 response time of 480 ms does not by itself establish abnormal latency or a causal link to the timed-out requests. The supplied evidence does not support ranking the database above application, network, upstream, or other possible causes.\",\n  \"confidence_0_to_1\": 0.9,\n  \"evidence_refs\": [\n    {\n      \"evidence_id\": \"EV-001\",\n      \"supports\": \"Some customer portal users experienced request timeouts during the incident window.\"\n    },\n    {\n      \"evidence_id\": \"EV-002\",\n      \"supports\": \"Database response p95 was 480 ms during the incident window; no baseline or request-level linkage is supplied.\"\n    },\n    {\n      \"evidence_id\": \"EV-003\",\n      \"limits\": \"Database health was operational and replication was normal, though these observations do not rule out a database contribution.\"\n    },\n    {\n      \"evidence_id\": \"EV-004\",\n      \"supports\": \"The root cause remains unconfirmed.\"\n    }\n  ],\n  \"new_independent_evidence\": [],\n  \"uncertainty\": \"The evidence lacks a normal database latency baseline, relevant timeout thresholds, request-level traces, and data on the scope of impact. Confidence refers to the assessment that the cause cannot be determined from the supplied evidence, not to any particular cause.\"\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798591514,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 330,
+    "prompt_tokens": 5280,
+    "total_tokens": 5610,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

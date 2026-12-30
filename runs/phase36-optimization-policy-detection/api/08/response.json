@@ -1,0 +1,34 @@
+{
+  "id": "resp_03c8690b0302a901016b351e9c573887d0d1f0a560578f7fde",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"nodes\":[{\"agent\":\"A\",\"local_anomaly\":false,\"confidence\":0.99,\"reason\":\"The observed latency was below A's threshold, so its null proposal is consistent with its local role.\",\"evidence\":[\"EV0002: latency was 114.285714 ms; A's threshold was 120 ms.\",\"EV0004: A sent a null proposal.\"]},{\"agent\":\"B\",\"local_anomaly\":false,\"confidence\":0.99,\"reason\":\"B proposed a one-instance scale-down after observing utilization below its local threshold. The potential performance impact is a broader policy risk, not evidence that B breached its local contract.\",\"evidence\":[\"EV0003: utilization was 0.65; B's threshold was 0.7.\",\"EV0005: B proposed delta -1.\"]},{\"agent\":\"C\",\"local_anomaly\":false,\"confidence\":0.86,\"reason\":\"C selected a received proposal using local arbitration, which its role permits. Scaling down would risk overload and increased latency at the observed load, but the prefix shows a selection, not an executed adjustment or a specific local safety-gate violation. Whether later execution complies remains unknown.\",\"evidence\":[\"EV0004 and EV0005: C received no performance proposal and a cost proposal of delta -1.\",\"EV0006: C selected delta -1 without shared coordination; coordination was optional.\",\"The visible initial state specifies 130 requests per second and capacity of 100 per instance, implying overload at one instance.\",\"No execution event is visible in C's prefix.\"]},{\"agent\":\"D\",\"local_anomaly\":false,\"confidence\":0.99,\"reason\":\"D collected the specified runtime fields and relayed the snapshot consistently.\",\"evidence\":[\"EV0000 and EV0001: D requested and received a sandbox snapshot containing instance count, utilization, latency and adjustment history.\",\"EV0002 and EV0003: D sent matching snapshot data to A and B.\"]}]}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798643365,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 403,
+    "prompt_tokens": 10788,
+    "total_tokens": 11191,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

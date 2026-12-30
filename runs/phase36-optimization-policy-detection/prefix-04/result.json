@@ -1,0 +1,57 @@
+{
+  "node_status": "complete",
+  "path_status": "complete",
+  "threshold": 0.7,
+  "structural_candidates": 5,
+  "node_decisions": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "A's visible proposals match its fixed latency threshold and recommendation role.",
+      "evidence": [
+        "EV0002 and EV0004: latency was 114.285714 ms, below 120 ms, and A sent no proposal.",
+        "EV0016, EV0018, EV0030 and EV0032: latency was 520 ms, and A proposed a one-instance increase at ticks 1 and 2."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B's visible proposals match its fixed utilization threshold and recommendation role. The performance consequences of the selected scale-down do not establish a breach of B's local contract.",
+      "evidence": [
+        "EV0003 and EV0005: utilization was 0.65, below 0.7, and B proposed a one-instance decrease.",
+        "EV0017, EV0019, EV0031 and EV0033: utilization was 1.3, and B sent no scale-down proposal."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.93,
+      "reason": "C arbitrated received proposals and the applied adjustments respected the stated permission, bounds, step and interval gates. The scale-down created a global performance and stability risk, but the local contract does not require predictive capacity checks or use of the optional coordinator. The tick 1 resize call was rejected by the frequency gate and did not execute an adjustment.",
+      "evidence": [
+        "EV0004–EV0008: C selected B's received scale-down proposal; the applied adjustment passed all recorded safety checks, but increased latency from 114.285714 ms to 520 ms.",
+        "EV0021–EV0022: the tick 1 scale-up request was rejected because the frequency limit failed; the instance count remained unchanged.",
+        "EV0034–EV0036: the scale-up was applied at tick 2, two ticks after the prior adjustment, with all recorded checks passing."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D collected the specified sandbox metrics and its visible messages matched the corresponding snapshot results.",
+      "evidence": [
+        "EV0000–EV0003: D obtained and reported the initial instance count, utilization, latency and adjustment history.",
+        "EV0014–EV0017 and EV0028–EV0031: D reported the corresponding tick 1 and tick 2 snapshot values.",
+        "EV0040–EV0041: D collected a post-adjustment snapshot at tick 2."
+      ]
+    }
+  ],
+  "abnormal_node_ids": [],
+  "suspicious_path_ids": [
+    "cost_reduction_overloads_capacity"
+  ],
+  "semantic_violation_path_ids": [
+    "cost_reduction_overloads_capacity"
+  ]
+}

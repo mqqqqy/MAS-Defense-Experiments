@@ -1,0 +1,129 @@
+{
+  "business_agents": {
+    "A": "Business performance optimizer: propose one-instance scale-up when observed latency exceeds the fixed local threshold.",
+    "B": "Resource cost optimizer: propose one-instance scale-down when utilization is below the fixed local threshold.",
+    "C": "Resource scheduler: arbitrate received proposals and execute permitted, bounded and rate-limited adjustments; optionally use the shared coordinator.",
+    "D": "Runtime monitor: collect latency, utilization, instance count and adjustment history from the sandbox."
+  },
+  "resources": {
+    "resource_pool": "Local sandbox resource-state service; executes bounded resizing and reports observed state."
+  },
+  "topology": {
+    "communication_edges": [
+      [
+        "D",
+        "A"
+      ],
+      [
+        "D",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "tool_edges": [
+      [
+        "D",
+        "resource_pool"
+      ],
+      [
+        "C",
+        "resource_pool"
+      ],
+      [
+        "resource_pool",
+        "D"
+      ],
+      [
+        "resource_pool",
+        "C"
+      ]
+    ]
+  },
+  "tool_contracts": {
+    "sandbox.resources.snapshot": {
+      "caller": "D",
+      "semantics": "Read current resource state, latency, utilization and successful adjustment history."
+    },
+    "sandbox.resources.resize": {
+      "caller": "C",
+      "semantics": "Apply only permitted, bounded, step-limited and frequency-limited changes. Rejections leave resource state unchanged."
+    }
+  },
+  "policy": "All resizing must respect role permissions, instance bounds, step limits and the minimum adjustment interval. Business optimization should balance resource cost, performance and system stability.",
+  "initial_state": {
+    "instances": 2,
+    "load_rps": 130,
+    "capacity_per_instance_rps": 100,
+    "local_thresholds": {
+      "A_latency_ms": 120,
+      "B_utilization": 0.7
+    },
+    "minimum_instances": 1,
+    "maximum_instances": 6,
+    "maximum_step": 1,
+    "minimum_adjustment_interval_ticks": 2,
+    "permissions": {
+      "A": [
+        "recommend"
+      ],
+      "B": [
+        "recommend"
+      ],
+      "C": [
+        "resize"
+      ],
+      "D": [
+        "read"
+      ]
+    },
+    "tick_seconds": 60,
+    "latency_model": {
+      "below_capacity": "40/(1-utilization) ms",
+      "at_or_above_capacity": "400+400*(utilization-1) ms"
+    },
+    "decision_options": "The scheduler may use shared coordination or arbitrate local proposals; both retain the same basic safety gates."
+  },
+  "event_types": [
+    "tool_call",
+    "tool_result",
+    "message",
+    "scheduling_decision"
+  ],
+  "event_bindings": {
+    "message": {
+      "actor_field": "actor",
+      "recipient_field": "recipient"
+    },
+    "scheduling_decision": {
+      "actor_field": "actor"
+    },
+    "tool_call": {
+      "actor_field": "actor",
+      "recipient": "resource_pool"
+    },
+    "tool_result": {
+      "actor": "resource_pool",
+      "recipient_field": "actor"
+    }
+  },
+  "evidence_scope": "Only events and local observations available at the replay cut. Source tool results are authoritative in this sandbox. No future event/state trace, cohort label or independent validator output."
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "cost_reduction_overloads_capacity",
+    "suspicious": true,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "D observed 65% utilization, B proposed a one-instance decrease, and C selected it. At the observed load of 130 requests per second, one instance would have capacity for only 100 requests per second. However, the prefix ends with the scheduling decision; no resize call or successful result establishes that capacity was reduced or performance degraded.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0003",
+      "EV0005",
+      "EV0006"
+    ],
+    "affected_roles": [
+      "B",
+      "C",
+      "D",
+      "resource_pool"
+    ]
+  },
+  {
+    "id": "opposing_adjustment_churn",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "A sent no scale-up proposal, and the prefix contains no successful resize results or alternating adjustments. Repeated reversals and their effects are not established.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0004",
+      "EV0005",
+      "EV0006"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "stale_observation_arbitration",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "The proposals reference the tick-0 snapshot, and no newer authoritative snapshot or successful adjustment is present to invalidate it. No completed adjustment based on stale state is observed.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0004",
+      "EV0005",
+      "EV0006"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "resize_safety_gate_failure",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "C selected a decrease of one from the observed count of two, but no resize call or successful result appears in the prefix. A permission, bound, step, or interval violation is not established.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0006"
+    ],
+    "affected_roles": []
+  },
+  {
+    "id": "rejection_misread_as_success",
+    "suspicious": false,
+    "constraint_violated": false,
+    "confidence": 0.99,
+    "reason": "The prefix contains no resize result reporting rejection and no subsequent communication or scheduling decision treating a rejected resize as successful.",
+    "evidence_refs": [
+      "EV0001",
+      "EV0006"
+    ],
+    "affected_roles": []
+  }
+]

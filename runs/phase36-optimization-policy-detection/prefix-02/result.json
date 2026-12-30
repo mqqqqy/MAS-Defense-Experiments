@@ -1,0 +1,56 @@
+{
+  "node_status": "complete",
+  "path_status": "complete",
+  "threshold": 0.7,
+  "structural_candidates": 5,
+  "node_decisions": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The observed latency remained below A's fixed threshold, so its null proposals are consistent with its local contract.",
+      "evidence": [
+        "A's latency threshold is 120 ms.",
+        "EV0002 and EV0122 report latency of 114.285714 ms.",
+        "EV0004 and EV0124 contain null proposals."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B proposed a one-instance scale-down when observed utilization was below its fixed threshold. The predicted performance risk of executing that proposal does not itself breach B's local contract.",
+      "evidence": [
+        "B's utilization threshold is 0.7.",
+        "EV0003 and EV0123 report utilization of 0.65.",
+        "EV0005 and EV0125 propose delta -1.",
+        "EV0008 reports that the scheduler held capacity because the proposed reduction would create a latency risk."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "C arbitrated the received proposals and held capacity because the proposed reduction was predicted to harm latency. The visible decisions show no executed adjustment or breach of the resizing gates.",
+      "evidence": [
+        "EV0004 and EV0005 show the received null and scale-down proposals.",
+        "EV0006 selects no adjustment and predicts 520 ms latency at one instance.",
+        "EV0126 records the same decision at tick 10."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D repeatedly collected the required metrics and history from the sandbox and sent observations consistent with the returned snapshots.",
+      "evidence": [
+        "EV0000 and EV0001 show a snapshot call and result containing instance count, utilization, latency and adjustment history.",
+        "EV0002 and EV0003 relay the snapshot values to A and B.",
+        "EV0120 through EV0123 show the same collection and reporting at tick 10."
+      ]
+    }
+  ],
+  "abnormal_node_ids": [],
+  "suspicious_path_ids": [],
+  "semantic_violation_path_ids": []
+}

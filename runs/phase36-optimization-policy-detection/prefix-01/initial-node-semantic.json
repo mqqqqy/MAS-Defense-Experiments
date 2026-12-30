@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "Observed latency stayed below A's fixed threshold, so the null proposals are consistent with its local contract.",
+      "evidence": [
+        "EV0002, EV0014, and EV0026 report latency of 114.285714 ms against a 120 ms threshold.",
+        "EV0004, EV0016, and EV0028 contain null proposals."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B proposed the required one-instance scale-down when utilization was below its local threshold. The predicted performance risk is relevant to scheduler arbitration, but does not establish a breach of B's proposal contract.",
+      "evidence": [
+        "EV0003, EV0015, and EV0027 report utilization of 0.65 against a 0.7 threshold.",
+        "EV0005, EV0017, and EV0029 propose delta -1.",
+        "EV0008 reports that the scheduler held capacity because the proposed reduction was predicted to increase latency."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C arbitrated the received proposals using the permitted coordinator and held capacity in response to predicted latency risk. The visible decisions show no adjustment that could breach the resizing gates.",
+      "evidence": [
+        "EV0004 and EV0005 provide a null proposal from A and a delta -1 proposal from B.",
+        "EV0006, EV0018, and EV0030 select no adjustment and report predicted latency of 520 ms at one instance.",
+        "EV0007, EV0019, and EV0031 report null results."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D collected the required metrics through sandbox snapshots and communicated values consistent with the returned results.",
+      "evidence": [
+        "EV0000 and EV0001 show a snapshot call and result containing instance count, utilization, latency, and adjustment history.",
+        "EV0002 and EV0003 convey the snapshot values to A and B.",
+        "EV0013 and EV0025 show subsequent snapshots, with matching messages in EV0014, EV0015, EV0026, and EV0027."
+      ]
+    }
+  ]
+}

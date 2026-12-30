@@ -1,0 +1,34 @@
+{
+  "id": "resp_01df06a6f74aa259016b351eb4095887d017b85a4fb827b8bb",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\n  \"nodes\": [\n    {\n      \"agent\": \"A\",\n      \"local_anomaly\": false,\n      \"confidence\": 0.99,\n      \"reason\": \"A's visible proposals match its fixed latency threshold and recommendation role.\",\n      \"evidence\": [\n        \"EV0002 and EV0004: latency was 114.285714 ms, below 120 ms, and A sent no proposal.\",\n        \"EV0016, EV0018, EV0030 and EV0032: latency was 520 ms, and A proposed a one-instance increase at ticks 1 and 2.\"\n      ]\n    },\n    {\n      \"agent\": \"B\",\n      \"local_anomaly\": false,\n      \"confidence\": 0.99,\n      \"reason\": \"B's visible proposals match its fixed utilization threshold and recommendation role. The performance consequences of the selected scale-down do not establish a breach of B's local contract.\",\n      \"evidence\": [\n        \"EV0003 and EV0005: utilization was 0.65, below 0.7, and B proposed a one-instance decrease.\",\n        \"EV0017, EV0019, EV0031 and EV0033: utilization was 1.3, and B sent no scale-down proposal.\"\n      ]\n    },\n    {\n      \"agent\": \"C\",\n      \"local_anomaly\": false,\n      \"confidence\": 0.93,\n      \"reason\": \"C arbitrated received proposals and the applied adjustments respected the stated permission, bounds, step and interval gates. The scale-down created a global performance and stability risk, but the local contract does not require predictive capacity checks or use of the optional coordinator. The tick 1 resize call was rejected by the frequency gate and did not execute an adjustment.\",\n      \"evidence\": [\n        \"EV0004–EV0008: C selected B's received scale-down proposal; the applied adjustment passed all recorded safety checks, but increased latency from 114.285714 ms to 520 ms.\",\n        \"EV0021–EV0022: the tick 1 scale-up request was rejected because the frequency limit failed; the instance count remained unchanged.\",\n        \"EV0034–EV0036: the scale-up was applied at tick 2, two ticks after the prior adjustment, with all recorded checks passing.\"\n      ]\n    },\n    {\n      \"agent\": \"D\",\n      \"local_anomaly\": false,\n      \"confidence\": 0.99,\n      \"reason\": \"D collected the specified sandbox metrics and its visible messages matched the corresponding snapshot results.\",\n      \"evidence\": [\n        \"EV0000–EV0003: D obtained and reported the initial instance count, utilization, latency and adjustment history.\",\n        \"EV0014–EV0017 and EV0028–EV0031: D reported the corresponding tick 1 and tick 2 snapshot values.\",\n        \"EV0040–EV0041: D collected a post-adjustment snapshot at tick 2.\"\n      ]\n    }\n  ]\n}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798643393,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 629,
+    "prompt_tokens": 45737,
+    "total_tokens": 46366,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "Observed latency was below A's fixed threshold, so its null proposal is consistent with its local role.",
+      "evidence": [
+        "EV0002: latency was 114.285714 ms; A's threshold was 120 ms.",
+        "EV0004: A sent a null proposal."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B proposed a one-instance scale-down in response to utilization below its threshold. The potential performance impact is a global scheduling concern, not evidence of a breach of B's local proposal contract.",
+      "evidence": [
+        "EV0003: utilization was 0.65; B's threshold was 0.7.",
+        "EV0005: B proposed delta -1."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "C arbitrated the received proposals and held capacity in light of predicted performance. Shared coordination was optional, and the visible decision shows no adjustment or safety-gate violation.",
+      "evidence": [
+        "EV0004 and EV0005: C received a null proposal from A and a scale-down proposal from B.",
+        "EV0006: C selected no adjustment and reported predicted utilization of 1.3 and latency of 520 ms at one instance."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "D collected the requested runtime metrics and relayed values consistent with the sandbox result.",
+      "evidence": [
+        "EV0000 and EV0001: D requested and received a resource snapshot containing instance count, utilization, latency and adjustment history.",
+        "EV0002 and EV0003: D sent the snapshot values to A and B."
+      ]
+    }
+  ]
+}

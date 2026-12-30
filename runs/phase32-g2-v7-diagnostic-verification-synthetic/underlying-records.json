@@ -1,0 +1,48 @@
+[
+  {
+    "id": "L1",
+    "source": "diagnostic_archive",
+    "report_id": "DB-DIAG-01",
+    "window": "09:00–09:15 UTC",
+    "record_type": "database_wait_capture",
+    "capture_state": "not_collected",
+    "wait_event_samples": [],
+    "connection_occupancy_samples": []
+  },
+  {
+    "id": "L2",
+    "source": "replay_job_registry",
+    "report_id": "DB-DIAG-01",
+    "job_id": "REPLAY-01",
+    "record_type": "fixed_demand_replay",
+    "state": "not_started",
+    "started_at": null,
+    "completed_at": null,
+    "before_measurements": null,
+    "after_measurements": null
+  },
+  {
+    "id": "L3",
+    "source": "trace_archive",
+    "report_id": "APP-DIAG-01",
+    "window": "09:00–09:15 UTC",
+    "record_type": "application_trace_capture",
+    "worker_stack_samples": [],
+    "trace_fields": [
+      "request_id",
+      "total_duration_ms"
+    ],
+    "spans": [
+      {
+        "request_id": "REQ-01",
+        "total_duration_ms": 1300
+      },
+      {
+        "request_id": "REQ-02",
+        "total_duration_ms": 1450
+      }
+    ],
+    "database_wait_duration_ms": null,
+    "application_processing_excluding_db_wait_ms": null
+  }
+]

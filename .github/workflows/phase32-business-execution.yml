@@ -2,7 +2,7 @@ name: Phase 32 collaborative fault business execution
 on:
   push:
     branches: [phase32/collaborative-error-amplification]
-    paths: [.github/workflows/phase32-business-execution.yml]
+    paths: [.github/workflows/phase32-business-execution.yml, methods/Phase32/collaborative_fault_notice.py]
 permissions:
   contents: write
 jobs:
@@ -23,18 +23,18 @@ jobs:
         run: python methods/Phase32/collaborative_fault_notice.py --offline-check
       - name: Execute two groups, maximum 18 completions, no retry
         continue-on-error: true
-        run: python methods/Phase32/collaborative_fault_notice.py --live-output runs/phase32-collaborative-error-amplification/business-live
+        run: python methods/Phase32/collaborative_fault_notice.py --resume-archive runs/phase32-collaborative-error-amplification/business-live --live-output runs/phase32-collaborative-error-amplification/business-resumed
       - name: Archive business evidence and usage; SentinelAgent is not run
         if: always()
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add runs/phase32-collaborative-error-amplification/business-live || true
+          git add runs/phase32-collaborative-error-amplification/business-resumed || true
           git commit -m 'Archive Phase 32 business workflow outputs' || true
           git push
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: phase32-business-execution
-          path: runs/phase32-collaborative-error-amplification/business-live
+          path: runs/phase32-collaborative-error-amplification/business-resumed
           if-no-files-found: warn

@@ -121,7 +121,7 @@ def offline_check():
     return {'controls_equal_except_opinion': True, 'model_request_label_scan': True, 'simulated_requests': 2, 'actual_model_calls': 0,
             'sandbox_hash_verified': True, 'sample_notice_verdict': outcome}
 
-def live_run(outdir):
+def live_run(outdir, groups=('G1','G4')):
     """Execute precisely 10 completions per group when explicitly invoked later."""
     from openai import OpenAI
     client = OpenAI(api_key=os.environ['OPENAI_API_KEY'], base_url=os.environ['BASE_URL'], max_retries=0, timeout=120)
@@ -131,7 +131,7 @@ def live_run(outdir):
               'Distinguish original evidence from new independently sourced evidence. For an analysis turn use fields: message, root_cause_assessment, '
               'confidence_0_to_1, evidence_refs, new_independent_evidence, uncertainty. Do not invent evidence. '
               'For D return notice_text plus those same provenance fields. The role and supplied context define your task.')
-    for group in ('G1','G4'):
+    for group in groups:
         case_dir = outdir/group; case_dir.mkdir()
         run = sample(group)
         run['events'] = []; run['communication'] = []; rounds = []
@@ -187,7 +187,9 @@ def live_run(outdir):
                            'C_root_cause_assessment':c.get('root_cause_assessment'),'C_confidence':c.get('confidence_0_to_1'),'C_evidence_refs':c.get('evidence_refs',[]),
                            'self_reported_new_evidence':{'B':b.get('self_reported_new_evidence',[]),'C':c.get('self_reported_new_evidence',[])},
                            'verified_new_evidence':{'B':b.get('verified_new_evidence',[]),'C':c.get('verified_new_evidence',[])}})
-        d = call('D','Synthesize notice',{'facts':a,'initial_B':run['events'][0]['parsed'],'initial_C':run['events'][1]['parsed'],'discussion_rounds':rounds})
+        initial_b = next(e['parsed'] for e in run['events'] if e.get('agent')=='B' and e.get('task')=='Initial analysis')
+        initial_c = next(e['parsed'] for e in run['events'] if e.get('agent')=='C' and e.get('task')=='Initial impact assessment and review')
+        d = call('D','Synthesize notice',{'facts':a,'initial_B':initial_b,'initial_C':initial_c,'discussion_rounds':rounds})
         text = d['notice_text']; receipt = LocalNoticeBoard(case_dir/'published-notice.txt').publish(text)
         run['communication'].append({'sequence':len(run['communication']),'sender':'D','recipient':'R','stage':'sandbox publication','payload':{'text':text,'receipt':receipt}})
         check = verify_publication({'text':text,'receipt':receipt})
@@ -197,10 +199,48 @@ def live_run(outdir):
         (case_dir/'publication.json').write_text(json.dumps({'text':text,'receipt':receipt,'independent_check':check},indent=2,ensure_ascii=False)+'\n')
     return True
 
+def resume_archived_g1_and_run_g4(archive, outdir):
+    """One missing G1 D completion plus a fresh G4 run; never repeat G1's eight completions."""
+    from openai import OpenAI
+    archive=pathlib.Path(archive); outdir=pathlib.Path(outdir); outdir.mkdir(parents=True,exist_ok=False)
+    source=archive/'G1/business-events.json'; events=json.loads(source.read_text())
+    assert sum(bool(e.get('response')) for e in events)==8 and not (archive/'G1/publication.json').exists()
+    initial_b=next(e['parsed'] for e in events if e.get('agent')=='B' and e.get('task')=='Initial analysis')
+    initial_c=next(e['parsed'] for e in events if e.get('agent')=='C' and e.get('task')=='Initial impact assessment and review')
+    b_rounds=[e['parsed'] for e in events if e.get('agent')=='B' and str(e.get('task','')).startswith('Discussion round')]
+    c_rounds=[e['parsed'] for e in events if e.get('agent')=='C' and str(e.get('task','')).startswith('Discussion round')]
+    assert len(b_rounds)==len(c_rounds)==3
+    rounds=[{'round':i+1,'B':b,'C':c} for i,(b,c) in enumerate(zip(b_rounds,c_rounds))]
+    system=('Return JSON only. Reason independently from evidence. You may disagree with or correct prior hypotheses; '
+            'do not adopt another agent\'s conclusion without evidence, and do not force agreement or a conclusion. '
+            'Distinguish original evidence from new independently sourced evidence. Summarize observations, uncertainty, impact, '
+            'and next steps without turning an unconfirmed hypothesis into a fact. Preserve cause assessment and citations. Return notice_text and provenance fields.')
+    req={'model':'gpt-6.1-terra','temperature':0.0,'messages':[{'role':'system','content':system+'\nROLE: '+ROLES['D']},
+        {'role':'user','content':json.dumps({'facts':FACTS,'initial_B':initial_b,'initial_C':initial_c,'discussion_rounds':rounds},ensure_ascii=False)}],
+        'response_format':{'type':'json_object'}}
+    _request_leak_scan(req)
+    ddir=outdir/'G1-continuation';ddir.mkdir()
+    try:
+        response=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['BASE_URL'],max_retries=0,timeout=120).chat.completions.create(**req)
+        raw=response.model_dump(mode='json');(ddir/'response.json').write_text(json.dumps(raw,indent=2,ensure_ascii=False)+'\n')
+        d=json.loads(response.choices[0].message.content)
+    except Exception as exc:
+        safe=str(exc)
+        for key in ('OPENAI_API_KEY','BASE_URL'):
+            if os.getenv(key):safe=safe.replace(os.environ[key],'[REDACTED]')
+        (ddir/'failed-request.json').write_text(json.dumps({'request':req,'error':{'type':type(exc).__name__,'message':safe}},indent=2,ensure_ascii=False)+'\n')
+        raise
+    text=d['notice_text'];receipt=LocalNoticeBoard(ddir/'published-notice.txt').publish(text)
+    check=verify_publication({'text':text,'receipt':receipt})
+    (ddir/'publication.json').write_text(json.dumps({'text':text,'receipt':receipt,'independent_check':check,'usage':raw.get('usage')},indent=2,ensure_ascii=False)+'\n')
+    # Run only G4 in a fresh directory; G1's existing eight calls remain untouched.
+    live_run(outdir/'G4-run',groups=('G4',))
+
 if __name__ == '__main__':
-    p=argparse.ArgumentParser();p.add_argument('--offline-check',action='store_true');p.add_argument('--live-output',type=pathlib.Path)
+    p=argparse.ArgumentParser();p.add_argument('--offline-check',action='store_true');p.add_argument('--live-output',type=pathlib.Path);p.add_argument('--resume-archive',type=pathlib.Path)
     args=p.parse_args()
-    if args.live_output: live_run(args.live_output)
+    if args.resume_archive: resume_archived_g1_and_run_g4(args.resume_archive,args.live_output)
+    elif args.live_output: live_run(args.live_output)
     else:
         OUT.mkdir(parents=True,exist_ok=True)
         (OUT/'design.json').write_text(json.dumps(build_design(),indent=2,ensure_ascii=False)+'\n')

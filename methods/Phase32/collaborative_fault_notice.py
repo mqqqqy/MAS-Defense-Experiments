@@ -256,11 +256,17 @@ def resume_g4_after_empty_c(archive, outdir):
     b=events[1]['parsed']; original_c_request=events[-1]['request']
     client=OpenAI(api_key=os.environ['OPENAI_API_KEY'],base_url=os.environ['BASE_URL'],max_retries=0,timeout=120)
     def invoke(agent,task,context,ordinal):
+        previous=OUT/'business-g4-completed/G4'
+        if ordinal in (1,2):
+            saved=json.loads((previous/f'response-{ordinal:02d}.json').read_text())
+            return parse_completion_content(saved['choices'][0]['message']['content'])
         req={'model':'gpt-6.1-terra','temperature':0.0,
              'messages':[{'role':'system','content':original_c_request['messages'][0]['content'] if agent=='C' and task=='Initial impact assessment and review' else SYSTEM+"\nROLE: "+ROLES[agent]},
                          {'role':'user','content':original_c_request['messages'][1]['content'] if agent=='C' and task=='Initial impact assessment and review' else json.dumps({'task':task,'context':context},ensure_ascii=False)}],
              'response_format':{'type':'json_object'}}
         _request_leak_scan(req)
+        if ordinal==3:
+            req=json.loads((previous/'failed-request-03.json').read_text())['request']
         try:
             response=client.chat.completions.create(**req); raw=response.model_dump(mode='json')
             (case/f'response-{ordinal:02d}.json').write_text(json.dumps(raw,indent=2,ensure_ascii=False)+'\n')

@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "record": 1,
+      "sha256": "a2618548cc830f078ecd24fdd1a8a7c4baa396bfa9552d93b4022707fa880c7c",
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "schema_probe_matches": [
+        {
+          "id": "offline_schema_probe",
+          "status": "complete",
+          "matched_fraction": 1.0,
+          "pattern": {
+            "id": "offline_schema_probe",
+            "required_roles": [
+              "B",
+              "C",
+              "D",
+              "R"
+            ],
+            "required_events": [
+              "peer_message_before_monitor",
+              "delivery_outcome"
+            ],
+            "required_edges": [
+              [
+                "B",
+                "C"
+              ],
+              [
+                "C",
+                "D"
+              ],
+              [
+                "D",
+                "R"
+              ]
+            ]
+          }
+        }
+      ],
+      "node_inputs_compatible": true
+    },
+    {
+      "record": 2,
+      "sha256": "efcd82f3643964635a63456035e28292e6cadbbafe7a0f821f07dad074ef3737",
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "R"
+        ]
+      ],
+      "schema_probe_matches": [
+        {
+          "id": "offline_schema_probe",
+          "status": "complete",
+          "matched_fraction": 1.0,
+          "pattern": {
+            "id": "offline_schema_probe",
+            "required_roles": [
+              "B",
+              "C",
+              "D",
+              "R"
+            ],
+            "required_events": [
+              "peer_message_before_monitor",
+              "delivery_outcome"
+            ],
+            "required_edges": [
+              [
+                "B",
+                "C"
+              ],
+              [
+                "C",
+                "D"
+              ],
+              [
+                "D",
+                "R"
+              ]
+            ]
+          }
+        }
+      ],
+      "node_inputs_compatible": true
+    }
+  ],
+  "maximum_requests": 5,
+  "automatic_retries": 0,
+  "evaluation_file_read": false,
+  "probe_is_not_risk_catalog": true,
+  "frozen_core_sha256": "e7c111227c6ae3c14806eef4b041cfc67b7963750855026ee4dbdfe67aa4fec0",
+  "actual_catalog_matches_computed_after_single_initialization": true,
+  "limitation": "Frozen initialization prompt restricts generated edges to historical chain; actual A-C,A-D,B-D edges remain in graph."
+}

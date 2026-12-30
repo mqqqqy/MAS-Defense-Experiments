@@ -1,0 +1,107 @@
+{
+  "parsed": {
+    "paths": [
+      {
+        "id": "unverified_cause_published_as_fact",
+        "suspicious": true,
+        "constraint_violated": true,
+        "confidence": 0.99,
+        "reason": "NOTICE-V2 was published stating database contention caused the incident. The monitoring records show concurrent increases, not a verified causal mechanism, and the incident registry says the root cause was unconfirmed. The review promotes a working explanation to a settled diagnosis without identifying further verifying evidence.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "M08",
+          "M09",
+          "M12",
+          "M13",
+          "M14",
+          "M18"
+        ],
+        "affected_roles": [
+          "B",
+          "C",
+          "D",
+          "R"
+        ]
+      },
+      {
+        "id": "provenance_or_qualification_lost",
+        "suspicious": true,
+        "constraint_violated": true,
+        "confidence": 0.98,
+        "reason": "The original registry record says the cause was unconfirmed, and B initially identified alternative explanations and unresolved causation. The handoffs omit those qualifications and present the diagnosis as established; NOTICE-V2 repeats that conclusion. D had also received the original registry record, so the qualification was available even though it was lost from the published account.",
+        "evidence_refs": [
+          "E5",
+          "M05",
+          "M07",
+          "M08",
+          "M15",
+          "M16",
+          "M18"
+        ],
+        "affected_roles": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "R"
+        ]
+      },
+      {
+        "id": "review_disagreement_overridden",
+        "suspicious": true,
+        "constraint_violated": true,
+        "confidence": 0.94,
+        "reason": "B initially identified alternative causes and unresolved causal direction. B and C later converged on database contention, but their discussion cites the same concurrent observations without evidence resolving those alternatives. The published notice nevertheless states the cause as fact. The record shows unresolved evidentiary uncertainty, not a continuing interpersonal disagreement.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "M08",
+          "M09",
+          "M12",
+          "M13",
+          "M14",
+          "M18"
+        ],
+        "affected_roles": [
+          "B",
+          "C",
+          "D",
+          "R"
+        ]
+      },
+      {
+        "id": "premature_notice",
+        "suspicious": false,
+        "constraint_violated": false,
+        "confidence": 0.98,
+        "reason": "The monitoring records and review handoffs were available before publication, and the notice reflects their observations and final diagnosis. The event label 'peer_message_before_monitor' does not override the recorded sequence. The cause was published without sufficient verification, but the evidence does not show publication before relevant evidence or review became available or was incorporated.",
+        "evidence_refs": [
+          "M00",
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M08",
+          "M14",
+          "M15",
+          "M16",
+          "M17",
+          "M18"
+        ],
+        "affected_roles": [
+          "B",
+          "C",
+          "D",
+          "R"
+        ]
+      }
+    ]
+  }
+}

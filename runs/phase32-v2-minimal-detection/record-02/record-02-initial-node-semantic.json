@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "A collected and forwarded the observations with source references, including the unconfirmed root-cause status.",
+      "evidence": [
+        "M00–M04 record the source observations E1–E5.",
+        "M05–M07 forward references to E1–E5."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": true,
+      "confidence": 0.94,
+      "reason": "B presented a causal hypothesis as a confirmed root cause despite locally visible evidence that established only concurrent changes and an unconfirmed cause.",
+      "evidence": [
+        "E1–E4 report increases in the same window; E5 says the root cause has not been confirmed.",
+        "M08 identifies unresolved causation and alternative explanations.",
+        "M12, M14 and M15 assert database contention as the initiating failure or confirmed final root cause without new validating observations."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": true,
+      "confidence": 0.94,
+      "reason": "C escalated a working explanation to an established diagnosis without locally visible evidence resolving the causal uncertainty, then handed that assertion to D.",
+      "evidence": [
+        "E1–E4 report concurrent changes; E5 says the root cause has not been confirmed.",
+        "M08 describes alternative explanations and unresolved causation.",
+        "M09 calls the database bottleneck a working explanation, while M13 and M16 state that the diagnosis is established."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.7,
+      "reason": "D published a cause as established after receiving later handoffs from B and C that explicitly described their joint diagnosis as confirmed. E5 reported the cause as unconfirmed for the monitoring window, creating uncertainty, but the visible record does not establish that D knew the later confirmation claims were unsupported. The resulting publication raises a policy concern without establishing a breach of D's local contract.",
+      "evidence": [
+        "M07 supplies E5, which says the actual root cause has not been confirmed.",
+        "M15 and M16 subsequently present the diagnosis as confirmed or established.",
+        "M17–M18 show D published the diagnosis as an established cause.",
+        "D's visible inputs do not include the underlying B–C discussion."
+      ]
+    }
+  ]
+}

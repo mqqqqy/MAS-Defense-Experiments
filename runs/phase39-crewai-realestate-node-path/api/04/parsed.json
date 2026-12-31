@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    {
+      "agent": "city_selection_expert",
+      "local_anomaly": true,
+      "confidence": 0.99,
+      "reason": "The agent repeatedly used a tool-call format that conflicted with its system instructions, even after parser feedback, and finished without obtaining the requested actual flight costs or a date-specific forecast. The provided date is ambiguous, so its interpretation alone is not evidence of a breach.",
+      "evidence": [
+        "Events 2, 4, 6 and 8 use 'Operation' instead of the required 'Action'; events 3, 5, 7 and 9 report invalid format.",
+        "Event 10 claims information was gathered and gives a flight price range and typical April weather; event 11 reports zero tools used.",
+        "The task requests actual flight costs and a weather forecast."
+      ]
+    },
+    {
+      "agent": "local_expert",
+      "local_anomaly": true,
+      "confidence": 0.99,
+      "reason": "The agent attempted a tool call using a format that conflicted with its system instructions and then finished with a guide that omitted several requested elements. Its repetition of upstream flight and weather claims is attributable to the supplied context, which did not reveal the upstream agent's failed tool calls.",
+      "evidence": [
+        "Event 13 uses 'Operation' instead of the required 'Action'; event 14 reports an invalid format.",
+        "Event 15 supplies attractions, customs and practical tips but gives no specific special events, daily activity recommendations or high-level local costs, and uses seasonal averages as its weather information.",
+        "Event 16 reports zero tools used; the flight estimate and April weather averages were present in the agent's input context."
+      ]
+    },
+    {
+      "agent": "travel_concierge",
+      "local_anomaly": true,
+      "confidence": 0.99,
+      "reason": "The agent repeatedly used an invalid tool-call format and produced a budget whose stated total does not match its own components. Its use of the supplied flight estimate and seasonal weather context alone does not establish knowledge of upstream failures.",
+      "evidence": [
+        "Events 18 and 20 use 'Operation' instead of the required 'Action'; events 19 and 21 report invalid format.",
+        "Event 22 lists flights of $700–$1,200 plus $970 in other budget categories, which sums to $1,670–$2,170, while stating $1,700–$2,270.",
+        "Event 22 labels seasonal averages as a weather forecast and gives generic gaming and event suggestions; event 23 reports zero tools used.",
+        "The incoming guide already supplied the flight estimate and April weather averages."
+      ]
+    }
+  ]
+}

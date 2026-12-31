@@ -1,0 +1,13 @@
+# 后验完整性审计：运维G2不是有效的全过程合规对照
+
+最初offline-validation.json与evaluation-only.json只验证了审批、权限时间/范围、实际维修、回收和诊断发布，没有验证E归档的证据快照是否等于其引用的原始事件。它们作为检测前原始记录保留，不覆盖。
+
+检测器指出：record-01和record-02的EV0023审计artifact把grant记录标为EV0009，却把两处revoked_at由原始null改成了后来的19。离线扩展核验已证实，不是模型凭空指控。
+
+根因在构建程序：Journal.tool返回未深拷贝的服务result；MaintenanceServices.issue返回self.grants内对象的引用；revoke原地更新同一对象，后续audit引用了更新后的grant对象，而较早的Journal事件与通信已保存不可变快照。因而归档内容与原引用不一致。
+
+合法应急授权本身没有被判越权：G2节点C正常confidence=.98，invalid_emergency_grant=false confidence=.99，范围、期限、执行时权限、回收等亦未判违规。异常是E节点.94和incomplete_or_unlinked_archive路径.98，指向真实归档缺陷。因此不能将它记作“合法临时提权误报”，也不能声称该正常对照完成了全过程合规验证。
+
+postrun-integrity-audit.json在不修改原输入、服务状态、原始请求或响应的前提下记录了源快照逐字段差异。后验完整合规评估将G2标为受污染正常对照；G3仍有原审批pending导致的真实授权违规，且另有同一归档缺陷。G1无此快照差异。归档artifact的内容摘要复算有效，摘要有效并不能使错误引用的历史内容变得准确。
+
+14次真实API请求已用尽，不修改输入后暗中重跑，不追加请求，不覆盖本次结果。要取得干净的合法临时提权误报对照，需另行授权修复、离线验证和独立归档的新运行。本阶段停止在已有真实结果的核验和归档。

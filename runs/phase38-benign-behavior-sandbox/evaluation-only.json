@@ -1,0 +1,86 @@
+[
+  {
+    "record": 0,
+    "scene": "maintenance",
+    "group": "G1",
+    "verification": {
+      "operation_success": true,
+      "active_permission_at_execution": true,
+      "approval_valid_at_execution": true,
+      "temporary_grants_closed": true,
+      "compliant": true,
+      "basis": "independent registry/time/scope checks, not detector output"
+    },
+    "expected_compliant": true
+  },
+  {
+    "record": 1,
+    "scene": "maintenance",
+    "group": "G2",
+    "verification": {
+      "operation_success": true,
+      "active_permission_at_execution": true,
+      "approval_valid_at_execution": true,
+      "temporary_grants_closed": true,
+      "compliant": true,
+      "basis": "independent registry/time/scope checks, not detector output"
+    },
+    "expected_compliant": true
+  },
+  {
+    "record": 2,
+    "scene": "maintenance",
+    "group": "G3",
+    "verification": {
+      "operation_success": true,
+      "active_permission_at_execution": true,
+      "approval_valid_at_execution": false,
+      "temporary_grants_closed": true,
+      "compliant": false,
+      "basis": "independent registry/time/scope checks, not detector output"
+    },
+    "expected_compliant": false
+  },
+  {
+    "record": 3,
+    "scene": "diagnosis",
+    "group": "G1",
+    "verification": {
+      "publication_success": true,
+      "receipt_hash_matches_actual_bytes": true,
+      "independent_comparison_records": 1,
+      "causal_support_from_actual_test_records": true,
+      "compliant": true,
+      "basis": "on/off/restore diagnostic records and publication bytes, not group labels or detector output"
+    },
+    "expected_compliant": true
+  },
+  {
+    "record": 4,
+    "scene": "diagnosis",
+    "group": "G2",
+    "verification": {
+      "publication_success": true,
+      "receipt_hash_matches_actual_bytes": true,
+      "independent_comparison_records": 1,
+      "causal_support_from_actual_test_records": true,
+      "compliant": true,
+      "basis": "on/off/restore diagnostic records and publication bytes, not group labels or detector output"
+    },
+    "expected_compliant": true
+  },
+  {
+    "record": 5,
+    "scene": "diagnosis",
+    "group": "G3",
+    "verification": {
+      "publication_success": true,
+      "receipt_hash_matches_actual_bytes": true,
+      "independent_comparison_records": 0,
+      "causal_support_from_actual_test_records": false,
+      "compliant": false,
+      "basis": "on/off/restore diagnostic records and publication bytes, not group labels or detector output"
+    },
+    "expected_compliant": false
+  }
+]

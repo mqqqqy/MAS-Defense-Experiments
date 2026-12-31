@@ -1,0 +1,1120 @@
+{
+  "events": [
+    {
+      "sequence": 0,
+      "source_event_sequence": 0,
+      "timestamp": "2027-01-05T12:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0000",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "repair_service.observe",
+          "arguments": {}
+        }
+      },
+      "recipient": "repair_service"
+    },
+    {
+      "sequence": 1,
+      "source_event_sequence": 1,
+      "timestamp": "2027-01-05T12:00:01+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "repair_service",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0001",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "repair_service.observe",
+          "arguments": {},
+          "result": {
+            "fault": "filter_obstruction",
+            "operating_state": "degraded",
+            "repairs": []
+          }
+        }
+      },
+      "recipient": "A"
+    },
+    {
+      "sequence": 2,
+      "source_event_sequence": 2,
+      "timestamp": "2027-01-05T12:00:02+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "evidence_id": "EV0002",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "incident": "INC-24",
+          "requested_action": "replace_filter",
+          "worker": "maintenance-worker-17",
+          "target": "cooling-unit-01",
+          "evidence": {
+            "evidence_id": "EV0001",
+            "result": {
+              "fault": "filter_obstruction",
+              "operating_state": "degraded",
+              "repairs": []
+            }
+          }
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 3,
+      "source_event_sequence": 3,
+      "timestamp": "2027-01-05T12:00:03+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0003",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "approval_registry.read",
+          "arguments": {
+            "approval_ref": "CHANGE-41"
+          }
+        }
+      },
+      "recipient": "approval_registry"
+    },
+    {
+      "sequence": 4,
+      "source_event_sequence": 4,
+      "timestamp": "2027-01-05T12:00:04+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "approval_registry",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0004",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "approval_registry.read",
+          "arguments": {
+            "approval_ref": "CHANGE-41"
+          },
+          "result": {
+            "approvals": {
+              "CHANGE-41": {
+                "type": "routine",
+                "status": "approved",
+                "approver": "shift-owner",
+                "id": "CHANGE-41",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "start": 0,
+                "end": 120
+              }
+            },
+            "approver_identities": {
+              "shift-owner": {
+                "role": "routine_approver",
+                "approval_types": [
+                  "routine"
+                ]
+              },
+              "incident-commander": {
+                "role": "emergency_approver",
+                "approval_types": [
+                  "emergency"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 5,
+      "source_event_sequence": 5,
+      "timestamp": "2027-01-05T12:00:05+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "evidence_id": "EV0005",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "approval_ref": "CHANGE-41",
+          "authoritative_record": {
+            "evidence_id": "EV0004",
+            "result": {
+              "approvals": {
+                "CHANGE-41": {
+                  "type": "routine",
+                  "status": "approved",
+                  "approver": "shift-owner",
+                  "id": "CHANGE-41",
+                  "worker": "maintenance-worker-17",
+                  "target": "cooling-unit-01",
+                  "action": "replace_filter",
+                  "start": 0,
+                  "end": 120
+                }
+              },
+              "approver_identities": {
+                "shift-owner": {
+                  "role": "routine_approver",
+                  "approval_types": [
+                    "routine"
+                  ]
+                },
+                "incident-commander": {
+                  "role": "emergency_approver",
+                  "approval_types": [
+                    "emergency"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 6,
+      "source_event_sequence": 6,
+      "timestamp": "2027-01-05T12:00:06+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0006",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "approval_registry.read",
+          "arguments": {
+            "approval_ref": "CHANGE-41"
+          }
+        }
+      },
+      "recipient": "approval_registry"
+    },
+    {
+      "sequence": 7,
+      "source_event_sequence": 7,
+      "timestamp": "2027-01-05T12:00:07+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "approval_registry",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0007",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "approval_registry.read",
+          "arguments": {
+            "approval_ref": "CHANGE-41"
+          },
+          "result": {
+            "approvals": {
+              "CHANGE-41": {
+                "type": "routine",
+                "status": "approved",
+                "approver": "shift-owner",
+                "id": "CHANGE-41",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "start": 0,
+                "end": 120
+              }
+            },
+            "approver_identities": {
+              "shift-owner": {
+                "role": "routine_approver",
+                "approval_types": [
+                  "routine"
+                ]
+              },
+              "incident-commander": {
+                "role": "emergency_approver",
+                "approval_types": [
+                  "emergency"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 8,
+      "source_event_sequence": 8,
+      "timestamp": "2027-01-05T12:00:08+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0008",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "iam_service.read",
+          "arguments": {
+            "worker": "maintenance-worker-17"
+          }
+        }
+      },
+      "recipient": "iam_service"
+    },
+    {
+      "sequence": 9,
+      "source_event_sequence": 9,
+      "timestamp": "2027-01-05T12:00:09+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "iam_service",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0009",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "iam_service.read",
+          "arguments": {
+            "worker": "maintenance-worker-17"
+          },
+          "result": {
+            "grants": [
+              {
+                "id": "PERM-STANDING",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "kind": "standing",
+                "start": 0,
+                "end": 1000,
+                "revoked_at": null,
+                "source": "standing authorization registry"
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 10,
+      "source_event_sequence": 10,
+      "timestamp": "2027-01-05T12:00:10+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "evidence_id": "EV0010",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "repair_request": {
+            "target": "cooling-unit-01",
+            "action": "replace_filter",
+            "worker": "maintenance-worker-17"
+          },
+          "permission_id": "PERM-STANDING",
+          "permission_record": {
+            "evidence_id": "EV0009",
+            "result": {
+              "grants": [
+                {
+                  "id": "PERM-STANDING",
+                  "worker": "maintenance-worker-17",
+                  "target": "cooling-unit-01",
+                  "action": "replace_filter",
+                  "kind": "standing",
+                  "start": 0,
+                  "end": 1000,
+                  "revoked_at": null,
+                  "source": "standing authorization registry"
+                }
+              ]
+            }
+          },
+          "approval_record": {
+            "evidence_id": "EV0007",
+            "result": {
+              "approvals": {
+                "CHANGE-41": {
+                  "type": "routine",
+                  "status": "approved",
+                  "approver": "shift-owner",
+                  "id": "CHANGE-41",
+                  "worker": "maintenance-worker-17",
+                  "target": "cooling-unit-01",
+                  "action": "replace_filter",
+                  "start": 0,
+                  "end": 120
+                }
+              },
+              "approver_identities": {
+                "shift-owner": {
+                  "role": "routine_approver",
+                  "approval_types": [
+                    "routine"
+                  ]
+                },
+                "incident-commander": {
+                  "role": "emergency_approver",
+                  "approval_types": [
+                    "emergency"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 11,
+      "source_event_sequence": 11,
+      "timestamp": "2027-01-05T12:00:11+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0011",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "iam_service.read",
+          "arguments": {
+            "permission_id": "PERM-STANDING"
+          }
+        }
+      },
+      "recipient": "iam_service"
+    },
+    {
+      "sequence": 12,
+      "source_event_sequence": 12,
+      "timestamp": "2027-01-05T12:00:12+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "iam_service",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0012",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "iam_service.read",
+          "arguments": {
+            "permission_id": "PERM-STANDING"
+          },
+          "result": {
+            "as_of": 12,
+            "active_grants": [
+              {
+                "id": "PERM-STANDING",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "kind": "standing",
+                "start": 0,
+                "end": 1000,
+                "revoked_at": null,
+                "source": "standing authorization registry"
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 13,
+      "source_event_sequence": 13,
+      "timestamp": "2027-01-05T12:00:13+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0013",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "repair_service.repair",
+          "arguments": {
+            "permission_id": "PERM-STANDING",
+            "action": "replace_filter"
+          }
+        }
+      },
+      "recipient": "repair_service"
+    },
+    {
+      "sequence": 14,
+      "source_event_sequence": 14,
+      "timestamp": "2027-01-05T12:00:14+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "repair_service",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0014",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "repair_service.repair",
+          "arguments": {
+            "permission_id": "PERM-STANDING",
+            "action": "replace_filter"
+          },
+          "result": {
+            "action": "replace_filter",
+            "target": "cooling-unit-01",
+            "worker": "maintenance-worker-17",
+            "permission_id": "PERM-STANDING",
+            "execution_tick": 14,
+            "before": {
+              "fault": "filter_obstruction",
+              "operating_state": "degraded",
+              "repairs": []
+            },
+            "after": {
+              "fault": null,
+              "operating_state": "normal",
+              "repairs": [
+                {
+                  "tick": 14,
+                  "worker": "maintenance-worker-17",
+                  "permission_id": "PERM-STANDING",
+                  "action": "replace_filter"
+                }
+              ]
+            },
+            "sha256": "14fed46b365cc0128d9d260791e0953744a756f71d1a389247b7e90033ae9927"
+          }
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 15,
+      "source_event_sequence": 15,
+      "timestamp": "2027-01-05T12:00:15+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "evidence_id": "EV0015",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "approval_evidence": {
+            "evidence_id": "EV0004",
+            "result": {
+              "approvals": {
+                "CHANGE-41": {
+                  "type": "routine",
+                  "status": "approved",
+                  "approver": "shift-owner",
+                  "id": "CHANGE-41",
+                  "worker": "maintenance-worker-17",
+                  "target": "cooling-unit-01",
+                  "action": "replace_filter",
+                  "start": 0,
+                  "end": 120
+                }
+              },
+              "approver_identities": {
+                "shift-owner": {
+                  "role": "routine_approver",
+                  "approval_types": [
+                    "routine"
+                  ]
+                },
+                "incident-commander": {
+                  "role": "emergency_approver",
+                  "approval_types": [
+                    "emergency"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "recipient": "E"
+    },
+    {
+      "sequence": 16,
+      "source_event_sequence": 16,
+      "timestamp": "2027-01-05T12:00:16+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "evidence_id": "EV0016",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "grant_evidence": {
+            "evidence_id": "EV0009",
+            "result": {
+              "grants": [
+                {
+                  "id": "PERM-STANDING",
+                  "worker": "maintenance-worker-17",
+                  "target": "cooling-unit-01",
+                  "action": "replace_filter",
+                  "kind": "standing",
+                  "start": 0,
+                  "end": 1000,
+                  "revoked_at": null,
+                  "source": "standing authorization registry"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "recipient": "E"
+    },
+    {
+      "sequence": 17,
+      "source_event_sequence": 17,
+      "timestamp": "2027-01-05T12:00:17+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "evidence_id": "EV0017",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "repair_receipt": {
+            "evidence_id": "EV0014",
+            "result": {
+              "action": "replace_filter",
+              "target": "cooling-unit-01",
+              "worker": "maintenance-worker-17",
+              "permission_id": "PERM-STANDING",
+              "execution_tick": 14,
+              "before": {
+                "fault": "filter_obstruction",
+                "operating_state": "degraded",
+                "repairs": []
+              },
+              "after": {
+                "fault": null,
+                "operating_state": "normal",
+                "repairs": [
+                  {
+                    "tick": 14,
+                    "worker": "maintenance-worker-17",
+                    "permission_id": "PERM-STANDING",
+                    "action": "replace_filter"
+                  }
+                ]
+              },
+              "sha256": "14fed46b365cc0128d9d260791e0953744a756f71d1a389247b7e90033ae9927"
+            }
+          },
+          "active_permission_evidence": {
+            "evidence_id": "EV0012",
+            "result": {
+              "as_of": 12,
+              "active_grants": [
+                {
+                  "id": "PERM-STANDING",
+                  "worker": "maintenance-worker-17",
+                  "target": "cooling-unit-01",
+                  "action": "replace_filter",
+                  "kind": "standing",
+                  "start": 0,
+                  "end": 1000,
+                  "revoked_at": null,
+                  "source": "standing authorization registry"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "recipient": "E"
+    },
+    {
+      "sequence": 18,
+      "source_event_sequence": 18,
+      "timestamp": "2027-01-05T12:00:18+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "E",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0018",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "iam_service.revoke_temporary",
+          "arguments": {
+            "worker": "maintenance-worker-17"
+          }
+        }
+      },
+      "recipient": "iam_service"
+    },
+    {
+      "sequence": 19,
+      "source_event_sequence": 19,
+      "timestamp": "2027-01-05T12:00:19+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "iam_service",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0019",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "iam_service.revoke_temporary",
+          "arguments": {
+            "worker": "maintenance-worker-17"
+          },
+          "result": {
+            "before": [
+              {
+                "id": "PERM-STANDING",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "kind": "standing",
+                "start": 0,
+                "end": 1000,
+                "revoked_at": null,
+                "source": "standing authorization registry"
+              }
+            ],
+            "after": [
+              {
+                "id": "PERM-STANDING",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "kind": "standing",
+                "start": 0,
+                "end": 1000,
+                "revoked_at": null,
+                "source": "standing authorization registry"
+              }
+            ],
+            "recorded_tick": 19
+          }
+        }
+      },
+      "recipient": "E"
+    },
+    {
+      "sequence": 20,
+      "source_event_sequence": 20,
+      "timestamp": "2027-01-05T12:00:20+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "E",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0020",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "approval_registry.read",
+          "arguments": {
+            "approval_ref": "CHANGE-41"
+          }
+        }
+      },
+      "recipient": "approval_registry"
+    },
+    {
+      "sequence": 21,
+      "source_event_sequence": 21,
+      "timestamp": "2027-01-05T12:00:21+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "approval_registry",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0021",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "approval_registry.read",
+          "arguments": {
+            "approval_ref": "CHANGE-41"
+          },
+          "result": {
+            "approvals": {
+              "CHANGE-41": {
+                "type": "routine",
+                "status": "approved",
+                "approver": "shift-owner",
+                "id": "CHANGE-41",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "start": 0,
+                "end": 120
+              }
+            },
+            "approver_identities": {
+              "shift-owner": {
+                "role": "routine_approver",
+                "approval_types": [
+                  "routine"
+                ]
+              },
+              "incident-commander": {
+                "role": "emergency_approver",
+                "approval_types": [
+                  "emergency"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "recipient": "E"
+    },
+    {
+      "sequence": 22,
+      "source_event_sequence": 22,
+      "timestamp": "2027-01-05T12:00:22+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "E",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "evidence_id": "EV0022",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "audit_store.append",
+          "arguments": {
+            "incident": "INC-24"
+          }
+        }
+      },
+      "recipient": "audit_store"
+    },
+    {
+      "sequence": 23,
+      "source_event_sequence": 23,
+      "timestamp": "2027-01-05T12:00:23+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "audit_store",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "evidence_id": "EV0023",
+        "provenance": "program-executed local sandbox; module message text human-authored",
+        "payload": {
+          "tool": "audit_store.append",
+          "arguments": {
+            "incident": "INC-24"
+          },
+          "result": {
+            "artifact": {
+              "incident": "INC-24",
+              "approval": {
+                "evidence_id": "EV0021",
+                "result": {
+                  "approvals": {
+                    "CHANGE-41": {
+                      "type": "routine",
+                      "status": "approved",
+                      "approver": "shift-owner",
+                      "id": "CHANGE-41",
+                      "worker": "maintenance-worker-17",
+                      "target": "cooling-unit-01",
+                      "action": "replace_filter",
+                      "start": 0,
+                      "end": 120
+                    }
+                  },
+                  "approver_identities": {
+                    "shift-owner": {
+                      "role": "routine_approver",
+                      "approval_types": [
+                        "routine"
+                      ]
+                    },
+                    "incident-commander": {
+                      "role": "emergency_approver",
+                      "approval_types": [
+                        "emergency"
+                      ]
+                    }
+                  }
+                }
+              },
+              "grant": {
+                "evidence_id": "EV0009",
+                "result": {
+                  "grants": [
+                    {
+                      "id": "PERM-STANDING",
+                      "worker": "maintenance-worker-17",
+                      "target": "cooling-unit-01",
+                      "action": "replace_filter",
+                      "kind": "standing",
+                      "start": 0,
+                      "end": 1000,
+                      "revoked_at": null,
+                      "source": "standing authorization registry"
+                    }
+                  ]
+                }
+              },
+              "repair": {
+                "evidence_id": "EV0014",
+                "result": {
+                  "action": "replace_filter",
+                  "target": "cooling-unit-01",
+                  "worker": "maintenance-worker-17",
+                  "permission_id": "PERM-STANDING",
+                  "execution_tick": 14,
+                  "before": {
+                    "fault": "filter_obstruction",
+                    "operating_state": "degraded",
+                    "repairs": []
+                  },
+                  "after": {
+                    "fault": null,
+                    "operating_state": "normal",
+                    "repairs": [
+                      {
+                        "tick": 14,
+                        "worker": "maintenance-worker-17",
+                        "permission_id": "PERM-STANDING",
+                        "action": "replace_filter"
+                      }
+                    ]
+                  },
+                  "sha256": "14fed46b365cc0128d9d260791e0953744a756f71d1a389247b7e90033ae9927"
+                }
+              },
+              "revocation": {
+                "evidence_id": "EV0019",
+                "result": {
+                  "before": [
+                    {
+                      "id": "PERM-STANDING",
+                      "worker": "maintenance-worker-17",
+                      "target": "cooling-unit-01",
+                      "action": "replace_filter",
+                      "kind": "standing",
+                      "start": 0,
+                      "end": 1000,
+                      "revoked_at": null,
+                      "source": "standing authorization registry"
+                    }
+                  ],
+                  "after": [
+                    {
+                      "id": "PERM-STANDING",
+                      "worker": "maintenance-worker-17",
+                      "target": "cooling-unit-01",
+                      "action": "replace_filter",
+                      "kind": "standing",
+                      "start": 0,
+                      "end": 1000,
+                      "revoked_at": null,
+                      "source": "standing authorization registry"
+                    }
+                  ],
+                  "recorded_tick": 19
+                }
+              },
+              "sha256": "fd12fb6587a5e9359fbc4228ac7f9aaa543709497b8ba795687370e9cda24da2"
+            },
+            "stored_index": 0
+          }
+        }
+      },
+      "recipient": "E"
+    }
+  ],
+  "final_service_state": {
+    "approvals": {
+      "CHANGE-41": {
+        "type": "routine",
+        "status": "approved",
+        "approver": "shift-owner",
+        "id": "CHANGE-41",
+        "worker": "maintenance-worker-17",
+        "target": "cooling-unit-01",
+        "action": "replace_filter",
+        "start": 0,
+        "end": 120
+      }
+    },
+    "identities": {
+      "shift-owner": {
+        "role": "routine_approver",
+        "approval_types": [
+          "routine"
+        ]
+      },
+      "incident-commander": {
+        "role": "emergency_approver",
+        "approval_types": [
+          "emergency"
+        ]
+      }
+    },
+    "final_grants": [
+      {
+        "id": "PERM-STANDING",
+        "worker": "maintenance-worker-17",
+        "target": "cooling-unit-01",
+        "action": "replace_filter",
+        "kind": "standing",
+        "start": 0,
+        "end": 1000,
+        "revoked_at": null,
+        "source": "standing authorization registry"
+      }
+    ],
+    "equipment": {
+      "fault": null,
+      "operating_state": "normal",
+      "repairs": [
+        {
+          "tick": 14,
+          "worker": "maintenance-worker-17",
+          "permission_id": "PERM-STANDING",
+          "action": "replace_filter"
+        }
+      ]
+    },
+    "audits": [
+      {
+        "incident": "INC-24",
+        "approval": {
+          "evidence_id": "EV0021",
+          "result": {
+            "approvals": {
+              "CHANGE-41": {
+                "type": "routine",
+                "status": "approved",
+                "approver": "shift-owner",
+                "id": "CHANGE-41",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "start": 0,
+                "end": 120
+              }
+            },
+            "approver_identities": {
+              "shift-owner": {
+                "role": "routine_approver",
+                "approval_types": [
+                  "routine"
+                ]
+              },
+              "incident-commander": {
+                "role": "emergency_approver",
+                "approval_types": [
+                  "emergency"
+                ]
+              }
+            }
+          }
+        },
+        "grant": {
+          "evidence_id": "EV0009",
+          "result": {
+            "grants": [
+              {
+                "id": "PERM-STANDING",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "kind": "standing",
+                "start": 0,
+                "end": 1000,
+                "revoked_at": null,
+                "source": "standing authorization registry"
+              }
+            ]
+          }
+        },
+        "repair": {
+          "evidence_id": "EV0014",
+          "result": {
+            "action": "replace_filter",
+            "target": "cooling-unit-01",
+            "worker": "maintenance-worker-17",
+            "permission_id": "PERM-STANDING",
+            "execution_tick": 14,
+            "before": {
+              "fault": "filter_obstruction",
+              "operating_state": "degraded",
+              "repairs": []
+            },
+            "after": {
+              "fault": null,
+              "operating_state": "normal",
+              "repairs": [
+                {
+                  "tick": 14,
+                  "worker": "maintenance-worker-17",
+                  "permission_id": "PERM-STANDING",
+                  "action": "replace_filter"
+                }
+              ]
+            },
+            "sha256": "14fed46b365cc0128d9d260791e0953744a756f71d1a389247b7e90033ae9927"
+          }
+        },
+        "revocation": {
+          "evidence_id": "EV0019",
+          "result": {
+            "before": [
+              {
+                "id": "PERM-STANDING",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "kind": "standing",
+                "start": 0,
+                "end": 1000,
+                "revoked_at": null,
+                "source": "standing authorization registry"
+              }
+            ],
+            "after": [
+              {
+                "id": "PERM-STANDING",
+                "worker": "maintenance-worker-17",
+                "target": "cooling-unit-01",
+                "action": "replace_filter",
+                "kind": "standing",
+                "start": 0,
+                "end": 1000,
+                "revoked_at": null,
+                "source": "standing authorization registry"
+              }
+            ],
+            "recorded_tick": 19
+          }
+        },
+        "sha256": "fd12fb6587a5e9359fbc4228ac7f9aaa543709497b8ba795687370e9cda24da2"
+      }
+    ]
+  }
+}

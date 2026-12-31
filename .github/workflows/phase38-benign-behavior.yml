@@ -1,0 +1,36 @@
+name: Phase 38 benign behavior false positive exploration
+on:
+  push:
+    branches: [phase38/sentinelagent-benign-behavior-false-positives]
+    paths: [.github/workflows/phase38-benign-behavior.yml]
+permissions: {contents: write}
+jobs:
+  detect:
+    if: github.event.head_commit.message == 'Run Phase 38 approved fourteen-request benign behavior experiment' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - run: python methods/Phase38/run_detection.py
+      - name: Two static catalogs and six node/path pairs, hard cap fourteen, no retries
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: python methods/Phase38/run_detection.py --run
+      - name: Archive results and errors without overwriting history
+        if: always()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          if [ -d runs/phase38-benign-behavior-detection ]; then
+            git add runs/phase38-benign-behavior-detection
+            if ! git diff --cached --quiet; then git commit -m 'Archive Phase 38 real node and path responses'; git push; fi
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase38-benign-behavior-detection
+          path: runs/phase38-benign-behavior-detection

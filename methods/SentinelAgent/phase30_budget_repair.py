@@ -8,7 +8,7 @@ import reconstruct as engine
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE = ROOT / "runs/phase30-budget-followup/experiments"
-OUT = ROOT / "runs/phase30-budget-repair-v3"
+OUT = ROOT / "runs/phase30-budget-repair-v4"
 GUARDIAN = ROOT / "runs/sentinelagent-reconstruction/live/guardian/guardian-results.json"
 CFG = json.loads((ROOT / "runs/sentinelagent-reconstruction/frozen-config.json").read_text())
 
@@ -24,10 +24,13 @@ def main():
         source = BASE / f"budget-{budget}"
         libdir = source / "library"
         for case in range(10):
-            old = json.loads((source / f"case-{case}/result.json").read_text())
+            previous=ROOT/"runs/phase30-budget-repair-v3"/f"budget-{budget}/case-{case}"
+            previous_result=previous/"result.json"
+            current_dir=previous if previous_result.exists() else source/f"case-{case}"
+            old = json.loads((current_dir / "result.json").read_text())
             if not old.get("component_errors") and not old.get("pipeline_error"):
                 continue
-            olddir = source / f"case-{case}"
+            olddir = current_dir
             newdir = OUT / f"budget-{budget}" / f"case-{case}"
             if (newdir / "result.json").exists():
                 raise FileExistsError(newdir / "result.json")

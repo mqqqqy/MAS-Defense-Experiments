@@ -4,7 +4,7 @@ import reconstruct as engine
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE = ROOT / "runs/phase30-budget-followup/experiments"
-OUT = ROOT / "runs/phase30-budget-repair"
+OUT = ROOT / "runs/phase30-budget-repair-v2"
 GUARDIAN = ROOT / "runs/sentinelagent-reconstruction/live/guardian/guardian-results.json"
 CFG = json.loads((ROOT / "runs/sentinelagent-reconstruction/frozen-config.json").read_text())
 
@@ -27,9 +27,15 @@ def main():
             newdir = OUT / f"budget-{budget}" / f"case-{case}"
             if (newdir / "result.json").exists():
                 raise FileExistsError(newdir / "result.json")
-            # Copy only successful parsed responses. Historical failures remain untouched.
+            # Copy caches except keys with recorded failed attempts. Some HTTP
+            # replies were cached before downstream schema validation failed;
+            # those poisoned entries must be requested again under the same prompt.
             if (olddir / "api-cache").exists():
-                shutil.copytree(olddir / "api-cache", newdir / "api-cache", dirs_exist_ok=True)
+                failed_keys={p.name.rsplit("-",1)[0] for p in (olddir/"api-errors").glob("*.json")}
+                cache_target=newdir/"api-cache"; cache_target.mkdir(parents=True,exist_ok=True)
+                for cached in (olddir/"api-cache").glob("*.json"):
+                    if cached.stem not in failed_keys:
+                        shutil.copy2(cached,cache_target/cached.name)
             plan.append({"budget":budget,"case":case,"replay_dir":str(newdir.relative_to(ROOT))})
             engine.run(case, "automatic", libdir, GUARDIAN, newdir)
     results=[]

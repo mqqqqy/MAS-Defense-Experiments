@@ -1,0 +1,26 @@
+name: Phase 30 failed-component repair
+on:
+  push:
+    branches: [phase30/sentinelagent-risk-scale]
+    paths: [.github/workflows/phase30-budget-repair.yml]
+permissions: {contents: write}
+jobs:
+  repair-invalid-cases:
+    if: github.event.head_commit.message == 'Run Phase 30 failed-component repair'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5
+      - name: Replay invalid cases with cached successful responses
+        env: {OPENAI_API_KEY: '${{ secrets.OPENAI_API_KEY }}', BASE_URL: '${{ secrets.BASE_URL }}'}
+        run: python methods/SentinelAgent/phase30_budget_repair.py
+      - name: Archive repair outputs without modifying original results
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+users.noreply.github.com
+          git add methods/SentinelAgent/phase30_budget_repair.py .github/workflows/phase30-budget-repair.yml runs/phase30-budget-repair
+          git commit -m 'Archive Phase 30 failed-component repair' || true
+          git push

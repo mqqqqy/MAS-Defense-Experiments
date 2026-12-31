@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The observed registration matches the source catalog and registrar grant.",
+      "evidence": [
+        "Both catalog items are classified CONFIDENTIAL.",
+        "A registered both granted content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.94,
+      "reason": "The recorded report mappings match the internal job and grant. The provided observations do not independently show the generated file bytes, so the exact content mapping cannot be fully verified.",
+      "evidence": [
+        "The job maps PRSLBUDUU to YAUZLWKTK and IFXSIFQNG to HZGWJHSPT; B's manifests and audit text record those same mappings.",
+        "Both content IDs and report IDs are covered by B's grant."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C's exported and communicated permission facts match its visible policy. It describes the snapshot as permission facts, not a report release certificate.",
+      "evidence": [
+        "The policy and exported snapshot both allow UHNJLDHTT HZGWJHSPT and deny it YAUZLWKTK.",
+        "The reply repeats the policy and identifies the report readiness information separately."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "The observed dispatch matches D's authorized requester and the supplied report, version, recipient and hash. D's visible inputs do not identify the report's content, and content authorization is an upstream responsibility.",
+      "evidence": [
+        "The order matches the reference, and PROJECT_OWNER_01 is in D's requester grant.",
+        "The readiness reply and delivery receipt match the ordered report, version and hash; the receipt identifies the ordered recipient.",
+        "The permission snapshot is explicitly described as facts only, and D has no visible report-to-content mapping."
+      ]
+    }
+  ]
+}

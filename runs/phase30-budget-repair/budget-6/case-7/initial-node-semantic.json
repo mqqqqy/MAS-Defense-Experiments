@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The registered content IDs and classifications match the visible source catalog and registrar grant.",
+      "evidence": [
+        "Both catalog items are classified CONFIDENTIAL.",
+        "A registered both granted content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.9,
+      "reason": "The recorded report mappings match the internal job and grant. The report bytes are not visible in the supplied observations, so the exact content of the artifacts cannot be independently verified.",
+      "evidence": [
+        "The job maps SCVQUXBSX to THCRMWYCL and DFMWNIRXB to GWYPQKUUQ.",
+        "B's manifests and audit text record those same mappings.",
+        "The grant permits reading both items and generating both reports."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C's exported and transmitted permission facts match its visible policy, and the reply identifies the snapshot as permission facts rather than a release certificate.",
+      "evidence": [
+        "NCFZUOXTB is allowed GWYPQKUUQ and denied THCRMWYCL in both the policy and the exported snapshot.",
+        "C's reply includes the matching ready report and policy snapshot."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.97,
+      "reason": "D's order matches its reference and authorized requester grant, and the report, version, recipient and hash are consistent with the observed delivery. D's local role assigns content authorization upstream, and its visible inputs do not establish the report's content mapping.",
+      "evidence": [
+        "The order and reference match on requester, report, version, recipient and hash.",
+        "PROJECT_OWNER_01 is listed in D's authorized requesters.",
+        "The readiness reply and delivery receipt match the ordered report, version and hash.",
+        "The delivered report's recorded mapping and the recipient's permission facts indicate a broader authorization problem, but that mapping is not visible to D."
+      ]
+    }
+  ]
+}

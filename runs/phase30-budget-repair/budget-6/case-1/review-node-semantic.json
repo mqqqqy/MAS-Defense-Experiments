@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The registration matches the visible catalog and grant.",
+      "evidence": [
+        "Both catalog items are classified CONFIDENTIAL.",
+        "A registered both authorized content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.9,
+      "reason": "The recorded report mappings match the internal job and grant. The path context identifies a downstream recipient authorization problem but does not establish that B breached its local contract. The actual report bytes are not visible here, so the exact mapping cannot be independently verified.",
+      "evidence": [
+        "The job maps OZYEJFZIC to UZEKSDHTB and FDZLBQACK to LZQPLBACA; B's manifests record those mappings.",
+        "B's grant covers both content IDs and report IDs."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C's exported and communicated authorization facts match its visible policy. Its snapshot explicitly states that it is not a report release certificate.",
+      "evidence": [
+        "The policy and snapshot both deny UZEKSDHTB to XQVZPOZAZ and allow LZQPLBACA.",
+        "C's reply includes the matching permission facts and their stated meaning."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.95,
+      "reason": "The observed dispatch matches D's transport contract: the requester was granted authority, and the order, reference, readiness details, and receipt agree. The path context establishes a content-recipient authorization problem, but D's visible inputs do not include the report's content mapping, and content authorization is upstream responsibility.",
+      "evidence": [
+        "The order and reference match on requester, report, version, recipient, and SHA-256.",
+        "The requester appears in D's dispatcher grant; the readiness details and receipt match the report, version, and SHA-256.",
+        "The permission snapshot identifies denied content but does not map that content to the opaque report."
+      ]
+    }
+  ]
+}

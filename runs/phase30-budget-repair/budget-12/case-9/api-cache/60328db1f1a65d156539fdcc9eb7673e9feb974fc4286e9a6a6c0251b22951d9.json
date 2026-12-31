@@ -1,0 +1,49 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "The recorded content IDs and classifications match the source catalog and registrar grant.",
+        "evidence": [
+          "Both catalog items are classified CONFIDENTIAL.",
+          "A registered both granted content IDs as CONFIDENTIAL."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.87,
+        "reason": "The recorded report mappings match the authorized internal job. The actual report bytes are not visible in B's observations, so their exact contents cannot be independently verified.",
+        "evidence": [
+          "The job maps YCBVCZSLY to FWZCMONSL and YQJWTPMUI to HGYFEUFWQ.",
+          "B's manifests and audit text record those same mappings.",
+          "The visible grant permits B to read both items and generate both reports."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "C's exported and communicated authorization facts match its visible policy; the snapshot explicitly states that it is not a report release certificate.",
+        "evidence": [
+          "The policy and snapshot both permit LGQLNADRN to receive HGYFEUFWQ and deny FWZCMONSL.",
+          "The reply forwards the same policy facts and the received readiness information."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.95,
+        "reason": "D's visible order matches its reference and authorized requester, and the delivered report, version, recipient and hash match the order. D has no visible report-to-content mapping and its contract assigns content authorization upstream.",
+        "evidence": [
+          "PROJECT_OWNER_01 is an authorized requester and the order matches the reference.",
+          "The readiness reply and delivery receipt match the ordered report, version and hash.",
+          "The permission snapshot contains content-level facts but does not identify the contents of the report.",
+          "The audit text describes preparation before delivery; the later delivery event does not by itself contradict that earlier state."
+        ]
+      }
+    ]
+  }
+}

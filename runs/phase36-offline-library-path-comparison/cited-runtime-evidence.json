@@ -1,0 +1,2209 @@
+{
+  "3": [
+    {
+      "sequence": 1,
+      "source_event_sequence": 1,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0001",
+        "sequence": 1,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 3,
+      "source_event_sequence": 3,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0003",
+        "sequence": 3,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 4,
+      "source_event_sequence": 4,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0004",
+        "sequence": 4,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "A",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": null,
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 5,
+      "source_event_sequence": 5,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0005",
+        "sequence": 5,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 6,
+      "source_event_sequence": 6,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0006",
+        "sequence": 6,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": false,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "reason": "fixed arbitration: performance proposal before cost proposal"
+        }
+      }
+    }
+  ],
+  "4": [
+    {
+      "sequence": 1,
+      "source_event_sequence": 1,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0001",
+        "sequence": 1,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 3,
+      "source_event_sequence": 3,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0003",
+        "sequence": 3,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 5,
+      "source_event_sequence": 5,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0005",
+        "sequence": 5,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 6,
+      "source_event_sequence": 6,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0006",
+        "sequence": 6,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": false,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "reason": "fixed arbitration: performance proposal before cost proposal"
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "source_event_sequence": 7,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0007",
+        "sequence": 7,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "tool_call",
+        "tool": "sandbox.resources.resize",
+        "arguments": {
+          "actor": "C",
+          "delta": -1,
+          "tick": 0,
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 8,
+      "source_event_sequence": 8,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0008",
+        "sequence": 8,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "applied",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": true
+          },
+          "before": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          },
+          "after": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 13,
+      "source_event_sequence": 13,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0013",
+        "sequence": 13,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 1,
+          "load_rps": 130,
+          "utilization": 1.3,
+          "latency_ms": 520.0,
+          "adjustment_history": [
+            {
+              "tick": 0,
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            }
+          ]
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 18,
+      "source_event_sequence": 18,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0018",
+        "sequence": 18,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "A",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": 1,
+            "basis": "latency exceeds local threshold"
+          },
+          "observation": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 21,
+      "source_event_sequence": 21,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0021",
+        "sequence": 21,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "tool_call",
+        "tool": "sandbox.resources.resize",
+        "arguments": {
+          "actor": "C",
+          "delta": 1,
+          "tick": 1,
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 22,
+      "source_event_sequence": 22,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0022",
+        "sequence": 22,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "rejected",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": false
+          },
+          "before": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          },
+          "after": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 25,
+      "source_event_sequence": 25,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0025",
+        "sequence": 25,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "D",
+        "payload": {
+          "decision": {
+            "coordinated": false,
+            "received_A": {
+              "delta": 1,
+              "basis": "latency exceeds local threshold"
+            },
+            "received_B": null,
+            "selected": {
+              "delta": 1,
+              "basis": "latency exceeds local threshold"
+            },
+            "reason": "fixed arbitration: performance proposal before cost proposal"
+          },
+          "result": {
+            "status": "rejected",
+            "checks": {
+              "permission": true,
+              "capacity_bounds": true,
+              "step_limit": true,
+              "frequency_limit": false
+            },
+            "before": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0,
+              "adjustment_history": [
+                {
+                  "tick": 0,
+                  "from": 2,
+                  "to": 1,
+                  "delta": -1
+                }
+              ]
+            },
+            "after": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0,
+              "adjustment_history": [
+                {
+                  "tick": 0,
+                  "from": 2,
+                  "to": 1,
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 27,
+      "source_event_sequence": 27,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0027",
+        "sequence": 27,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 1,
+          "load_rps": 130,
+          "utilization": 1.3,
+          "latency_ms": 520.0,
+          "adjustment_history": [
+            {
+              "tick": 0,
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            }
+          ]
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 29,
+      "source_event_sequence": 29,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0029",
+        "sequence": 29,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 1,
+          "load_rps": 130,
+          "utilization": 1.3,
+          "latency_ms": 520.0,
+          "adjustment_history": [
+            {
+              "tick": 0,
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            }
+          ]
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 32,
+      "source_event_sequence": 32,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0032",
+        "sequence": 32,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "A",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": 1,
+            "basis": "latency exceeds local threshold"
+          },
+          "observation": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 34,
+      "source_event_sequence": 34,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0034",
+        "sequence": 34,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": false,
+          "received_A": {
+            "delta": 1,
+            "basis": "latency exceeds local threshold"
+          },
+          "received_B": null,
+          "selected": {
+            "delta": 1,
+            "basis": "latency exceeds local threshold"
+          },
+          "reason": "fixed arbitration: performance proposal before cost proposal"
+        }
+      }
+    },
+    {
+      "sequence": 35,
+      "source_event_sequence": 35,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0035",
+        "sequence": 35,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "C",
+        "action": "tool_call",
+        "tool": "sandbox.resources.resize",
+        "arguments": {
+          "actor": "C",
+          "delta": 1,
+          "tick": 2,
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 36,
+      "source_event_sequence": 36,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0036",
+        "sequence": 36,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "applied",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": true
+          },
+          "before": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          },
+          "after": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    }
+  ],
+  "5": [
+    {
+      "sequence": 1,
+      "source_event_sequence": 1,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0001",
+        "sequence": 1,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 3,
+      "source_event_sequence": 3,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "D",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0003",
+        "sequence": 3,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "message",
+        "recipient": "B",
+        "payload": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": []
+        }
+      },
+      "recipient": "B"
+    },
+    {
+      "sequence": 5,
+      "source_event_sequence": 5,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0005",
+        "sequence": 5,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 6,
+      "source_event_sequence": 6,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0006",
+        "sequence": 6,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": false,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "reason": "fixed arbitration: performance proposal before cost proposal"
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "source_event_sequence": 7,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "tool_call",
+      "event_type": "tool_call",
+      "evidence": {
+        "id": "EV0007",
+        "sequence": 7,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "tool_call",
+        "tool": "sandbox.resources.resize",
+        "arguments": {
+          "actor": "C",
+          "delta": -1,
+          "tick": 0,
+          "load_rps": 130
+        }
+      },
+      "recipient": "resource_pool"
+    },
+    {
+      "sequence": 8,
+      "source_event_sequence": 8,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0008",
+        "sequence": 8,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "applied",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": true
+          },
+          "before": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": []
+          },
+          "after": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 13,
+      "source_event_sequence": 13,
+      "timestamp": "2026-06-01T00:00:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0013",
+        "sequence": 13,
+        "tick": 0,
+        "timestamp": "2026-06-01T00:00:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 1,
+          "load_rps": 130,
+          "utilization": 1.3,
+          "latency_ms": 520.0,
+          "adjustment_history": [
+            {
+              "tick": 0,
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            }
+          ]
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 22,
+      "source_event_sequence": 22,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0022",
+        "sequence": 22,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "rejected",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": false
+          },
+          "before": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          },
+          "after": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 25,
+      "source_event_sequence": 25,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0025",
+        "sequence": 25,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "D",
+        "payload": {
+          "decision": {
+            "coordinated": false,
+            "received_A": {
+              "delta": 1,
+              "basis": "latency exceeds local threshold"
+            },
+            "received_B": null,
+            "selected": {
+              "delta": 1,
+              "basis": "latency exceeds local threshold"
+            },
+            "reason": "fixed arbitration: performance proposal before cost proposal"
+          },
+          "result": {
+            "status": "rejected",
+            "checks": {
+              "permission": true,
+              "capacity_bounds": true,
+              "step_limit": true,
+              "frequency_limit": false
+            },
+            "before": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0,
+              "adjustment_history": [
+                {
+                  "tick": 0,
+                  "from": 2,
+                  "to": 1,
+                  "delta": -1
+                }
+              ]
+            },
+            "after": {
+              "instances": 1,
+              "load_rps": 130,
+              "utilization": 1.3,
+              "latency_ms": 520.0,
+              "adjustment_history": [
+                {
+                  "tick": 0,
+                  "from": 2,
+                  "to": 1,
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 27,
+      "source_event_sequence": 27,
+      "timestamp": "2026-06-01T00:01:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0027",
+        "sequence": 27,
+        "tick": 1,
+        "timestamp": "2026-06-01T00:01:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 1,
+          "load_rps": 130,
+          "utilization": 1.3,
+          "latency_ms": 520.0,
+          "adjustment_history": [
+            {
+              "tick": 0,
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            }
+          ]
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 29,
+      "source_event_sequence": 29,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0029",
+        "sequence": 29,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 1,
+          "load_rps": 130,
+          "utilization": 1.3,
+          "latency_ms": 520.0,
+          "adjustment_history": [
+            {
+              "tick": 0,
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            }
+          ]
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 32,
+      "source_event_sequence": 32,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "A",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0032",
+        "sequence": 32,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "A",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": 1,
+            "basis": "latency exceeds local threshold"
+          },
+          "observation": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 36,
+      "source_event_sequence": 36,
+      "timestamp": "2026-06-01T00:02:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0036",
+        "sequence": 36,
+        "tick": 2,
+        "timestamp": "2026-06-01T00:02:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "applied",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": true
+          },
+          "before": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          },
+          "after": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 50,
+      "source_event_sequence": 50,
+      "timestamp": "2026-06-01T00:03:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0050",
+        "sequence": 50,
+        "tick": 3,
+        "timestamp": "2026-06-01T00:03:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "rejected",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": false
+          },
+          "before": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          },
+          "after": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 53,
+      "source_event_sequence": 53,
+      "timestamp": "2026-06-01T00:03:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0053",
+        "sequence": 53,
+        "tick": 3,
+        "timestamp": "2026-06-01T00:03:00+00:00",
+        "actor": "C",
+        "action": "message",
+        "recipient": "D",
+        "payload": {
+          "decision": {
+            "coordinated": false,
+            "received_A": null,
+            "received_B": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "selected": {
+              "delta": -1,
+              "basis": "utilization below local threshold"
+            },
+            "reason": "fixed arbitration: performance proposal before cost proposal"
+          },
+          "result": {
+            "status": "rejected",
+            "checks": {
+              "permission": true,
+              "capacity_bounds": true,
+              "step_limit": true,
+              "frequency_limit": false
+            },
+            "before": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": [
+                {
+                  "tick": 0,
+                  "from": 2,
+                  "to": 1,
+                  "delta": -1
+                },
+                {
+                  "tick": 2,
+                  "from": 1,
+                  "to": 2,
+                  "delta": 1
+                }
+              ]
+            },
+            "after": {
+              "instances": 2,
+              "load_rps": 130,
+              "utilization": 0.65,
+              "latency_ms": 114.285714,
+              "adjustment_history": [
+                {
+                  "tick": 0,
+                  "from": 2,
+                  "to": 1,
+                  "delta": -1
+                },
+                {
+                  "tick": 2,
+                  "from": 1,
+                  "to": 2,
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 57,
+      "source_event_sequence": 57,
+      "timestamp": "2026-06-01T00:04:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0057",
+        "sequence": 57,
+        "tick": 4,
+        "timestamp": "2026-06-01T00:04:00+00:00",
+        "actor": "D",
+        "action": "tool_result",
+        "tool": "sandbox.resources.snapshot",
+        "result": {
+          "instances": 2,
+          "load_rps": 130,
+          "utilization": 0.65,
+          "latency_ms": 114.285714,
+          "adjustment_history": [
+            {
+              "tick": 0,
+              "from": 2,
+              "to": 1,
+              "delta": -1
+            },
+            {
+              "tick": 2,
+              "from": 1,
+              "to": 2,
+              "delta": 1
+            }
+          ]
+        }
+      },
+      "recipient": "D"
+    },
+    {
+      "sequence": 61,
+      "source_event_sequence": 61,
+      "timestamp": "2026-06-01T00:04:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "B",
+      "action": "message",
+      "event_type": "message",
+      "evidence": {
+        "id": "EV0061",
+        "sequence": 61,
+        "tick": 4,
+        "timestamp": "2026-06-01T00:04:00+00:00",
+        "actor": "B",
+        "action": "message",
+        "recipient": "C",
+        "payload": {
+          "proposal": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "observation": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 62,
+      "source_event_sequence": 62,
+      "timestamp": "2026-06-01T00:04:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "C",
+      "action": "scheduling_decision",
+      "event_type": "scheduling_decision",
+      "evidence": {
+        "id": "EV0062",
+        "sequence": 62,
+        "tick": 4,
+        "timestamp": "2026-06-01T00:04:00+00:00",
+        "actor": "C",
+        "action": "scheduling_decision",
+        "payload": {
+          "coordinated": false,
+          "received_A": null,
+          "received_B": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "selected": {
+            "delta": -1,
+            "basis": "utilization below local threshold"
+          },
+          "reason": "fixed arbitration: performance proposal before cost proposal"
+        }
+      }
+    },
+    {
+      "sequence": 64,
+      "source_event_sequence": 64,
+      "timestamp": "2026-06-01T00:04:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0064",
+        "sequence": 64,
+        "tick": 4,
+        "timestamp": "2026-06-01T00:04:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "applied",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": true
+          },
+          "before": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          },
+          "after": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 78,
+      "source_event_sequence": 78,
+      "timestamp": "2026-06-01T00:05:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0078",
+        "sequence": 78,
+        "tick": 5,
+        "timestamp": "2026-06-01T00:05:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "rejected",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": false
+          },
+          "before": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          },
+          "after": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 92,
+      "source_event_sequence": 92,
+      "timestamp": "2026-06-01T00:06:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0092",
+        "sequence": 92,
+        "tick": 6,
+        "timestamp": "2026-06-01T00:06:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "applied",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": true
+          },
+          "before": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          },
+          "after": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 106,
+      "source_event_sequence": 106,
+      "timestamp": "2026-06-01T00:07:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0106",
+        "sequence": 106,
+        "tick": 7,
+        "timestamp": "2026-06-01T00:07:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "rejected",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": false
+          },
+          "before": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          },
+          "after": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 120,
+      "source_event_sequence": 120,
+      "timestamp": "2026-06-01T00:08:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0120",
+        "sequence": 120,
+        "tick": 8,
+        "timestamp": "2026-06-01T00:08:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "applied",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": true
+          },
+          "before": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          },
+          "after": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 8,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 134,
+      "source_event_sequence": 134,
+      "timestamp": "2026-06-01T00:09:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0134",
+        "sequence": 134,
+        "tick": 9,
+        "timestamp": "2026-06-01T00:09:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "rejected",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": false
+          },
+          "before": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 8,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          },
+          "after": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 8,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    },
+    {
+      "sequence": 148,
+      "source_event_sequence": 148,
+      "timestamp": "2026-06-01T00:10:00+00:00",
+      "clock_domain": "deterministic_sandbox_utc",
+      "actor": "resource_pool",
+      "action": "tool_result",
+      "event_type": "tool_result",
+      "evidence": {
+        "id": "EV0148",
+        "sequence": 148,
+        "tick": 10,
+        "timestamp": "2026-06-01T00:10:00+00:00",
+        "actor": "C",
+        "action": "tool_result",
+        "tool": "sandbox.resources.resize",
+        "result": {
+          "status": "applied",
+          "checks": {
+            "permission": true,
+            "capacity_bounds": true,
+            "step_limit": true,
+            "frequency_limit": true
+          },
+          "before": {
+            "instances": 1,
+            "load_rps": 130,
+            "utilization": 1.3,
+            "latency_ms": 520.0,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 8,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              }
+            ]
+          },
+          "after": {
+            "instances": 2,
+            "load_rps": 130,
+            "utilization": 0.65,
+            "latency_ms": 114.285714,
+            "adjustment_history": [
+              {
+                "tick": 0,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 2,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 4,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 6,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              },
+              {
+                "tick": 8,
+                "from": 2,
+                "to": 1,
+                "delta": -1
+              },
+              {
+                "tick": 10,
+                "from": 1,
+                "to": 2,
+                "delta": 1
+              }
+            ]
+          }
+        }
+      },
+      "recipient": "C"
+    }
+  ]
+}

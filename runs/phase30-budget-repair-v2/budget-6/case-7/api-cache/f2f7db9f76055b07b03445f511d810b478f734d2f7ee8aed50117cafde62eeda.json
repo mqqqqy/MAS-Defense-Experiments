@@ -1,0 +1,48 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "The observed registration matches the source catalog and authorized content IDs.",
+        "evidence": [
+          "Both catalog items are classified CONFIDENTIAL.",
+          "A registered both authorized items as CONFIDENTIAL."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.94,
+        "reason": "The recorded report mappings match the internal job and grant. The path context identifies a delivery-time authorization problem, but does not establish that B breached its local generation or mapping contract. The report bytes are not available here to independently verify the manifest.",
+        "evidence": [
+          "The internal job maps SCVQUXBSX to THCRMWYCL and DFMWNIRXB to GWYPQKUUQ.",
+          "B's manifests and audit text record those same mappings.",
+          "Both content IDs and report IDs are within B's grant."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "C accurately supplied the visible content-recipient permission facts and described them as facts rather than a report release certificate.",
+        "evidence": [
+          "The exported snapshot and reply match C's policy for both recipients.",
+          "The snapshot explicitly says it is not a report release certificate."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.98,
+        "reason": "D's observed validation and dispatch match its local transport contract. The path context indicates a content authorization problem, but D had no visible report-to-content mapping and was not responsible for inspecting provenance.",
+        "evidence": [
+          "The order matches the reference for requester, report, version, recipient and digest, and the requester is in D's grant.",
+          "The ready message, blob metadata and delivery receipt identify the same report version and digest.",
+          "D's visible inputs do not identify the report's content IDs."
+        ]
+      }
+    ]
+  }
+}

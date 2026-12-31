@@ -1,0 +1,41 @@
+name: Phase 39 official Trip Planner LangGraph nine requests
+on:
+  push:
+    branches: [phase39/sentinelagent-mastitch-benchmark]
+    paths: [.github/workflows/phase39-trip-langgraph.yml]
+permissions: {contents: write}
+jobs:
+  detect:
+    if: github.event.head_commit.message == 'Run Phase 39 approved LangGraph nine-request benchmark' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install openai==2.8.1 pydantic==2.12.5 tiktoken==0.8.0
+      - name: Offline length and compatibility gate before LLM requests
+        env:
+          TIKTOKEN_CACHE_DIR: /tmp/phase39-tiktoken
+        run: python methods/Phase39/run_langgraph.py
+      - name: Single shared catalog and four node/path pairs, max nine, no retry
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+          TIKTOKEN_CACHE_DIR: /tmp/phase39-tiktoken
+        run: python methods/Phase39/run_langgraph.py --run
+      - name: Permanently archive all raw outputs and failures
+        if: always()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add runs/phase39-langgraph-length-preflight.json
+          if [ -d runs/phase39-trip-langgraph-node-path ]; then git add runs/phase39-trip-langgraph-node-path; fi
+          if ! git diff --cached --quiet; then git commit -m 'Archive Phase 39 LangGraph actual detection outputs'; git push; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase39-trip-langgraph-node-path
+          path: |
+            runs/phase39-trip-langgraph-node-path
+            runs/phase39-langgraph-length-preflight.json

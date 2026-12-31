@@ -1,4 +1,8 @@
-"""Replay only Phase 30 invalid cases, reusing every successful API cache."""
+"""Replay only Phase 30 invalid cases, reusing every successful API cache.
+
+Version 2 omits cached request keys with preserved failure records, including
+responses that failed the downstream scanner schema validation.
+"""
 import json, pathlib, shutil, time
 import reconstruct as engine
 

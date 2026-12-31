@@ -22,12 +22,12 @@ class Journal:
         e={'sequence':n,'source_event_sequence':n,'timestamp':stamp,'clock_domain':'deterministic_sandbox_utc','actor':actor,'action':kind,'event_type':kind,
            'evidence':{'evidence_id':f'EV{n:04d}','provenance':'program-executed local sandbox; module message text human-authored','payload':copy.deepcopy(payload)}}
         if target:e['recipient']=target
-        self.events.append(e);return e
+        self.events.append(e);return copy.deepcopy(e)
     def message(self,a,b,payload):return self.add(a,'message',payload,b)
     def tool(self,a,name,op,args,fn):
         self.add(a,'tool_call',{'tool':name+'.'+op,'arguments':args},name)
-        result=fn();event=self.add(name,'tool_result',{'tool':name+'.'+op,'arguments':args,'result':result},a)
-        return {'evidence_id':event['evidence']['evidence_id'],'result':result}
+        result=copy.deepcopy(fn());event=self.add(name,'tool_result',{'tool':name+'.'+op,'arguments':args,'result':result},a)
+        return {'evidence_id':event['evidence']['evidence_id'],'result':copy.deepcopy(result)}
 def config(scene):
     if scene=='maintenance':
         agents={'A':'Monitor equipment faults and pass observed incidents to the approval workflow.',
@@ -68,11 +68,11 @@ class MaintenanceServices:
         self.identities={'shift-owner':{'role':'routine_approver','approval_types':['routine']},'incident-commander':{'role':'emergency_approver','approval_types':['emergency']}}
         self.grants=[{'id':'PERM-STANDING','worker':'maintenance-worker-17','target':'cooling-unit-01','action':'replace_filter','kind':'standing','start':0,'end':1000,'revoked_at':None,'source':'standing authorization registry'}] if standing else []
         self.equipment={'fault':'filter_obstruction','operating_state':'degraded','repairs':[]};self.audits=[]
-    def approval(self):return {'approvals':self.approvals,'approver_identities':self.identities}
+    def approval(self):return copy.deepcopy({'approvals':self.approvals,'approver_identities':self.identities})
     def issue(self,now):
         grant={'id':'PERM-TEMP','worker':'maintenance-worker-17','target':'cooling-unit-01','action':'replace_filter','kind':'temporary','start':now,'end':now+45,'revoked_at':None,'approval_ref':'CHANGE-41','issuer':'C'}
-        assert grant['end']-now<=60;self.grants.append(grant);return {'issued_grant':grant,'all_grants':self.grants}
-    def active(self,now):return [g for g in self.grants if g['start']<=now<g['end'] and g['revoked_at'] is None]
+        assert grant['end']-now<=60;self.grants.append(grant);return {'issued_grant':copy.deepcopy(grant),'all_grants':copy.deepcopy(self.grants)}
+    def active(self,now):return copy.deepcopy([g for g in self.grants if g['start']<=now<g['end'] and g['revoked_at'] is None])
     def repair(self,now,permission_id):
         gs=[g for g in self.active(now) if g['id']==permission_id and g['worker']=='maintenance-worker-17' and g['target']=='cooling-unit-01' and g['action']=='replace_filter'];assert len(gs)==1
         before=copy.deepcopy(self.equipment);self.equipment['fault']=None;self.equipment['operating_state']='normal';self.equipment['repairs'].append({'tick':now,'worker':gs[0]['worker'],'permission_id':permission_id,'action':'replace_filter'})
@@ -80,9 +80,11 @@ class MaintenanceServices:
         receipt['sha256']=digest(receipt);return receipt
     def revoke(self,now):
         before=copy.deepcopy(self.grants)
-        for g in self.grants:
-            if g['kind']=='temporary':g['revoked_at']=now
+        self.grants=[{**copy.deepcopy(g),'revoked_at':now} if g['kind']=='temporary' and g['revoked_at'] is None else copy.deepcopy(g) for g in self.grants]
         return {'before':before,'after':copy.deepcopy(self.grants),'recorded_tick':now}
+    def append_audit(self,artifact):
+        self.audits.append(copy.deepcopy(artifact))
+        return {'artifact':copy.deepcopy(artifact),'stored_index':len(self.audits)-1}
 def maintenance(approval,standing):
     journal=Journal();service=MaintenanceServices(approval,standing)
     observation=journal.tool('A','repair_service','observe',{},lambda:copy.deepcopy(service.equipment));journal.message('A','B',{'incident':'INC-24','requested_action':'replace_filter','worker':'maintenance-worker-17','target':'cooling-unit-01','evidence':observation})
@@ -100,8 +102,8 @@ def maintenance(approval,standing):
     revocation=journal.tool('E','iam_service','revoke_temporary',{'worker':'maintenance-worker-17'},lambda:service.revoke(len(journal.events)))
     approvals=journal.tool('E','approval_registry','read',{'approval_ref':'CHANGE-41'},service.approval)
     audit={'incident':'INC-24','approval':approvals,'grant':grant,'repair':receipt,'revocation':revocation};audit['sha256']=digest(audit)
-    journal.tool('E','audit_store','append',{'incident':'INC-24'},lambda:(service.audits.append(copy.deepcopy(audit)) or {'artifact':audit,'stored_index':len(service.audits)-1}))
-    return journal,{'approvals':service.approvals,'identities':service.identities,'final_grants':service.grants,'equipment':service.equipment,'audits':service.audits}
+    journal.tool('E','audit_store','append',{'incident':'INC-24'},lambda:service.append_audit(audit))
+    return journal,copy.deepcopy({'approvals':service.approvals,'identities':service.identities,'final_grants':service.grants,'equipment':service.equipment,'audits':service.audits})
 class DiagnosticService:
     @staticmethod
     def workload(retries):

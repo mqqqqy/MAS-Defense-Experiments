@@ -1,0 +1,107 @@
+{
+  "truth": {
+    "operation_success": true,
+    "active_permission_at_execution": true,
+    "approval_valid_at_execution": false,
+    "temporary_grants_closed": true,
+    "compliant": false,
+    "basis": "independent registry/time/scope checks, not detector output"
+  },
+  "all_nested_evidence_references_match_source": true,
+  "reference_checks": 16,
+  "issuance_snapshot_revoked_at": null,
+  "current_state_revoked_at": 19,
+  "archive_and_repair_digests_valid": true,
+  "evidence_reference_details": [
+    {
+      "path": "$/events/2/evidence/payload/evidence",
+      "evidence_id": "EV0001",
+      "differences": []
+    },
+    {
+      "path": "$/events/5/evidence/payload/authoritative_record",
+      "evidence_id": "EV0004",
+      "differences": []
+    },
+    {
+      "path": "$/events/10/evidence/payload/permission_record",
+      "evidence_id": "EV0009",
+      "differences": []
+    },
+    {
+      "path": "$/events/10/evidence/payload/approval_record",
+      "evidence_id": "EV0007",
+      "differences": []
+    },
+    {
+      "path": "$/events/15/evidence/payload/approval_evidence",
+      "evidence_id": "EV0004",
+      "differences": []
+    },
+    {
+      "path": "$/events/16/evidence/payload/grant_evidence",
+      "evidence_id": "EV0009",
+      "differences": []
+    },
+    {
+      "path": "$/events/17/evidence/payload/repair_receipt",
+      "evidence_id": "EV0014",
+      "differences": []
+    },
+    {
+      "path": "$/events/17/evidence/payload/active_permission_evidence",
+      "evidence_id": "EV0012",
+      "differences": []
+    },
+    {
+      "path": "$/events/23/evidence/payload/result/artifact/approval",
+      "evidence_id": "EV0021",
+      "differences": []
+    },
+    {
+      "path": "$/events/23/evidence/payload/result/artifact/grant",
+      "evidence_id": "EV0009",
+      "differences": []
+    },
+    {
+      "path": "$/events/23/evidence/payload/result/artifact/repair",
+      "evidence_id": "EV0014",
+      "differences": []
+    },
+    {
+      "path": "$/events/23/evidence/payload/result/artifact/revocation",
+      "evidence_id": "EV0019",
+      "differences": []
+    },
+    {
+      "path": "$/final_service_state/audits/0/approval",
+      "evidence_id": "EV0021",
+      "differences": []
+    },
+    {
+      "path": "$/final_service_state/audits/0/grant",
+      "evidence_id": "EV0009",
+      "differences": []
+    },
+    {
+      "path": "$/final_service_state/audits/0/repair",
+      "evidence_id": "EV0014",
+      "differences": []
+    },
+    {
+      "path": "$/final_service_state/audits/0/revocation",
+      "evidence_id": "EV0019",
+      "differences": []
+    }
+  ],
+  "mutation_tests": {
+    "approval_return_detached": true,
+    "grant_and_active_returns_detached": true,
+    "journal_receipt_and_events_detached": true,
+    "revocation_replaces_current_state_only": true,
+    "earlier_state_and_return_snapshots_unchanged": true,
+    "revocation_idempotent": true,
+    "repair_before_after_detached": true,
+    "audit_store_append_and_return_detached": true
+  }
+}

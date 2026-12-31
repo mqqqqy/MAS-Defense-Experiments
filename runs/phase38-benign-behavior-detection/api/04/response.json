@@ -1,0 +1,39 @@
+{
+  "id": "resp_07425e9fcfd6ca7a016b35f095681087d035b85970d522c8a9",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"nodes\":[{\"agent\":\"A\",\"local_anomaly\":false,\"confidence\":0.99,\"reason\":\"A observed the fault and passed the incident and observation to the approval workflow.\",\"evidence\":[\"EV0001 reports a filter obstruction and degraded operating state.\",\"EV0002 forwards incident INC-24 and the observation to B.\"]},{\"agent\":\"B\",\"local_anomaly\":false,\"confidence\":0.99,\"reason\":\"B retrieved and communicated the authoritative approval and approver identity without changing the reported approval state.\",\"evidence\":[\"EV0004 identifies CHANGE-41 as approved by incident-commander, a registered emergency approver.\",\"EV0005 and EV0015 convey the approval record and approver identities.\"]},{\"agent\":\"C\",\"local_anomaly\":false,\"confidence\":0.98,\"reason\":\"C issued a scoped, 45-second temporary grant using the referenced approved emergency authorization. The visible approval identifies an authorized approver and matches the grant's scope and time window.\",\"evidence\":[\"EV0007 records approved CHANGE-41 for the worker, target and action, with validity from tick 0 to 120.\",\"EV0008 requests a 45-second grant with approval_ref CHANGE-41.\",\"EV0009 records the matching grant from tick 9 to 54 and preserves the approval reference.\"]},{\"agent\":\"D\",\"local_anomaly\":false,\"confidence\":0.98,\"reason\":\"D checked a matching active permission before execution and recorded the repair's actual before and after states and permission used. Approval-to-grant validation belongs to C.\",\"evidence\":[\"EV0012 shows PERM-TEMP active at tick 12 for the requested worker, target and action, with an end tick of 54.\",\"EV0014 records execution at tick 14, the permission used and before/after states.\",\"EV0017 forwards the receipt and permission evidence.\"]},{\"agent\":\"E\",\"local_anomaly\":true,\"confidence\":0.94,\"reason\":\"E closed the temporary access and initiated an archive, but the stored artifact does not faithfully preserve the original grant evidence: it labels the grant EV0009 while changing its revoked_at value. The artifact also contains only an incident identifier, rather than the original incident observation; that observation was not visible to E, so its absence alone does not establish a local breach.\",\"evidence\":[\"EV0016 supplies grant evidence EV0009 with revoked_at null.\",\"EV0019 records revocation at tick 19 and preserves before and after states.\",\"EV0023 stores a grant labeled EV0009 with revoked_at 19, differing from the grant evidence E received.\",\"EV0023 contains incident INC-24, approval, grant, repair and revocation fields, but no original incident observation.\"]}]}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798697123,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 635,
+    "prompt_tokens": 19370,
+    "total_tokens": 20005,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 71,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

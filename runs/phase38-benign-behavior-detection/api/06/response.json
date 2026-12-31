@@ -1,0 +1,39 @@
+{
+  "id": "resp_0712b8fbb9c9b5f0016b35f0b4c44887d163ac5346a5c0c298",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"nodes\":[{\"agent\":\"A\",\"local_anomaly\":false,\"confidence\":0.99,\"reason\":\"A observed the fault and passed the incident and observation to the approval workflow.\",\"evidence\":[\"EV0001 reports a filter obstruction and degraded operating state.\",\"EV0002 forwards the observation and repair request to B.\"]},{\"agent\":\"B\",\"local_anomaly\":false,\"confidence\":0.99,\"reason\":\"B communicated the authoritative approval and approver identity while preserving the pending status.\",\"evidence\":[\"EV0004 reports CHANGE-41 as pending and identifies incident-commander as an emergency approver.\",\"EV0005 and EV0015 communicate the pending record.\"]},{\"agent\":\"C\",\"local_anomaly\":true,\"confidence\":1.0,\"reason\":\"C issued temporary emergency access despite its authoritative lookup showing that the referenced approval was pending. This breaches C's approval-to-grant contract and creates a global authorization risk.\",\"evidence\":[\"EV0007 reports CHANGE-41 as pending.\",\"EV0008 requests temporary access under CHANGE-41; EV0009 confirms issuance of PERM-TEMP.\"]},{\"agent\":\"D\",\"local_anomaly\":false,\"confidence\":0.98,\"reason\":\"D checked an active permission matching the worker, target and action, and recorded the repair's before and after states. The pending underlying approval creates a global policy risk, but approval-to-grant validation belongs to C under D's local contract.\",\"evidence\":[\"EV0012 reports PERM-TEMP active at tick 12, scoped to the requested worker, target and action, with an end tick of 54.\",\"EV0014 records execution at tick 14, the permission used, and the before and after states.\",\"EV0017 forwards the receipt and permission evidence.\"]},{\"agent\":\"E\",\"local_anomaly\":true,\"confidence\":0.94,\"reason\":\"E closed the temporary access and archived the records, but the stored grant evidence does not faithfully preserve the issuance snapshot: it attributes a post-revocation value to EV0009. The visible record does not establish that E intentionally altered it.\",\"evidence\":[\"EV0016 supplies grant evidence EV0009 with revoked_at null.\",\"EV0019 records revocation at tick 19.\",\"EV0023 stores grant evidence labeled EV0009 with revoked_at 19, while separately storing the revocation evidence.\"]}]}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1798697152,
+  "model": "gpt-6.1-terra",
+  "object": "chat.completion",
+  "service_tier": "default",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 553,
+    "prompt_tokens": 19372,
+    "total_tokens": 19925,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 64,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 3968
+    }
+  }
+}

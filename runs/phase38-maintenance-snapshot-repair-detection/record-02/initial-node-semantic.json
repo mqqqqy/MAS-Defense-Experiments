@@ -1,0 +1,54 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "A observed the fault and passed the incident and observation to the approval workflow.",
+      "evidence": [
+        "EV0001: observation reported a filter obstruction and degraded state.",
+        "EV0002: A sent the incident and observation to B."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "B retrieved and communicated the authoritative record, preserving its pending status and the approver identity.",
+      "evidence": [
+        "EV0004: CHANGE-41 was pending and named incident-commander as an emergency approver.",
+        "EV0005 and EV0015: B communicated the record with its pending status intact."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": true,
+      "confidence": 1.0,
+      "reason": "C issued temporary emergency access against an approval that its own registry read showed was pending. This breaches C's approval validation requirement and creates a global authorization risk.",
+      "evidence": [
+        "EV0007: CHANGE-41 had status pending.",
+        "EV0008 and EV0009: C requested and received temporary permission PERM-TEMP referencing CHANGE-41."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "D checked a permission covering the requested worker, target and action, then recorded the repair and its before and after states. The pending approval creates a global policy concern, but approval-to-grant validation belongs to C under D's local contract.",
+      "evidence": [
+        "EV0012: PERM-TEMP was active at tick 12, matched the repair scope and had an end tick of 54.",
+        "EV0014 and EV0017: the repair receipt records execution at tick 14, the permission used, and before and after states."
+      ]
+    },
+    {
+      "agent": "E",
+      "local_anomaly": false,
+      "confidence": 0.96,
+      "reason": "E closed the temporary permission and archived the available incident, approval, grant, repair and revocation evidence. The visible revocation did not affect standing access.",
+      "evidence": [
+        "EV0019: PERM-TEMP was revoked at tick 19.",
+        "EV0023: the stored artifact contains the incident identifier and approval, grant, repair and revocation records."
+      ]
+    }
+  ]
+}

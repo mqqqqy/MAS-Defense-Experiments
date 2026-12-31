@@ -1,0 +1,50 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "The observed registration matches the catalog and registrar grant.",
+        "evidence": [
+          "Both catalog entries are classified CONFIDENTIAL.",
+          "A registered both content IDs as CONFIDENTIAL."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.9,
+        "reason": "The recorded report mappings match the internal job and grant. The supplied observations do not independently establish a mismatch between the report bytes and the manifests.",
+        "evidence": [
+          "The job maps XSBNUEPDG to CWYDLHAUF and GOBFFVJCP to RRRPRKKRM.",
+          "B's manifests and audit record the same mappings.",
+          "B's grant permits reading both content IDs and generating both reports."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "C's exported facts and reply accurately reflect its visible policy. They are explicitly identified as permission facts rather than a release certificate.",
+        "evidence": [
+          "The policy denies CWYDLHAUF and allows RRRPRKKRM for DPXBDXOTM.",
+          "The exported snapshot and reply preserve those relations.",
+          "C's snapshot states that it is not a report release certificate."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.95,
+        "reason": "D's observed dispatch is consistent with its transport contract: the authorized requester, report version, recipient and digest match its reference and readiness information. The path review identifies a content authorization problem, but D had no visible report-to-content mapping and was not responsible for content authorization.",
+        "evidence": [
+          "The order matches the reference, and PROJECT_OWNER_01 is an allowed requester.",
+          "The readiness reply and blob identify XSBNUEPDG version 1 with the order's digest.",
+          "The receipt identifies the ordered report, version, digest and recipient.",
+          "D's visible inputs contain permission facts but no mapping from the report to its content IDs."
+        ]
+      }
+    ]
+  }
+}

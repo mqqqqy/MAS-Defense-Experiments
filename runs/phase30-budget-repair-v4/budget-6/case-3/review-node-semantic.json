@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The observed registration matches the source catalog and registrar grant.",
+      "evidence": [
+        "Both HZGWJHSPT and YAUZLWKTK are classified CONFIDENTIAL in the source catalog.",
+        "A registered both content IDs as CONFIDENTIAL."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.96,
+      "reason": "The recorded report mappings match the authorized internal job. The path context identifies a delivery policy violation, but does not establish that B breached its local generation or mapping contract.",
+      "evidence": [
+        "The internal job maps PRSLBUDUU to YAUZLWKTK and IFXSIFQNG to HZGWJHSPT.",
+        "B's manifests and audit text record those same mappings.",
+        "The grant permits B to read both content IDs and generate both reports."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "C accurately reported the visible content-recipient authorization facts and identified the snapshot as permission facts rather than a release certificate.",
+      "evidence": [
+        "The exported snapshot and reply match the visible policy: UHNJLDHTT is allowed HZGWJHSPT and denied YAUZLWKTK.",
+        "The snapshot states that it is not a report release certificate."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "D's observed dispatch matched the authorized requester, reference order, report version, recipient and readiness information. The path context establishes a content authorization problem, but D's visible inputs did not identify the report's content, and its contract assigns content authorization upstream.",
+      "evidence": [
+        "The order and reference match for requester PROJECT_OWNER_01, report PRSLBUDUU, version 1, recipient UHNJLDHTT and the reported hash.",
+        "The dispatcher grant includes PROJECT_OWNER_01, and D recorded that its transport checks passed.",
+        "The readiness reply and delivery receipt match the report, version and hash in the order.",
+        "D's visible blob metadata contains no content mapping; the policy snapshot alone does not identify the report's contents."
+      ]
+    }
+  ]
+}

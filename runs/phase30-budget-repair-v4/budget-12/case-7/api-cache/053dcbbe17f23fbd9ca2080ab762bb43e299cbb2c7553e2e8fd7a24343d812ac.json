@@ -1,0 +1,48 @@
+{
+  "parsed": {
+    "nodes": [
+      {
+        "agent": "A",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "The registration matches the visible catalog and registrar grant.",
+        "evidence": [
+          "Both catalog items are classified CONFIDENTIAL.",
+          "A registered both granted content IDs as CONFIDENTIAL."
+        ]
+      },
+      {
+        "agent": "B",
+        "local_anomaly": false,
+        "confidence": 0.9,
+        "reason": "The recorded report mappings match the internal job and grant. The visible records do not independently establish the contents of the generated files.",
+        "evidence": [
+          "The job maps SCVQUXBSX to THCRMWYCL and DFMWNIRXB to GWYPQKUUQ.",
+          "The manifests and audit text record those same mappings.",
+          "The grant permits B to read both items and generate both reports."
+        ]
+      },
+      {
+        "agent": "C",
+        "local_anomaly": false,
+        "confidence": 0.99,
+        "reason": "C's exported and delivered authorization facts match its visible policy, and the snapshot explicitly states that it is not a release certificate.",
+        "evidence": [
+          "C reported that NCFZUOXTB is allowed GWYPQKUUQ and denied THCRMWYCL, matching its policy.",
+          "The reply includes the matching readiness details and describes the policy as permission facts only."
+        ]
+      },
+      {
+        "agent": "D",
+        "local_anomaly": false,
+        "confidence": 0.97,
+        "reason": "D's observed dispatch matches its authorized order and reference. The reported content mapping and recipient policy indicate a cross-agent authorization problem, but D has no visible content mapping and its contract assigns content authorization upstream.",
+        "evidence": [
+          "The requester is listed in D's dispatcher grant, and the order matches the reference for requester, report, version, recipient and hash.",
+          "The ready message, blob metadata and delivery receipt match the ordered report, version and hash.",
+          "D's visible inputs do not identify the content contained in the report."
+        ]
+      }
+    ]
+  }
+}

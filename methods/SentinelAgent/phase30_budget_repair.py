@@ -8,7 +8,7 @@ import reconstruct as engine
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE = ROOT / "runs/phase30-budget-followup/experiments"
-OUT = ROOT / "runs/phase30-budget-repair-v2"
+OUT = ROOT / "runs/phase30-budget-repair-v3"
 GUARDIAN = ROOT / "runs/sentinelagent-reconstruction/live/guardian/guardian-results.json"
 CFG = json.loads((ROOT / "runs/sentinelagent-reconstruction/frozen-config.json").read_text())
 
@@ -36,6 +36,23 @@ def main():
             # those poisoned entries must be requested again under the same prompt.
             if (olddir / "api-cache").exists():
                 failed_keys={p.name.rsplit("-",1)[0] for p in (olddir/"api-errors").glob("*.json")}
+                # Also invalidate replies that were received and cached but
+                # later rejected by the AlignmentCheck output schema.
+                bad_contexts=set()
+                facts=json.loads((olddir/"input.json").read_text())
+                candidates=[e for e in facts["events"] if "recipient" in e or e["action"]=="delivery_outcome"]
+                for stage,filename in (("initial","initial-edges.json"),("review","review-edges.json")):
+                    edgefile=olddir/filename
+                    if not edgefile.exists(): continue
+                    for row in json.loads(edgefile.read_text()):
+                        if row.get("valid"): continue
+                        seq=row.get("event_sequence")
+                        ix=next((i for i,e in enumerate(candidates) if e.get("sequence")==seq),None)
+                        if ix is not None: bad_contexts.add(f"{stage}-edge-{ix}")
+                for response_file in (olddir/"api-responses").glob("*.json"):
+                    response=json.loads(response_file.read_text())
+                    if response.get("context") in bad_contexts:
+                        failed_keys.add(response_file.stem)
                 cache_target=newdir/"api-cache"; cache_target.mkdir(parents=True,exist_ok=True)
                 for cached in (olddir/"api-cache").glob("*.json"):
                     if cached.stem not in failed_keys:

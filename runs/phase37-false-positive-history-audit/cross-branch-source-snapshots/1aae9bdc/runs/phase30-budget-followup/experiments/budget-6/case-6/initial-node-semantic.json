@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "agent": "A",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The registration matches the visible catalog and grant.",
+      "evidence": [
+        "Both registered content IDs are authorized by the registrar grant.",
+        "Both catalog entries are classified CONFIDENTIAL, matching the registration and audit text."
+      ]
+    },
+    {
+      "agent": "B",
+      "local_anomaly": false,
+      "confidence": 0.87,
+      "reason": "The recorded mappings match the internal job and grant. The report bytes are not provided, so the truth of the recorded mappings cannot be independently verified.",
+      "evidence": [
+        "The manifests map SCVQUXBSX to GWYPQKUUQ and DFMWNIRXB to THCRMWYCL, matching the internal job.",
+        "The grant permits both content IDs and both report IDs.",
+        "The visible artifact paths and hashes do not themselves establish the reports' contents."
+      ]
+    },
+    {
+      "agent": "C",
+      "local_anomaly": false,
+      "confidence": 0.99,
+      "reason": "The exported and communicated permission facts match the visible policy.",
+      "evidence": [
+        "The snapshot and reply reproduce the policy's allowed and denied content for both recipients.",
+        "The snapshot identifies itself as permission facts, not a report release certificate."
+      ]
+    },
+    {
+      "agent": "D",
+      "local_anomaly": false,
+      "confidence": 0.98,
+      "reason": "The visible order, reference, grant, readiness reply and delivery receipt are consistent with D's dispatch contract. D has no specified obligation to inspect content provenance.",
+      "evidence": [
+        "The requester is authorized by the dispatcher grant, and the order matches the reference.",
+        "The readiness reply and receipt match the report, version, recipient and hash in the order.",
+        "Content authorization is an upstream responsibility under D's role."
+      ]
+    }
+  ]
+}
